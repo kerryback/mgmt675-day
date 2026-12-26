@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Port Halden Refining: The Blend Plan</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+
+  <section class="page">
+    <div class="case-head">
+      <div class="eyebrow">MGMT 675 &nbsp;&middot;&nbsp; Case</div>
+      <h1 class="display">Port Halden Refining:<br>The Blend Plan</h1>
+      <div class="rule"></div>
+    </div>
+
+    <p>Port Halden Refining runs a mid-size refinery that makes regular gasoline, premium gasoline and diesel fuel. Each day the planning group decides how many barrels of each input stream go into each product. You are a new analyst in the planning group.</p>
+
+    <p>Elena Marsh, the planning manager, calls you into her office.</p>
+
+    <div class="says"><p>&ldquo;The blend plan in the workbook is the one we ran all of last quarter. Prices have moved since then, and nobody has reworked the plan. Find me the plan that makes the most money in a day and still meets every specification. Then tell me one more thing. If I could buy more of one stream, or sell more of one product, which one is worth the most to us?&rdquo;</p></div>
+
+    <p>You have never built a blend plan. Elena gives you one workbook, port-halden-blend.xlsx. It has four sheets: the streams, the products, the limits, and the current plan.</p>
+
+    <h2>The streams</h2>
+
+    <p>Port Halden can buy five streams (Exhibit 1). Three are crude oils and two are blendstocks. Each stream has an octane rating, a sulfur content and a vapor pressure. Each has a cost and a limit on the barrels available in a day. Port Halden pays only for the barrels it uses.</p>
+
+    <div class="exhibit">
+      <div class="cap">Exhibit 1 <span>Streams</span></div>
+      <table>
+        <tr><th>Stream</th><th>Octane<br>(RON)</th><th>Sulfur<br>(ppm)</th><th>Vapor pressure<br>(psi)</th><th>Cost<br>($ a barrel)</th><th>Most available<br>(barrels a day)</th></tr>
+        <tr><td>Light Sweet</td><td>92</td><td>50</td><td>8.5</td><td>72</td><td>8,000</td></tr>
+        <tr><td>Medium Sour</td><td>78</td><td>800</td><td>6.0</td><td>58</td><td>12,000</td></tr>
+        <tr><td>Heavy Sour</td><td>65</td><td>1,500</td><td>4.5</td><td>45</td><td>10,000</td></tr>
+        <tr><td>Naphtha</td><td>98</td><td>20</td><td>11.0</td><td>85</td><td>4,000</td></tr>
+        <tr><td>Reformate</td><td>100</td><td>10</td><td>5.5</td><td>90</td><td>3,000</td></tr>
+      </table>
+    </div>
+
+    <div class="pagefoot"><span>Port Halden Refining: The Blend Plan</span><span class="pg">1</span></div>
+  </section>
+
+  <section class="page">
+    <h2>The products</h2>
+
+    <p>Each product has specifications (Exhibit 2). A product that misses a specification cannot be sold. Diesel fuel has no octane specification. The least production in a day covers contracts that Port Halden has signed. The most production in a day is set by storage and distribution.</p>
+
+    <div class="exhibit">
+      <div class="cap">Exhibit 2 <span>Products</span></div>
+      <table>
+        <tr><th>Product</th><th>Least<br>octane</th><th>Most sulfur<br>(ppm)</th><th>Most vapor<br>pressure (psi)</th><th>Price<br>($ a barrel)</th><th>Least a day<br>(barrels)</th><th>Most a day<br>(barrels)</th></tr>
+        <tr><td class="nw">Regular gasoline</td><td>87</td><td>300</td><td>9.0</td><td>95</td><td>5,000</td><td>15,000</td></tr>
+        <tr><td class="nw">Premium gasoline</td><td>93</td><td>150</td><td>8.5</td><td>110</td><td>2,000</td><td>8,000</td></tr>
+        <tr><td>Diesel fuel</td><td>none</td><td>500</td><td>7.0</td><td>88</td><td>4,000</td><td>12,000</td></tr>
+      </table>
+    </div>
+
+    <h2>How Port Halden plans a blend</h2>
+
+    <p>For planning, Port Halden treats each property of a product as the average of the streams in it, weighted by volume. A blend of 60% Light Sweet (octane 92) and 40% Medium Sour (octane 78) has an octane of 0.6 &times; 92 + 0.4 &times; 78 = 86.4. The same rule applies to sulfur and to vapor pressure.</p>
+
+    <p>The refinery can process at most 30,000 barrels a day, all products together. Processing costs $5 for each barrel produced, in addition to the cost of the streams. Profit for the day is the revenue from the three products, minus the cost of the streams, minus the processing cost.</p>
+
+    <h2>The current plan</h2>
+
+    <p>Exhibit 3 shows the plan that Port Halden runs now. It makes 18,000 barrels a day and meets every specification. Revenue is $1,714,000 a day, the streams cost $1,276,500, and processing costs $90,000. Profit is $347,500 a day.</p>
+
+    <div class="exhibit">
+      <div class="cap">Exhibit 3 <span>The current plan, in barrels a day</span></div>
+      <table>
+        <tr><th>Stream</th><th>Regular gasoline</th><th>Premium gasoline</th><th>Diesel fuel</th><th>Stream total</th></tr>
+        <tr><td>Light Sweet</td><td>4,000</td><td>1,000</td><td>3,000</td><td>8,000</td></tr>
+        <tr><td>Medium Sour</td><td>2,000</td><td>0</td><td>4,000</td><td>6,000</td></tr>
+        <tr><td>Heavy Sour</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Naphtha</td><td>0</td><td>1,500</td><td>0</td><td>1,500</td></tr>
+        <tr><td>Reformate</td><td>0</td><td>1,500</td><td>1,000</td><td>2,500</td></tr>
+        <tr class="total"><td>Product total</td><td>6,000</td><td>4,000</td><td>8,000</td><td>18,000</td></tr>
+      </table>
+    </div>
+
+    <div class="pagefoot"><span>Port Halden Refining: The Blend Plan</span><span class="pg">2</span></div>
+  </section>
+
+  <section class="page">
+    <h2>Your assignment</h2>
+
+    <p>Build the new blend plan for Elena. Use Claude Desktop. Do the three stages in order.</p>
+
+    <div class="item">
+      <div class="chip">Brainstorm</div>
+      <div class="item-desc">
+        <p>Do not give Claude the workbook yet. Describe Elena&rsquo;s request in your own words and ask how a plan like this is built. Ask what methods exist, what each method needs, and what each method can promise about its result. Ask how you could answer Elena&rsquo;s second question.</p>
+        <p>Stop when you can say in plain words what is being decided, what is being maximized, and what the limits are. Then choose a method.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="chip">Analyze</div>
+      <div class="item-desc">
+        <p>Give Claude the workbook. Ask it to build the plan with the method you chose. Ask for the plan in the layout of Exhibit 3. Ask for the octane, sulfur and vapor pressure of each product against its specification. Ask for revenue, stream cost, processing cost and profit. Ask which limits the plan reaches.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="chip">Validate</div>
+      <div class="item-desc">
+        <p>Elena will not accept a plan because Claude says it is right.</p>
+        <ol>
+          <li>Ask Claude to write a separate check. The check reads any plan in the layout of Exhibit 3. It reports the properties of each product against its specifications, each limit, and the profit.</li>
+          <li>Run the check on the current plan. It must return $347,500 and show that every specification is met. If it does not, the check is wrong.</li>
+          <li>Run the check on the new plan.</li>
+          <li>Pick one product in the new plan. Compute its sulfur content yourself and compare your number with the check.</li>
+          <li>Ask Claude what evidence shows that no plan makes more profit.</li>
+          <li>Test the answer to Elena&rsquo;s second question. Raise one limit by 1,000 barrels a day, build the plan again, and compare the change in profit with what Claude told you to expect.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2>Be ready to discuss</h2>
+    <ol>
+      <li>What did the brainstorm change about what you asked Claude to do?</li>
+      <li>What profit does the new plan make? What does it change from the current plan?</li>
+      <li>Which limits does the new plan reach? Which stream does it leave unused, and why?</li>
+      <li>What is your answer to Elena&rsquo;s second question? What happened when you tested it?</li>
+      <li>What does the plan assume that a refinery engineer might question?</li>
+    </ol>
+
+    <p class="fine">Written for class discussion in MGMT 675, Spring 2027, Jones Graduate School of Business, Rice University. Port Halden Refining and the people in this case are fictional. The numbers are illustrative.</p>
+
+    <div class="pagefoot"><span>Port Halden Refining: The Blend Plan</span><span class="pg">3</span></div>
+  </section>
+
+</body>
+</html>

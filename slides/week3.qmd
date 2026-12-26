@@ -1,16 +1,19 @@
 ---
-title: "Generative AI for Finance"
-subtitle: "Week 3: Customizing AI"
-author: "Kerry Back<br>Jones Graduate School of Business<br>Rice University"
-date: today
+title: "MGMT 675 - Week 3"
+subtitle: "Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
 format:
   revealjs:
-    theme: shoji.scss
-    footer: "MGMT 675: Generative AI for Finance"
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
 ---
-
-## Agenda
-
-::: {.note}
-Creating custom skills. Sharing as plugins. Outline to come.
-:::

@@ -1,0 +1,42 @@
+/* Case layout on top of theme.css (elegant-pdf). One .page per Letter page. */
+.page { padding: 0.8in 0.9in 0.95in; }
+
+.case-head .eyebrow { font-size: 11.5px; letter-spacing: 3.5px; margin-bottom: 12px; }
+.case-head .display { font-size: 33px; }
+.case-head .rule    { margin: 16px 0 20px; }
+
+p  { font-size: 14px; line-height: 1.52; color: var(--ink); margin-bottom: 10px; }
+h2 { font-family: var(--serif); font-size: 18px; color: var(--navy); margin: 20px 0 8px; }
+h2:first-child { margin-top: 0; }
+h3 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 12px 0 5px; }
+ul, ol { margin: 0 0 10px 20px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+li { margin-bottom: 3px; padding-left: 2px; }
+
+.says { border-left: 3px solid var(--gold); padding: 2px 0 2px 16px; margin: 12px 0 14px; }
+.says p { font-family: var(--serif); font-size: 14.5px; line-height: 1.55; color: var(--gray); margin: 0; }
+
+/* exhibits */
+.exhibit { margin: 14px 0 16px; }
+.exhibit .cap { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+.exhibit .cap span { letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 400; font-size: 13px; margin-left: 10px; }
+.exhibit img { width: 100%; display: block; }
+.exhibit .src { font-size: 11.5px; line-height: 1.45; color: var(--mut); margin: 6px 0 0; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+th { text-align: right; font-size: 10px; letter-spacing: .8px; text-transform: uppercase; color: var(--mut); font-weight: 700;
+     border-bottom: 1.5px solid var(--navy); padding: 5px 8px; vertical-align: bottom; white-space: nowrap; }
+td { text-align: right; padding: 3.5px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th.l, td.l { text-align: left; }
+tr.total td { border-top: 1.5px solid var(--navy); border-bottom: none; font-weight: 700; color: var(--navy); }
+
+/* the three stages */
+.page .item { padding: 13px 0; gap: 18px; }
+.page .chip { flex-basis: 104px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; padding: 7px 0; }
+.page .item-desc { font-size: 14px; line-height: 1.52; color: var(--ink); margin-top: 0; }
+.page .item-desc p:last-child, .page .item-desc ul:last-child, .page .item-desc ol:last-child { margin-bottom: 0; }
+
+.fine { font-size: 11.5px; line-height: 1.45; color: var(--mut); margin-top: 16px; }
+
+.nb { white-space: nowrap; }
+table.tight td { padding-top: 2.5px; padding-bottom: 2.5px; }
+td.nw { white-space: nowrap; }

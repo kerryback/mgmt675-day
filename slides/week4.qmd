@@ -1,16 +1,19 @@
 ---
-title: "Generative AI for Finance"
-subtitle: "Week 4: AI-Enabled Software"
-author: "Kerry Back"
-date: today
+title: "MGMT 675 - Week 4"
+subtitle: "Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
 format:
   revealjs:
-    theme: shoji.scss
-    footer: "MGMT 675: Generative AI for Finance"
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
 ---
-
-## Agenda
-
-::: {.note}
-Creating custom agents. Evaluating models. Outline to come.
-:::

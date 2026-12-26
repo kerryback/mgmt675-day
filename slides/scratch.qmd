@@ -1,0 +1,224 @@
+---
+title: "Scratch"
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+## Setting up a Project {.title-left}
+
+1. Projects → New project. Name it.  For example, create a separate project for each class with the class name.
+2. Add instructions: what the project is about and any specific instructions for Claude for the project.
+3. Upload any non-copyrighted materials that are needed for the project.
+4. Start each new chat inside the project.
+
+::: {.note}
+Chats in a project see its files and instructions. Chats outside it do not.
+:::
+
+## Artifacts {.title-left}
+
+- An artifact is something Claude makes for you to show others: a document, a deck, a dashboard, or a small interactive tool.
+- It opens beside the conversation. You can edit it, come back to it, and download it.
+- Your artifacts are saved in [Your library]{.accent}, in the left sidebar, under the Artifacts tab. The address is claude.ai/artifacts.
+- Your library replaced the Artifacts row of the sidebar on December 14, 2026. The phone apps kept the Artifacts row.
+- Publishing artifacts is under policy review at Rice. To share one now, download it and send the file.
+
+::: {.note}
+[Prompt]{.label}
+
+Make an interactive chart of a 10-year bond's price as its yield moves from 0% to 10%. The bond pays a 5% annual coupon. Add a slider for the yield.
+:::
+
+## Customize {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Skills and plugins]{.label}
+
+- Instructions and files that Claude loads when a task needs them
+- Built-in skills for Word, Excel, PowerPoint, and PDF
+- To add your own: Customize → Skills, then upload the skill as a ZIP file
+:::
+
+::: {.column width="50%"}
+[Connectors]{.label}
+
+- Access to Google Drive, Gmail, Calendar, and many other apps
+- Claude asks before it acts in a connected app
+:::
+::::
+
+## Limitation of Code
+
+Try the following in Code mode.
+
+[Prompts]{.label}
+
+::: {.steps}
+1. Write a Python script to compute Apple monthly stock returns for the past 12 months using yfinance to get the data.
+2. Run the script and tell me the returns.
+:::
+
+::: {.note}
+The second prompt should fail unless you have Python installed on your computer, because a Local session in Code mode cannot run Python on Anthropic's servers. Claude may ask to install Python. Say no for now. We do that next.
+:::
+
+## Claude Code has two modes: local and cloud {.compare}
+
+Avoid the cloud mode, at least for now.  It requires that you have files at GitHub.  We will do everything in the local mode. 
+
+## Another limitation of Code mode (local) and the workaround
+
+- In Claude mode, your conversations are stored on Anthropic's servers.  They are available in Claude Desktop, at claude.ai, and on the phone app.  They are always synced.
+- In Code (local) mode, your conversations are stored on your own computer.  But they can be made available at claude.ai/code and on the phone app (Code tab) using Remote Control.
+
+
+## Remote control example 
+
+- Start a conversation in Code mode.  Ask Claude to run the Python script.  Then enter the prompt: `/remote-control` and select `Yes` when prompted.
+- Install the Claude app on your phone if you have not done so.  Open it.  Find the Code tab and select it.  See image below for iPhone.
+- Select the conversation you already started.  Continue by asking Claude to generate a histogram of Apple's returns and to save it to your computer.
+
+![](images/mobile-code-tab.jpg){height=250 fig-align="center"}
+
+## {.statement}
+
+Claude Code can pretty much completely control your computer.  By using Remote Control, you can control your computer from your phone.  Your computer must stay on, with Claude Desktop open.
+
+
+
+## Permission modes
+
+The selector is in the row under the prompt box.
+
+| Mode | What Claude does |
+|---|---|
+| Manual | Asks before every edit and every command |
+| Accept edits | Makes edits without asking. Still asks before commands. |
+| Plan | Reads and proposes a plan. Changes nothing. |
+| Auto | Does not ask. A classifier checks each action and blocks risky ones. |
+| Bypass permissions | No prompts and no checks |
+
+## The microphone button
+
+Dictation: you speak, and your words are typed into the prompt box.
+
+| Where | How |
+|---|---|
+| Code tab of Claude Desktop | Click the microphone in the row under the prompt box |
+| Claude Code CLI | Type `/voice`, then hold the space bar while you speak |
+| Claude phone app | Tap the microphone in the prompt box |
+
+- Anthropic: "you speak roughly 3× faster than you type, and your prompts get more detailed as a result."
+- Your audio goes to Anthropic's servers for transcription.
+- An organization can turn dictation off.
+
+::: {.note}
+The sound-wave button is a different feature, voice mode. You speak, and Claude answers out loud.
+:::
+
+## While Claude works
+
+| | |
+|---|---|
+| `Esc` or the stop button | Stops Claude and keeps the conversation |
+| Type a message and press `Enter` | Claude reads it after its current action |
+| `@` and a file name | Attaches the file |
+| `/` | Lists the slash commands |
+| [+ New]{.accent} in the sidebar | Starts a new conversation |
+
+# Model choices and effort
+
+How model and effort use your quota.
+
+## Model choices {.smaller}
+
+| Model | Anthropic's description |
+|--------|------------------------------------|
+| Haiku | "the fastest and cheapest option, well suited to quick lookups, simple edits" |
+| Sonnet | "a good choice for lighter, well-scoped tasks"; "fast, capable, and cost-efficient" |
+| Opus | "the recommended starting point for most coding"; "deeper reasoning for harder problems"; "uses meaningfully more of your quota" |
+| Fable | "for your hardest and longest-running tasks" |
+
+::: {.note}
+claude.ai and Claude mode: click the model name next to the send button. Code mode: type `/model`.
+:::
+
+## Effort choices {.smaller}
+
+Effort sets how much Claude thinks before it answers. "Higher effort means more thorough responses, but they take longer and use more tokens."
+
+| Effort | Anthropic's description |
+|--------|------------------------------------|
+| Low, Medium | "work well for routine tasks and stretch your usage further" |
+| High | "the best overall balance of quality and speed" |
+| Extra high | "designed for long-running coding and agentic tasks" |
+| Max | "the most thorough option, best for tasks requiring the deepest possible reasoning" |
+
+::: {.note}
+claude.ai and Claude mode: click the model name, then Effort. Code mode: type `/effort`.
+:::
+
+# December 2026 releases
+
+Claude Duet, Quick write, and OpenAI Skydive.
+
+## Claude Duet {.title-left}
+
+- A separate app from Anthropic. You message Claude, and Claude can start work before you ask.
+- It works on its own computer in the cloud. It keeps working after you close the app.
+- Each morning it sends a brief. During the day it checks your connected apps every few hours.
+- It asks before important actions, for example sending an email or making a payment.
+- Some actions are never allowed, for example trading securities.
+
+::: {.note}
+Pro, Max, Ultra and Team plans. Enterprise plans can request private beta access. iPhone, Android, Mac, and claude.ai/duet.
+:::
+
+## Quick write
+
+A beta feature of Claude Desktop. Claude types text at your cursor in other apps.
+
+| Hold the key and | Mac | Windows |
+|---|---|---|
+| Dictate. Your words are typed at the cursor. | Right Command | Right Ctrl |
+| Speak a request to Claude | Right Command + Right Option | Right Ctrl + Right Shift |
+| Type a request to Claude | Right Option | Right Alt |
+
+- To change text, select it first and then make the request.
+- It does not work in terminals or password fields.
+
+::: {.note}
+To turn it on: Settings → Desktop app → Quick write → Dictate anywhere. Free, Pro, Max and Ultra plans.
+:::
+
+## OpenAI Skydive
+
+OpenAI: "a new interface for your computer that turns words into actions."
+
+- It is in the ChatGPT desktop app, for Mac and Windows.
+- You speak or type what you want. It sees your screen, and it clicks, types and navigates in your apps.
+- When you move the mouse, you take control.
+- It pauses before certain actions, for example sending a message or permanently deleting files.
+- OpenAI's test on OSWorld 2.1: about 2 minutes a task, against about 11 minutes for the existing ChatGPT computer use, with similar accuracy.
+
+Videos from OpenAI: [Meet Skydive in ChatGPT](https://www.youtube.com/watch?v=PTuBIC_1tmc) (2 minutes) and the [launch livestream](https://www.youtube.com/watch?v=suIHOhNhgao) (23 minutes).
+
+::: {.note}
+ChatGPT Pro and Business Premium plans. On the Pro 100 plan, the allowance is 5 hours a week if all of it goes to Skydive.
+:::

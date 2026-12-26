@@ -2,8 +2,9 @@ project:
   type: website
   output-dir: docs
   render:
-    - slides/week1.qmd
-    - slides/week2.qmd
+    - slides/1_intro.qmd
+    - slides/2_software.qmd
+    - slides/3_efficient.qmd
     - slides/week3.qmd
     - slides/week4.qmd
     - slides/week5.qmd
@@ -11,8 +12,9 @@ project:
   resources:
     - CNAME
     - index.html
+    - install.html
     - .nojekyll
-    - pdfs/*.pdf
+    - "/pdfs/*.pdf"
     - files/*.xlsx
     - files/*.csv
     - files/*.zip

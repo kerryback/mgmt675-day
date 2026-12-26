@@ -9,8 +9,8 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.9.38">
 
-  <meta name="author" content="Kerry Back Jones Graduate School of Business Rice University">
-  <title>Generative AI for Finance</title>
+  <meta name="author" content="Prof Kerry Back">
+  <title>3. Working Efficiently with AI</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -32,7 +32,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-a6ffe65abe80956a49a4baad0e0208b8.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-704b3c758ad5d997597ad9b16e57f9ab.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -130,450 +130,250 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Generative AI for Finance</h1>
-  <p class="subtitle">Week 2: Agents and Standing Instructions</p>
+  <h1 class="title">3. Working Efficiently with AI</h1>
+  <p class="subtitle">MGMT 675 - Spring 2027</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Kerry Back<br>Jones Graduate School of Business<br>Rice University 
+Prof Kerry Back 
 </div>
-</div>
+        <p class="quarto-title-affiliation">
+            Jones Graduate School of Business
+          </p>
+    </div>
 </div>
 
-  <p class="date">Tue Oct 6, 2026</p>
 </section>
-<section id="todays-session" class="slide level2">
-<h2>Today’s session</h2>
-<ul>
-<li>Instructions that are always read (CLAUDE.md, AGENTS.md)</li>
-<li>Instructions that are read when needed (SKILL.md)</li>
-<li>Customizing</li>
-</ul>
+<section>
+<section id="projects-and-instructions" class="title-slide slide level1 center">
+<h1>Projects and instructions</h1>
+<p>A project in Claude mode and a project in Code mode.</p>
 </section>
-<section id="claude.md" class="slide level2">
-<h2>CLAUDE.md</h2>
-<div class="cards cards-2">
-<div class="card card-blue">
+<section id="a-project-in-each-mode" class="slide level2 compare">
+<h2>A project in each mode</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">Claude mode</span></p>
 <ul>
-<li>At the start of each conversation, Claude looks in specific places for CLAUDE.md files</li>
-<li>It looks in your home directory (C:\users\yourname on Windows) and it looks in the project folder</li>
+<li>A project is a workspace in your Claude account</li>
+<li>It holds instructions, uploaded files, and its chats</li>
+<li>It is the same in claude.ai and in Claude Desktop</li>
 </ul>
-</div>
-<div class="card card-sand">
+</div><div class="column" style="width:50%;">
+<p><span class="label">Code mode</span></p>
 <ul>
-<li>A CLAUDE.md is a text file that contains instructions for Claude</li>
-<li>Claude reads the entire file, so use it sparingly</li>
+<li>A project is a folder on your computer</li>
+<li>It holds your files and a <code>CLAUDE.md</code> file of instructions</li>
+<li>You pick the folder when you start a session</li>
 </ul>
-</div>
-</div>
-<div class="footnote">
-<p>You could get the same behavior by pasting the instructions in the prompt window. OpenAI calls the file AGENTS.md; Google reads either AGENTS.md or GEMINI.md.</p>
-</div>
+</div></div>
 </section>
-<section id="the-equivalent-in-each-tool" class="slide level2 plain-title">
-<h2>The equivalent in each tool</h2>
-<div class="comparison-table">
+<section id="standing-instructions" class="slide level2">
+<h2>Standing instructions</h2>
+<p>Claude reads them at the start of every conversation.</p>
 <table class="caption-top">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Tool</th>
-<th>Where standing instructions live</th>
+<th></th>
+<th>Claude mode</th>
+<th>Code mode</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><span class="accent">Chat and Cowork</span></td>
-<td>Settings → General → Instructions for Claude, plus instructions on each project</td>
+<td>Stored</td>
+<td>In your Claude account, in the cloud</td>
+<td>In files on your computer</td>
 </tr>
 <tr class="even">
-<td><span class="accent">Code — Local</span></td>
-<td>CLAUDE.md files on your hard drive</td>
+<td>All your work</td>
+<td>Settings → Your Claude → Instructions for Claude</td>
+<td><code>~/.claude/CLAUDE.md</code></td>
 </tr>
 <tr class="odd">
-<td><span class="accent">Code CLI</span></td>
-<td>the same CLAUDE.md files</td>
+<td>One project</td>
+<td>The instructions of the project</td>
+<td><code>CLAUDE.md</code> in the project folder</td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="footnote">
-<p>Cowork keeps its instructions in the app, not in files — global in Settings, per-project in the project panel, per-folder in a text box on the folder you select. Chat reads only what you upload or add to a project, so its standing instructions live in the settings rather than in a file.</p>
-</div>
-</section>
-<section id="example-keep-things-organized" class="slide level2">
-<h2>Example: Keep things organized</h2>
-<ul>
-<li>Handoff (summary) docs, AI outputs, and scripts proliferate over time</li>
-<li>To reduce the amount of reading (and tokens) AI must do to locate things, have Claude keep a map of what each file is and what it draws on</li>
-</ul>
-<div class="code-box">
-<div class="box-title">
-<p>In CLAUDE.md — one line</p>
-</div>
-<pre><code>Read MAP.md at the start of every session to get oriented in this folder.</code></pre>
-</div>
 <div class="note">
-<p>Building and rebuilding the map is a skill, not a CLAUDE.md rule. We will get to that.</p>
+<p><code>~</code> is your home folder: <code>/Users/yourname</code> on a Mac, <code>C:\Users\yourname</code> on Windows. In Code mode, <code>/init</code> writes a first <code>CLAUDE.md</code> from the files in the folder, and <code>/memory</code> opens the <code>CLAUDE.md</code> files for editing.</p>
 </div>
 </section>
-<section id="chat-and-cowork" class="slide level2 band-bottom">
-<h2>Chat and Cowork</h2>
-<div class="cards cards-3">
-<div class="card card-blue">
-<p><span class="card-title">Account-wide</span></p>
-<p>Settings → Instructions for Claude. Read at the start of every conversation and every scheduled task.</p>
+<section id="two-of-my-instructions" class="slide level2">
+<h2>Two of my instructions</h2>
+<p>From my <code>~/.claude/CLAUDE.md</code>. They apply to all my work in Code mode.</p>
+<div class="info-box">
+<p>When explaining things to me or giving me steps to follow, write in the spirit of ASD STE100 (Simplified Technical English): short, direct sentences in active voice; one action per procedural step; one term for one thing, with no synonyms swapped in for variety. Keep the reasoning: say why, not just what. This does not apply to writing meant for other readers (papers, slides, emails, documents), which follows its audience and any relevant skill.</p>
 </div>
-<div class="card card-sand">
-<p><span class="card-title">One project</span></p>
-<p>A project carries its own instructions alongside its folders and links. Cowork projects live on your computer; Chat projects live in your Claude account.</p>
-</div>
-<div class="card card-sage">
-<p><span class="card-title">Project memory</span></p>
-<p>A Cowork project also keeps a memory store. Claude writes to it during a session and reads it back the next time.</p>
-</div>
+<div class="info-box">
+<p>Whenever a judgment call must be made for which multiple options are defensible, do not choose. Present the options to me and expend equal effort in describing the virtues of each option.</p>
 </div>
 </section>
-<section id="where-code-looks-for-claude.md" class="slide level2 plain-title">
-<h2>Where Code looks for CLAUDE.md</h2>
-<p>Loaded in this order — broadest first, most specific last:</p>
-<div class="steps">
-<ol type="1">
-<li>A managed file installed by IT, applying to everyone on the machine</li>
-<li><code>~/.claude/CLAUDE.md</code> — applies to you in every project</li>
-<li><code>CLAUDE.md</code> or <code>.claude/CLAUDE.md</code> in the project folder — checked into git and shared with the team</li>
-<li><code>CLAUDE.local.md</code> in the project folder — yours alone, kept out of git</li>
-</ol>
-</div>
-<div class="note">
-<p><code>/init</code> drafts one from your folder, <code>#</code> at the start of a prompt appends a line, and <code>/memory</code> opens the files for editing. A folder with an <code>AGENTS.md</code> and no <code>CLAUDE.md</code> is read the same way.</p>
-</div>
-</section>
-<section id="skills" class="slide level2">
-<h2>Skills</h2>
-<div class="cards cards-2">
-<div class="card card-blue">
-<p>At the start of each conversation, Claude also looks in specific places for SKILL.md files</p>
-</div>
-<div class="card card-sand">
-<p>It looks in your home directory (C:\users\yourname on Windows) and it looks in the project folder</p>
-</div>
-</div>
-<div class="cards cards-1">
-<div class="card card-dark">
-<p>Skills are text files saved on your hard drive. Claude reads the top of each SKILL.md file (the skill description) on startup, and it reads the bulk of the file <span class="accent">only when needed</span></p>
-</div>
-</div>
-</section>
-<section id="anthropic-skills" class="slide level2 band-bottom">
-<h2>Anthropic skills</h2>
-<p>Anthropic publishes its own skills at <a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></p>
-<p><span class="eyebrow">Pre-installed on claude.ai and Claude Desktop</span></p>
-<div class="cards cards-4">
-<div class="card card-blue">
-<p><span class="card-title">xlsx</span></p>
-<p>Excel workbooks</p>
-</div>
-<div class="card card-sand">
-<p><span class="card-title">docx</span></p>
-<p>Word documents</p>
-</div>
-<div class="card card-sage">
-<p><span class="card-title">pptx</span></p>
-<p>PowerPoint decks</p>
-</div>
-<div class="card">
-<p><span class="card-title">pdf</span></p>
-<p>PDF files</p>
-</div>
-</div>
-<div class="footnote">
-<p>These four activate on their own when a task calls for one. Code execution and file creation must be turned on under Settings → Capabilities.</p>
-</div>
-</section>
-<section id="invoking-skills" class="slide level2">
-<h2>Invoking skills</h2>
-<div class="cards cards-3">
-<div class="card card-blue">
-<p><span class="card-title">Slash Command</span></p>
+<section id="what-to-put-in-instructions" class="slide level2 title-left">
+<h2>What to put in instructions</h2>
 <ul>
-<li>Type <code>/skillname</code> at the prompt</li>
-<li>Example: <code>/plan</code></li>
-<li>Invokes the skill directly</li>
+<li>What the project is</li>
+<li>Where its files are and what each file is</li>
+<li>The formats you want for output</li>
+<li>What Claude must ask about first</li>
 </ul>
-</div>
-<div class="card card-sand">
-<p><span class="card-title">Natural Language</span></p>
-<ul>
-<li>Describe what you need in plain English</li>
-<li>Example: “Use your planning mode and evaluate …”</li>
-</ul>
-</div>
-<div class="card">
-<p><span class="card-title">Automatic</span></p>
-<ul>
-<li>Claude may invoke a skill on its own</li>
-<li>Example: “Create an Excel file” triggers the xlsx skill automatically</li>
-<li>Driven by the skill’s description</li>
-</ul>
-</div>
-</div>
+<p><span class="label">Example: a <code>CLAUDE.md</code> for a course project</span></p>
+<pre><code>This is my valuation project for corporate finance.
+The data folder holds the financial statements.
+Do not edit the files in the data folder.
+Save new workbooks in the output folder.
+Show formulas in cells, not pasted values.
+Ask before you use data that I did not give you.</code></pre>
 </section>
-<section id="adding-a-skill-in-claude-desktop" class="slide level2 plain-title">
-<h2>Adding a skill in Claude Desktop</h2>
-<p>Skills are saved prompts for specific tasks — reusable workflows you can share with your team.</p>
-<div class="two-col">
-<div>
-<ol type="1">
-<li>Click <strong>Customize</strong> in the left sidebar</li>
-<li>Select <strong>Skills</strong></li>
-<li>Click <strong>+</strong> → <strong>Create skill</strong> → <strong>Upload a skill</strong></li>
-<li>Drag and drop or browse to a <code>SKILL.md</code> file</li>
-</ol>
-<p>Works the same in Chat, Cowork, and Code modes. In Cowork and Code, you can tell Claude to create and save the skill.</p>
-</div>
-<p><img data-src="images/add-skill.png" style="width:100.0%"></p>
-</div>
-</section>
-<section id="creating-skills" class="slide level2">
-<h2>Creating skills</h2>
-<div class="step-flow-3">
-<div class="step-card">
-<div class="step-desc">
-<p>Usual process is you work on something, iterating until you get what you want.</p>
-</div>
-</div>
-<div class="step-card">
-<div class="step-desc">
-<p>You realize you may want the same thing again, and you don’t want to go through the iteration again.</p>
-</div>
-</div>
-<div class="step-card">
-<div class="step-desc">
-<p>Solution: tell Claude to package the final version as a skill.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="example-1" class="slide level2 band-bottom">
-<h2>Example 1</h2>
-<div class="cards cards-2">
-<div class="card card-blue">
-<p>Tell Claude to create a skill for your folder named “pirate” with this content: “Always answer like a pirate” (On Claude Desktop: Customize/Skills/Add/Create a skill).</p>
-</div>
-<div class="card card-sand">
-<p>Start a new conversation. Enter <span class="accent">/pirate What is the meaning of life?</span></p>
-</div>
-</div>
-</section>
-<section id="example-2" class="slide level2 plain-title">
-<h2>Example 2</h2>
-<div class="steps">
-<ol type="1">
-<li>Ask Claude to add one line to your project <code>CLAUDE.md</code>: read <code>MAP.md</code> at the start of every session</li>
-<li>Tell Claude to create an <code>update-map</code> skill that scans the folder and writes <code>MAP.md</code> as a table — file, what it is, what it draws on — creating the file if there isn’t one</li>
-<li>Start a new conversation and enter <span class="accent">/update-map</span>. Open <code>MAP.md</code> and read it</li>
-<li>Add a file to the folder, run <span class="accent">/update-map</span> again, and find the new entry</li>
-</ol>
-</div>
-<div class="footnote">
-<p>The skill writes the map on its first run, so there is nothing to set up before you invoke it. The <code>CLAUDE.md</code> line takes effect in the next conversation, not the one you are in.</p>
-</div>
-</section>
-<section id="example-3" class="slide level2 band-bottom">
-<h2>Example 3</h2>
-<p><span class="accent">critique</span>: skill I wrote to review work Claude has produced — a draft, a deck, or code.</p>
-<div class="steps">
-<ol type="1">
-<li>Launches reviewer agents in parallel: correctness traced back to the source files, clarity, and a devil’s advocate that reads the code</li>
-<li>Argues against every finding and keeps only the ones that survive</li>
-<li>Publishes an HTML page with the findings and the options for what to do next</li>
-</ol>
-</div>
-<div class="footnote">
-<p>Invoked with <span class="accent">/critique</span>. It runs several subagents, so it takes longer and uses more tokens than most skills.</p>
-</div>
-</section>
-<section id="plugins" class="slide level2">
-<h2>Plugins</h2>
-<p>A shipping protocol for skills plus scripts, MCP connectors, and other files</p>
-<div class="card card-blue">
-<p>Visit the Anthropic plugin directory: Enter <span class="accent">/plugin</span> as a Claude prompt or visit <a href="https://github.com/anthropics/claude-plugins-official">https://github.com/anthropics/claude-plugins-official</a></p>
-</div>
-<div class="cards cards-2">
-<div class="card card-sand">
-<p>Thousands of people (including your prof) have created their own plugin marketplaces. Everything is free.</p>
-</div>
-<div class="card card-sage">
-<p>The most useful things will be the ones you create (with Claude’s assistance)</p>
-</div>
-</div>
-</section>
-<section id="example-anthropics-data-plugin" class="slide level2 band-bottom">
-<h2>Example: Anthropic’s Data plugin</h2>
-<div class="card card-blue">
-<p><span class="card-title">What it adds</span></p>
-<p>Six commands — <span class="accent">/analyze</span>, <span class="accent">/explore-data</span>, <span class="accent">/write-query</span>, <span class="accent">/create-viz</span>, <span class="accent">/build-dashboard</span>, <span class="accent">/validate-data</span> — against any SQL database with an MCP server, or an uploaded CSV</p>
-</div>
-<p><span class="shell-cmd">/plugin marketplace add anthropics/knowledge-work-plugins</span> then <span class="shell-cmd">/plugin install data@knowledge-work-plugins</span></p>
-</section>
-<section id="what-the-plugin-adds" class="slide level2 plain-title">
-<h2>What the plugin adds</h2>
-<p>A checklist with named failure modes, each with how to detect it and how to prevent it:</p>
-<div class="comparison-table">
+<section id="auto-memory" class="slide level2 shrink">
+<h2>Auto memory</h2>
+<p>In Code mode, Claude also keeps notes that it writes itself. Auto memory is on by default in Local sessions.</p>
 <table class="caption-top">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Pitfall</th>
-<th>What goes wrong</th>
+<th></th>
+<th><code>CLAUDE.md</code></th>
+<th>Auto memory</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><span class="accent">Join explosion</span></td>
-<td>A many-to-many join multiplies rows and inflates every count and sum</td>
+<td>Written by</td>
+<td>You</td>
+<td>Claude</td>
 </tr>
 <tr class="even">
-<td><span class="accent">Survivorship bias</span></td>
-<td>Only the entities that still exist are in the data; the churned ones are missing</td>
+<td>Holds</td>
+<td>Instructions and rules</td>
+<td>Your preferences, your corrections, and facts about the project that are not in its files</td>
 </tr>
 <tr class="odd">
-<td><span class="accent">Incomplete period</span></td>
-<td>A partial month compared against a full one</td>
+<td>Stored</td>
+<td>In the project folder or in <code>~/.claude</code></td>
+<td>On your computer, in a folder for each project</td>
 </tr>
 <tr class="even">
-<td><span class="accent">Denominator shifting</span></td>
-<td>“Eligible” or “active” was redefined between the periods being compared</td>
-</tr>
-<tr class="odd">
-<td><span class="accent">Average of averages</span></td>
-<td>Group averages averaged together when the groups are different sizes</td>
-</tr>
-<tr class="even">
-<td><span class="accent">Timezone mismatch</span></td>
-<td>One source on UTC, another on local time, rolled up at different cutoffs</td>
-</tr>
-<tr class="odd">
-<td><span class="accent">Selection bias</span></td>
-<td>The segment is defined by the outcome being measured</td>
+<td>Loaded</td>
+<td>At the start of every session</td>
+<td>At the start of every session: the first 200 lines of the index, <code>MEMORY.md</code></td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="footnote">
-<p>Plus Simpson’s paradox, a QA checklist covering data quality, calculation, reasonableness and presentation, and a verdict of ready to share, share with caveats, or needs revision.</p>
-</div>
-</section>
-<section id="a-class-marketplace" class="slide level2">
-<h2>A class marketplace</h2>
-<p>Plugins built by a previous class of mine, plus my own.</p>
-<p><span class="shell-cmd">/plugin marketplace add kerryback/mgmt803-plugins</span></p>
-<div class="cards cards-2">
-<div class="card card-blue">
-<p><span class="card-title">critique</span></p>
-<p><span class="eyebrow">Kerry Back</span></p>
-<p>The reviewer from Example 3</p>
-</div>
-<div class="card card-sand">
-<p><span class="card-title">job-scout</span></p>
-<p><span class="eyebrow">bazingasc, MGMT 803</span></p>
-<p>Scores current job postings against your resume and says what to fix</p>
-</div>
-</div>
-<p><span class="shell-cmd">/plugin install critique@mgmt803</span> and <span class="shell-cmd">/plugin install job-scout@mgmt803</span></p>
-<div class="footnote">
-<p>Start a new session after installing — a plugin’s skills don’t load until the session restarts. Job Scout can write its digest to a file, so no Gmail connector is needed. Type <span class="accent">/plugin</span> alone to browse the rest.</p>
-</div>
-</section>
-<section id="breakout" class="slide level2 centered-statement">
-<h2>Breakout</h2>
-<p>Brainstorm as a group: What workflows can I use a Claude skill for?</p>
-</section>
-<section id="example-3-2-1-crack-spread" class="slide level2">
-<h2>Example: 3-2-1 crack spread</h2>
-<div class="step-flow-2">
-<div class="step-card">
-<div class="step-title">
-<ol type="1">
-<li>Prompt</li>
-</ol>
-</div>
-<div class="step-desc">
-<p>Ask Claude to get the NY gasoline, NY heating oil, and Cushing WTI prices and compute the 3-2-1 crack spread on a per-barrel basis. Ask Claude to produce a plot.</p>
-</div>
-</div>
-<div class="step-card">
-<div class="step-title">
-<ol start="2" type="1">
-<li>Skill</li>
-</ol>
-</div>
-<div class="step-desc">
-<p>Ask Claude to produce a “crack” skill. On the prompt /crack, Claude should display a plot of the crack spread over the past 12 months</p>
-</div>
-</div>
-</div>
-</section>
-<section id="takeaways" class="slide level2 centered-statement">
-<h2>Takeaways</h2>
-<div class="card card-dark">
-<p>The same job can be a prompt or a skill. Prompt it once to see it work. Save it as a skill when you will run it again.</p>
-</div>
-</section>
-<section id="extra-work" class="slide level2 divider">
-<h2>Extra work</h2>
-</section>
-<section id="your-workflows" class="slide level2 centered-statement">
-<h2>Your workflows</h2>
-<div class="highlight-box">
-<p>Think of a task that you need to perform regularly. Ask Claude to create hypothetical data (reports, Excel files, whatever your task involves) for you to experiment with. Perform the task using a prompt. Create a skill so that it is performed the same way each time.</p>
-</div>
-</section>
-<section id="toward-the-valuation-skill" class="slide level2 band-bottom">
-<h2>Toward the Valuation Skill</h2>
-<p>The third group project is a Valuation Skill for Claude. This week is where it starts.</p>
-<div class="steps">
-<ol type="1">
-<li>Do a valuation with Claude once, by prompting, and iterate until the output is what you want.</li>
-<li>Write down what you had to say every time, and what you had to correct every time.</li>
-<li>That is the content of the skill.</li>
-</ol>
-</div>
-</section>
-<section id="upcoming" class="slide level2 band-bottom">
-<h2>Upcoming</h2>
-<div class="cards cards-2">
-<div class="card card-dark">
-<p><span class="card-title">Week 3: Customizing AI</span></p>
 <ul>
-<li>Creating custom skills</li>
-<li>Sharing as plugins</li>
+<li>To save a note, tell Claude: “remember that …”.</li>
+<li>To read the notes or to turn auto memory off, type <code>/memory</code>.</li>
 </ul>
+<div class="note">
+<p>The folder is <code>~/.claude/projects/&lt;project&gt;/memory/</code>. Claude mode has its own memory, stored in your Claude account: Settings → Your Claude → Claude’s memory.</p>
 </div>
-<div class="card card-light">
-<p><span class="card-title">The course ahead</span></p>
-<ul>
-<li>Week 4: AI-enabled software</li>
-<li>Week 5: Retrieval and fine-tuning</li>
-<li>Week 6: Local models and privacy</li>
-</ul>
-</div>
-</div>
+</section></section>
+<section>
+<section id="reading-and-saving" class="title-slide slide level1 center">
+<h1>Reading and saving</h1>
+<p>Where Claude reads from and saves to in each mode.</p>
+</section>
+<section id="where-claude-reads-from" class="slide level2">
+<h2>Where Claude reads from</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Claude mode</th>
+<th>Code mode, Local</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Files in a prompt</td>
+<td>Attach with +</td>
+<td>Attach with <code>@</code> and the file name</td>
+</tr>
+<tr class="even">
+<td>Project files</td>
+<td>Files uploaded to the project</td>
+<td>All files in the project folder</td>
+</tr>
+<tr class="odd">
+<td>Other folders on your computer</td>
+<td>Only a folder you add, and only while Claude Desktop is open</td>
+<td>Any folder. It looks in the project folder first.</td>
+</tr>
+<tr class="even">
+<td>Connected apps</td>
+<td>Google Drive, Gmail and others, through connectors</td>
+<td>Connectors, databases and APIs</td>
+</tr>
+<tr class="odd">
+<td>The web</td>
+<td>Search and fetch pages</td>
+<td>Search and fetch pages</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="where-claude-saves-to" class="slide level2">
+<h2>Where Claude saves to</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Claude mode</th>
+<th>Code mode, Local</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Code runs on</td>
+<td>Anthropic’s computers</td>
+<td>Your computer</td>
+</tr>
+<tr class="even">
+<td>New files</td>
+<td>In the chat, as a download or an artifact. In a folder you add, in Claude Desktop.</td>
+<td>In the project folder, or in any folder you name</td>
+</tr>
+<tr class="odd">
+<td>Connected apps</td>
+<td>Through connectors, for example a file in Google Drive</td>
+<td>Through connectors</td>
+</tr>
+<tr class="even">
+<td>The conversation</td>
+<td>In your Claude account. It shows in claude.ai and in Claude Desktop.</td>
+<td>On your computer. It does not show in claude.ai.</td>
+</tr>
+</tbody>
+</table>
 
 
-</section>
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>MGMT 675: Generative AI for Finance</p>
+<p>MGMT 675</p>
 </div>
 </div></div>
 
@@ -626,7 +426,7 @@ Kerry Back<br>Jones Graduate School of Business<br>Rice University
         progress: true,
 
         // Display the page number of the current slide
-        slideNumber: 'c/t',
+        slideNumber: 'c',
 
         // 'all', 'print', or 'speaker'
         showSlideNumber: 'all',
@@ -731,7 +531,7 @@ Kerry Back<br>Jones Graduate School of Business<br>Rice University
         previewLinks: false,
 
         // Transition style (none/fade/slide/convex/concave/zoom)
-        transition: 'fade',
+        transition: 'none',
 
         // Transition speed (default/fast/slow)
         transitionSpeed: 'default',

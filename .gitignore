@@ -21,3 +21,6 @@ video/803_video_files/
 
 # HBSP Educator Copies of cases -- licensed for instructor review only, never publish.
 cases/
+
+# Instructor-only material: case generators and solutions. This repo is public.
+instructor/

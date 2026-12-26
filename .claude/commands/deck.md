@@ -28,21 +28,22 @@ it. Commit both.
 
 The `--size 1920x1080` override is the other reason this file exists. The
 skill's 1920x1200 default is 16:10 — deliberately taller than a 1920x1080 deck,
-to give back the margin decktape drops. Every deck here is shoji, which is a
+to give back the margin decktape drops. Every deck here is mint, which is a
 1280x720 (16:9) canvas with `margin: 0`, so there is no margin to give back and
 a 16:10 viewport would just letterbox the slides with bands of page either side.
 1920x1080 is 1.5x the canvas, exactly 16:9, and lands a 1440x810pt page.
 
 | Deck | Theme | Canvas | `--size` | Page |
 |---|---|---|---|---|
-| `week1`–`week6` | `shoji.scss` | 1280x720, 16:9 | 1920x1080 | 1440x810pt |
+| `1_intro`, `2_efficient`, `week3`–`week6` | `mint.scss` | 1280x720, 16:9 | 1920x1080 | 1440x810pt |
 
 A deck built here on another canvas gets a second row, and matches its own
 aspect ratio rather than keeping this number.
 
-Name the deck in full: `/deck week3`. The skill's loose matching splits a stem
-on `_` (it is built for names like `3_teaching`), and `weekN` has no underscore,
-so `/deck 3` matches nothing here. Omit `$1` to export every deck currently
+The skill's loose matching splits a stem on `_`, so a deck named like
+`1_intro` answers to `/deck 1`, `/deck intro` or `/deck 1_intro`. A deck still
+named `weekN` has no underscore, so name it in full: `/deck week3`, not
+`/deck 3`. Omit `$1` to export every deck currently
 rendered under `docs/slides/`. If the name matches nothing the script lists what
 it found; relay that list. Report where the PDF landed and its page count.
 

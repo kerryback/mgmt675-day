@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ironbark Outdoor: The 2027 Forecast</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+
+  <section class="page">
+    <div class="case-head">
+      <div class="eyebrow">MGMT 675 &nbsp;&middot;&nbsp; Case &nbsp;&middot;&nbsp; Assignment</div>
+      <h1 class="display">Ironbark Outdoor:<br>The 2027 Forecast</h1>
+      <div class="rule"></div>
+    </div>
+
+    <p>Ironbark Outdoor makes grills, smokers and patio heaters and sells them through home-improvement and outdoor retailers. It has six product lines. You are an analyst in supply chain planning.</p>
+
+    <p>In the first week of January 2027, Priya Raman, the director of supply chain planning, sends you a message.</p>
+
+    <div class="says"><p>&ldquo;I need a monthly unit forecast for 2027 for each of the six product lines. Purchasing signs the steel and burner contracts at the end of the month, and the contracts are built on this forecast. For years we have used last year&rsquo;s number for the same month. In 2026 that forecast was too low for pellet smokers and too high for charcoal grills. Give me something better, and tell me how far off I should expect it to be.&rdquo;</p></div>
+
+    <p>You have never built a demand forecast.</p>
+
+    <h2>The data</h2>
+
+    <p>The planning team keeps one workbook, ironbark-shipments.xlsx. The shipments sheet has the units shipped to retailers in each month from January 2023 to December 2026, with one column for each product line. Exhibit 1 gives the totals for each year, and Exhibit 2 charts the six lines.</p>
+
+    <p>The notes sheet records two events.</p>
+    <ul>
+      <li>November 2024, patio heaters. A national retailer ran a one-time holiday promotion on patio heaters. It was not repeated.</li>
+      <li>June and July 2025, gas grills. A burner supplier shut down for six weeks, and gas grill orders went unfilled.</li>
+    </ul>
+
+    <div class="exhibit">
+      <div class="cap">Exhibit 1 <span>Units shipped in each year</span></div>
+      <table>
+        <tr><th>Product line</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
+        <tr><td>Gas grills</td><td>49,142</td><td>53,239</td><td>48,902</td><td>55,229</td></tr>
+        <tr><td>Charcoal grills</td><td>30,420</td><td>28,348</td><td>27,490</td><td>25,564</td></tr>
+        <tr><td>Pellet smokers</td><td>11,788</td><td>14,719</td><td>18,101</td><td>23,169</td></tr>
+        <tr><td>Patio heaters</td><td>18,483</td><td>20,669</td><td>17,781</td><td>18,280</td></tr>
+        <tr><td>Covers and tools</td><td>95,916</td><td>100,942</td><td>105,892</td><td>109,764</td></tr>
+        <tr><td>Replacement parts</td><td>37,294</td><td>37,103</td><td>37,868</td><td>39,122</td></tr>
+        <tr class="total"><td>All six lines</td><td>243,043</td><td>255,020</td><td>256,034</td><td>271,128</td></tr>
+      </table>
+    </div>
+
+    <div class="pagefoot"><span>Ironbark Outdoor: The 2027 Forecast</span><span class="pg">1</span></div>
+  </section>
+
+  <section class="page">
+    <div class="exhibit" style="margin-top:0">
+      <div class="cap">Exhibit 2 <span>Units shipped in each month, January 2023 to December 2026</span></div>
+      <img src="ironbark-history.png" alt="Six line charts of monthly units shipped, one for each product line, 2023 to 2026.">
+      <p class="src">Each panel has its own vertical scale.</p>
+    </div>
+
+    <h2>Your assignment</h2>
+
+    <p>Build the 2027 forecast for Priya. Use Claude Desktop. Do the three stages in order.</p>
+
+    <div class="item">
+      <div class="chip">Brainstorm</div>
+      <div class="item-desc">
+        <p>Do not give Claude the workbook yet. Describe Priya&rsquo;s request in your own words and ask how a forecast like this is made. Ask what methods exist, what each method assumes, and when each method fails. Ask how a forecast can be tested before the year it covers has happened. Ask what to do about the two events in the notes sheet. Then choose a method.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="chip">Analyze</div>
+      <div class="item-desc">
+        <p>Give Claude the workbook. Ask it to forecast the units shipped in each month of 2027 for each of the six product lines, with the method you chose.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="chip">Validate</div>
+      <div class="item-desc">
+        <p>Test the method on a year it has not seen.</p>
+        <ol>
+          <li>Apply your method to the data for 2023 to 2025 only. Forecast the 12 months of 2026.</li>
+          <li>Compare that forecast with the units that shipped in 2026. For each product line, add up the absolute errors of the 12 months and divide by the units shipped in the 12 months. State the result as a percent. Compute the same percent for all six lines together.</li>
+          <li>Do the same for the method Ironbark uses now, which forecasts each month of 2026 as the same month of 2025.</li>
+          <li>Check one of the percents yourself, from the monthly numbers.</li>
+          <li>Ask Claude what the test does not tell you about 2027.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="pagefoot"><span>Ironbark Outdoor: The 2027 Forecast</span><span class="pg">2</span></div>
+  </section>
+
+  <section class="page">
+    <h2>What to submit</h2>
+
+    <div class="item">
+      <div class="chip">Forecast</div>
+      <div class="item-desc">
+        <p>A workbook named ironbark-forecast-2027.xlsx. It has one sheet, named forecast, with the same layout as the shipments sheet: a month column that runs from <span class="nb">2027-01</span> to <span class="nb">2027-12</span> and one column for each of the six product lines. Give whole units.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="chip">Memo</div>
+      <div class="item-desc">
+        <p>A memo to Priya Raman of two pages or less. It answers these questions.</p>
+        <ol>
+          <li>What method did you use, in words that Priya can repeat to the purchasing team? Why did you choose it over the other methods you considered?</li>
+          <li>What were the error percents in the 2026 test? Give a table with your method and the current method, for each product line and for all six lines together.</li>
+          <li>What did you do about the two events in the notes sheet, and why?</li>
+          <li>How far off should Priya expect the 2027 forecast to be, line by line? For which line do you trust the forecast least?</li>
+          <li>What did Claude get wrong, or what did you have to correct? How did you find it?</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="chip">Transcript</div>
+      <div class="item-desc">
+        <p>A copy of your conversation with Claude, from the brainstorm to the end.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:14px">The due date and the place to submit are posted with the assignment. After the due date, we will score every forecast in class against the units that Ironbark shipped in 2027, with the error percent defined above.</p>
+
+    <p class="fine">Written for MGMT 675, Spring 2027, Jones Graduate School of Business, Rice University. Ironbark Outdoor and the people in this case are fictional. The data were generated for the case.</p>
+
+    <div class="pagefoot"><span>Ironbark Outdoor: The 2027 Forecast</span><span class="pg">3</span></div>
+  </section>
+
+</body>
+</html>

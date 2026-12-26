@@ -1,0 +1,261 @@
+---
+title: "A Style Guide From Your Own Writing"
+subtitle: "How the mystyle skill was built"
+author: "Kerry Back"
+date: today
+format:
+  revealjs:
+    theme: mint.scss
+    embed-resources: true
+    center: false
+    slide-number: c
+    footer: "MGMT 675: Generative AI for Finance"
+---
+
+## The starting point {.pull}
+
+> If the model brings its own personality into every draft, whose voice is going out under my name?
+
+[Masha Sharma, "Teach AI Your Voice With a Personality Test," AI Advances, October 27, 2026]{.eyebrow}
+
+## The article's five steps
+
+::: {.step-flow-5}
+::: {.step-card}
+[Collect]{.step-title}
+[Only writing from before AI tools]{.step-desc}
+:::
+::: {.step-card}
+[Count]{.step-title}
+[Ten surface features, with a local script]{.step-desc}
+:::
+::: {.step-card}
+[Score]{.step-title}
+[Big Five traits, each with a quoted passage]{.step-desc}
+:::
+::: {.step-card}
+[Shape]{.step-title}
+[Trait adjectives and measured targets in the prompt]{.step-desc}
+:::
+::: {.step-card}
+[Verify]{.step-title}
+[Score each draft against the targets, revise, repeat]{.step-desc}
+:::
+:::
+
+# What was built
+
+A Claude Code skill named mystyle
+
+## The skill
+
+::: {.cards .cards-3}
+::: {.card}
+[A guide]{.card-title}
+
+24 habits of the author, each with a passage quoted from a published paper.
+:::
+::: {.card .card-dark}
+[Ranges]{.card-title}
+
+Seven counts, measured on the author's papers and books.
+:::
+::: {.card}
+[A check]{.card-title}
+
+A script that scores a draft against the ranges and a word list.
+:::
+:::
+
+## The corpus
+
+::: {.stats}
+::: {.stat}
+[19]{.stat-value}
+[articles, 2000 to 2022]{.stat-label}
+:::
+::: {.stat}
+[2]{.stat-value}
+[books]{.stat-label}
+:::
+::: {.stat}
+[17,335]{.stat-value}
+[sentences of prose]{.stat-label}
+:::
+:::
+
+::: {.note}
+All of it was written before AI writing tools.
+:::
+
+## From PDF to prose {.title-left}
+
+- A sentence count needs prose and nothing else.
+- The script removes equations, footnotes, tables, captions, running heads, code and reference lists.
+- Type identifies each one. The body font is the most common font. Smaller type is a footnote. A font from another family is mathematics.
+- Two scanned articles went through OCR.
+
+## Seven counts
+
+| Count | Typical | Range |
+|---|---|---|
+| Median sentence length, in words | 17 | 11 to 23.5 |
+| Variation in sentence length | 0.51 | 0.39 to 0.66 |
+| Short sentences, 12 words or fewer | 33% | 9% to 63% |
+| Long sentences, 30 words or more | 13% | 2% to 31% |
+| Sentences per paragraph | 5.8 | 3.0 to 10.1 |
+| First person per 1,000 words | 12 | 1 to 36 |
+| Questions | 0% | 0% to 3.6% |
+
+::: {.footnote}
+Articles, in stretches of 50 sentences. Mathematics is not counted.
+:::
+
+## How a range is set {.strip-left}
+
+::: {.steps}
+1. Cut each document into stretches of 50 sentences.
+2. Take each count on every stretch.
+3. Give each document the same weight.
+4. The range is the middle 95%.
+:::
+
+::: {.note}
+Ranges also exist for 25, 100 and 200 sentences. A draft is compared with stretches of its own length.
+:::
+
+## {.big-number}
+
+[72]{.stat-value}
+[of 136 words common in model prose never occur in the 21 documents: delve, pivotal, notably, additionally, landscape]{.stat-label}
+
+## Habits in the guide
+
+- The aim is stated in the first paragraph in 12 of the 17 research articles.
+- Results are given as facts. "We show" appears in 13 of the 19 articles.
+- One sentence in 35 begins with "Thus."
+- One sentence in 400 is a question.
+
+::: {.footnote}
+Two of the 19 articles are encyclopedia entries. Every quoted passage in the guide was checked word for word against the text of the source PDF.
+:::
+
+## An entry in the guide {.pull}
+
+> We test the bounds conditionally. We cannot reject that they are valid, but we do reject that they are tight.
+
+[Back, Crotty and Kazempour, Journal of Financial Economics, 2022. Entry: results are short declarative sentences, one result each.]{.eyebrow}
+
+# Testing the check
+
+Three passages written by Claude with no guide
+
+## The test
+
+| Text | Result |
+|---|---|
+| Introduction to an empirical paper, by Claude | Passes all seven counts |
+| Introduction to a theory paper, by Claude | Passes all seven counts |
+| Textbook section, by Claude | Fails one: no sentence of 30 words or more |
+| The author's 21 documents, each in full | 15 pass |
+
+::: {.footnote}
+None of the three passages by Claude uses any of the 72 words.
+:::
+
+## Openings compared
+
+![](images/style-guide-openings.svg){width="100%"}
+
+[The first 60 sentences of each article, and the two introductions by Claude]{.eyebrow}
+
+## What the check catches
+
+- A draft with nearly all short sentences
+- A draft with no sentence of 30 words or more
+- A word the author has never used
+
+::: {.note}
+Prose written with no guide usually passes. The skill tells Claude to write from the guide and to run the check afterward.
+:::
+
+# The article's advice
+
+Kept, changed and dropped
+
+## Kept
+
+| The article | The skill |
+|---|---|
+| Use only writing from before AI tools | All 21 documents predate them |
+| Count surface features with a local script | Seven counts, standard library only |
+| Keep registers apart and never average them | Articles and books have separate ranges |
+| Put the evidence beside every number | Each habit carries a passage, a count, or both |
+| Verify, revise, run again | The exit status is the number of failed checks |
+
+## Changed or dropped
+
+| The article | The skill |
+|---|---|
+| Ten features, with contractions and second person | Seven. Those two were not measured |
+| A banned-word list the author chose | A list found by counting |
+| Targets pasted into a prompt | A guide file the skill reads before writing |
+| Trait adjectives in the prompt | Described habits with quoted passages |
+| Big Five trait scores | Dropped |
+| Speech transcripts for the shape of an argument | Dropped |
+
+# Design
+
+The principles behind the skill
+
+## Principles
+
+::: {.cards .cards-2}
+::: {.card}
+[Evidence for each claim]{.card-title}
+
+Every statement about the author's writing has a quoted passage, a count, or both.
+:::
+::: {.card .card-dark}
+[One way of counting]{.card-title}
+
+Papers and drafts are cleaned the same way. Mathematics is removed from both.
+:::
+::: {.card .card-dark}
+[A static guide]{.card-title}
+
+It changes only when the author edits the file. Nothing is learned automatically.
+:::
+::: {.card}
+[Personal, not project]{.card-title}
+
+It lives in the author's skills folder. A project with coauthors keeps its own guide.
+:::
+:::
+
+## From the skill file {.pull}
+
+> The check is coarse. Prose written with no guidance usually passes it, so a pass does not mean the draft sounds like Kerry.
+
+[SKILL.md, the instructions Claude reads when the skill loads]{.eyebrow}
+
+## Choices the author made {.title-left}
+
+- Papers from 2000 onward
+- All 19 articles, coauthored ones included
+- Keep the check after the test
+- A short sentence has 12 words or fewer
+- The range is the middle 95%
+
+## Using the skill {.strip-left}
+
+::: {.steps}
+1. Claude reads the guide.
+2. Claude writes or revises the draft.
+3. Claude runs the check.
+4. If a count fails, Claude revises and runs the check again.
+:::
+
+```
+python3 ~/.claude/skills/mystyle/scripts/check.py draft.tex
+```
