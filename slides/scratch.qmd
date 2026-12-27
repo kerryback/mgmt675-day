@@ -63,21 +63,6 @@ Make an interactive chart of a 10-year bond's price as its yield moves from 0% t
 :::
 ::::
 
-## Limitation of Code
-
-Try the following in Code mode.
-
-[Prompts]{.label}
-
-::: {.steps}
-1. Write a Python script to compute Apple monthly stock returns for the past 12 months using yfinance to get the data.
-2. Run the script and tell me the returns.
-:::
-
-::: {.note}
-The second prompt should fail unless you have Python installed on your computer, because a Local session in Code mode cannot run Python on Anthropic's servers. Claude may ask to install Python. Say no for now. We do that next.
-:::
-
 ## Claude Code has two modes: local and cloud {.compare}
 
 Avoid the cloud mode, at least for now.  It requires that you have files at GitHub.  We will do everything in the local mode. 

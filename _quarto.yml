@@ -4,8 +4,7 @@ project:
   render:
     - syllabus.qmd
     - slides/1_intro.qmd
-    - slides/2_software.qmd
-    - slides/3_efficient.qmd
+    - slides/2_efficient.qmd
     - slides/week3.qmd
     - slides/week4.qmd
     - slides/week5.qmd

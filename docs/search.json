@@ -1,150 +1,59 @@
 [
   {
-    "objectID": "slides/week1.html#what-you-need-to-know-about-ai",
-    "href": "slides/week1.html#what-you-need-to-know-about-ai",
-    "title": "MGMT 675 - Week 1",
-    "section": "What you need to know about AI",
-    "text": "What you need to know about AI\n\n\nIt can build anything you can imagine (and more)\nIt is a great brainstorming partner\nYou can’t trust it for making decisions\nIt comes with security risks"
+    "objectID": "slides/2_efficient.html#a-project-in-each-mode",
+    "href": "slides/2_efficient.html#a-project-in-each-mode",
+    "title": "2. Working Efficiently with AI",
+    "section": "A project in each mode",
+    "text": "A project in each mode\n\n\nClaude mode\n\nA project is a workspace in your Claude account\nIt holds instructions, uploaded files, and its chats\nIt is the same in claude.ai and in Claude Desktop\n\n\nCode mode\n\nA project is a folder on your computer\nIt holds your files and a CLAUDE.md file of instructions\nYou pick the folder when you start a session"
   },
   {
-    "objectID": "slides/week1.html#how-does-ai-work",
-    "href": "slides/week1.html#how-does-ai-work",
-    "title": "MGMT 675 - Week 1",
-    "section": "How does AI work?",
-    "text": "How does AI work?\n\nAn LLM (large language model) reads text and predicts the next word and then the next word, etc., until it predicts &lt;stop turn&gt;\nImage generation is different but is also sequential predictions\nExcept for images, everything AI does comes from the words it predicts"
+    "objectID": "slides/2_efficient.html#standing-instructions",
+    "href": "slides/2_efficient.html#standing-instructions",
+    "title": "2. Working Efficiently with AI",
+    "section": "Standing instructions",
+    "text": "Standing instructions\nClaude reads them at the start of every conversation.\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode\n\n\n\n\nStored\nIn your Claude account, in the cloud\nIn files on your computer\n\n\nAll your work\nSettings → Your Claude → Instructions for Claude\n~/.claude/CLAUDE.md\n\n\nOne project\nThe instructions of the project\nCLAUDE.md in the project folder\n\n\n\n\n~ is your home folder: /Users/yourname on a Mac, C:\\Users\\yourname on Windows. In Code mode, /init writes a first CLAUDE.md from the files in the folder, and /memory opens the CLAUDE.md files for editing."
   },
   {
-    "objectID": "slides/week1.html#what-is-an-agent",
-    "href": "slides/week1.html#what-is-an-agent",
-    "title": "MGMT 675 - Week 1",
-    "section": "What is an agent?",
-    "text": "What is an agent?\n\nAn agent is software that takes actions at the discretion of an LLM\nIt consists of a harness + model\nThe harness has tools and describes them to the LLM\nThe LLM can say &lt;use tool X with these inputs ...&gt;\nThe harness uses the tool and sends the result back to the LLM\nThe model reads the results and can tell the harness to use the tool again or use a different tool or reply to the user (stop turn)"
+    "objectID": "slides/2_efficient.html#two-of-my-instructions",
+    "href": "slides/2_efficient.html#two-of-my-instructions",
+    "title": "2. Working Efficiently with AI",
+    "section": "Two of my instructions",
+    "text": "Two of my instructions\nFrom my ~/.claude/CLAUDE.md. They apply to all my work in Code mode.\n\nWhen explaining things to me or giving me steps to follow, write in the spirit of ASD STE100 (Simplified Technical English): short, direct sentences in active voice; one action per procedural step; one term for one thing, with no synonyms swapped in for variety. Keep the reasoning: say why, not just what. This does not apply to writing meant for other readers (papers, slides, emails, documents), which follows its audience and any relevant skill.\n\n\nWhenever a judgment call must be made for which multiple options are defensible, do not choose. Present the options to me and expend equal effort in describing the virtues of each option."
   },
   {
-    "objectID": "slides/week1.html#types-of-tools",
-    "href": "slides/week1.html#types-of-tools",
-    "title": "MGMT 675 - Week 1",
-    "section": "Types of tools",
-    "text": "Types of tools\n\n\nFiles\nRead, write and edit files in a folder\n\n\nCode\nRun shell commands and Python scripts\n\n\nWeb\nSearch the web and fetch pages\n\n\nConnectors\nEmail, calendar, cloud drives and databases, through MCP\n\n\nComputer use\nClick, type and take screenshots in a browser or on the desktop\n\n\nSubagents\nStart another agent and read its report"
+    "objectID": "slides/2_efficient.html#what-to-put-in-instructions",
+    "href": "slides/2_efficient.html#what-to-put-in-instructions",
+    "title": "2. Working Efficiently with AI",
+    "section": "What to put in instructions",
+    "text": "What to put in instructions\n\nWhat the project is\nWhere its files are and what each file is\nThe formats you want for output\nWhat Claude must ask about first\n\nExample: a CLAUDE.md for a course project\nThis is my valuation project for corporate finance.\nThe data folder holds the financial statements.\nDo not edit the files in the data folder.\nSave new workbooks in the output folder.\nShow formulas in cells, not pasted values.\nAsk before you use data that I did not give you."
   },
   {
-    "objectID": "slides/week1.html#ways-to-use-claude",
-    "href": "slides/week1.html#ways-to-use-claude",
-    "title": "MGMT 675 - Week 1",
-    "section": "Ways to use Claude",
-    "text": "Ways to use Claude\n\n\n\n\n\n\n\n\n\nWhat it is\nCode runs on\n\n\n\n\nclaude.ai\nClaude in a browser\nAnthropic’s computers\n\n\nClaude Desktop, Chat mode\nThe same as claude.ai, plus access to folders on your computer\nAnthropic’s computers\n\n\nClaude Desktop, Code mode\nClaude Code in the desktop app\nYour computer\n\n\nClaude Code CLI\nClaude Code in a terminal\nYour computer\n\n\nClaude Code in VS Code and related IDEs (integrated development environments)\nClaude Code in a code editor\nYour computer\n\n\n\n\nPower users use Code in some form with local Python etc."
+    "objectID": "slides/2_efficient.html#auto-memory",
+    "href": "slides/2_efficient.html#auto-memory",
+    "title": "2. Working Efficiently with AI",
+    "section": "Auto memory",
+    "text": "Auto memory\nIn Code mode, Claude also keeps notes that it writes itself. Auto memory is on by default in Local sessions.\n\n\n\n\n\n\n\n\n\nCLAUDE.md\nAuto memory\n\n\n\n\nWritten by\nYou\nClaude\n\n\nHolds\nInstructions and rules\nYour preferences, your corrections, and facts about the project that are not in its files\n\n\nStored\nIn the project folder or in ~/.claude\nOn your computer, in a folder for each project\n\n\nLoaded\nAt the start of every session\nAt the start of every session: the first 200 lines of the index, MEMORY.md\n\n\n\n\nTo save a note, tell Claude: “remember that …”.\nTo read the notes or to turn auto memory off, type /memory.\n\n\nThe folder is ~/.claude/projects/&lt;project&gt;/memory/. Claude mode has its own memory, stored in your Claude account: Settings → Your Claude → Claude’s memory."
   },
   {
-    "objectID": "slides/week1.html#signing-in",
-    "href": "slides/week1.html#signing-in",
-    "title": "MGMT 675 - Week 1",
-    "section": "Signing in",
-    "text": "Signing in\n\nGo to claude.ai in a browser, or download Claude Desktop from claude.com/download.\nWhen either first starts, it asks you to sign in. Enter netid@rice.edu.\nAfter you enter your Rice email address, a “Continue with SSO” button will appear. Click it.\n\n\nIf you already have a Claude account under netid@rice.edu, SSO sign-in still works. After signing in, a dropdown menu at the bottom left of the sidebar lets you choose between that account and the William Marsh Rice enterprise account."
+    "objectID": "slides/2_efficient.html#where-claude-reads-from",
+    "href": "slides/2_efficient.html#where-claude-reads-from",
+    "title": "2. Working Efficiently with AI",
+    "section": "Where Claude reads from",
+    "text": "Where Claude reads from\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode, Local\n\n\n\n\nFiles in a prompt\nAttach with +\nAttach with @ and the file name\n\n\nProject files\nFiles uploaded to the project\nAll files in the project folder\n\n\nOther folders on your computer\nOnly a folder you add, and only while Claude Desktop is open\nAny folder. It looks in the project folder first.\n\n\nConnected apps\nGoogle Drive, Gmail and others, through connectors\nConnectors, databases and APIs\n\n\nThe web\nSearch and fetch pages\nSearch and fetch pages"
   },
   {
-    "objectID": "slides/week1.html#what-is-in-claude.ai",
-    "href": "slides/week1.html#what-is-in-claude.ai",
-    "title": "MGMT 675 - Week 1",
-    "section": "What is in claude.ai",
-    "text": "What is in claude.ai\n\n\nProjects\nA workspace with its own files and standing instructions. One per course.\n\n\nArtifacts\nCharts, small apps, and documents that render beside the chat.\n\n\nCustomize\nInstall skills, or connectors to Google Drive, Gmail, and many other apps."
+    "objectID": "slides/2_efficient.html#where-claude-saves-to",
+    "href": "slides/2_efficient.html#where-claude-saves-to",
+    "title": "2. Working Efficiently with AI",
+    "section": "Where Claude saves to",
+    "text": "Where Claude saves to\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode, Local\n\n\n\n\nCode runs on\nAnthropic’s computers\nYour computer\n\n\nNew files\nIn the chat, as a download or an artifact. In a folder you add, in Claude Desktop.\nIn the project folder, or in any folder you name\n\n\nConnected apps\nThrough connectors, for example a file in Google Drive\nThrough connectors\n\n\nThe conversation\nIn your Claude account. It shows in claude.ai and in Claude Desktop.\nOn your computer. It does not show in claude.ai."
   },
   {
-    "objectID": "slides/week1.html#setting-up-a-project",
-    "href": "slides/week1.html#setting-up-a-project",
-    "title": "MGMT 675 - Week 1",
-    "section": "Setting up a Project",
-    "text": "Setting up a Project\n\nProjects → New project. Name it. For example, create a separate project for each class with the class name.\nAdd instructions: what the project is about and any specific instructions for Claude for the project.\nUpload any non-copyrighted materials that are needed for the project.\nStart each new chat inside the project.\n\n\nChats in a project see its files and instructions. Chats outside it do not."
-  },
-  {
-    "objectID": "slides/week1.html#artifacts",
-    "href": "slides/week1.html#artifacts",
-    "title": "MGMT 675 - Week 1",
-    "section": "Artifacts",
-    "text": "Artifacts\n\nAn artifact is something Claude makes for you to show others: a document, a deck, a dashboard, or a small interactive tool.\nIt opens beside the conversation. You can edit it, come back to it, and download it.\nYour artifacts are listed under Artifacts in the sidebar.\nPublishing artifacts is under policy review at Rice. To share one now, download it and send the file.\n\n\nPrompt\nMake an interactive chart of a 10-year bond’s price as its yield moves from 0% to 10%. The bond pays a 5% annual coupon. Add a slider for the yield."
-  },
-  {
-    "objectID": "slides/week1.html#customize",
-    "href": "slides/week1.html#customize",
-    "title": "MGMT 675 - Week 1",
-    "section": "Customize",
-    "text": "Customize\n\n\nSkills and plugins\n\nInstructions and files that Claude loads when a task needs them\nBuilt-in skills for Word, Excel, PowerPoint, and PDF\nTo add your own: Customize → Skills, then upload the skill as a ZIP file\n\n\nConnectors\n\nAccess to Google Drive, Gmail, Calendar, and many other apps\nClaude asks before it acts in a connected app"
-  },
-  {
-    "objectID": "slides/week1.html#the-chat-tab-of-claude-desktop",
-    "href": "slides/week1.html#the-chat-tab-of-claude-desktop",
-    "title": "MGMT 675 - Week 1",
-    "section": "The Chat tab of Claude Desktop",
-    "text": "The Chat tab of Claude Desktop\n\n\nSame as claude.ai, synced\n\nChats, projects, and history\nArtifacts\nSkills and connectors\n\n\nAdded in the app\n\nAccess to folders on your computer: Claude reads, organizes, and creates files there\nTo add a folder: click + in the prompt box, click Add folder, and pick the folder\nCode still runs in Anthropic’s cloud"
-  },
-  {
-    "objectID": "slides/week1.html#brainstorm-analyze-validate",
-    "href": "slides/week1.html#brainstorm-analyze-validate",
-    "title": "MGMT 675 - Week 1",
-    "section": "Brainstorm, analyze, validate",
-    "text": "Brainstorm, analyze, validate\n\n\nBrainstorm Ask Claude how a problem like this is solved. Choose a method.\n\n\nAnalyze Give Claude the data. Ask it to apply that method.\n\n\nValidate Test the result with a separate check. Ask Claude for the evidence that it is right.\n\n\n\nCase: Kestrel Point Energy, the service desk schedule"
-  },
-  {
-    "objectID": "slides/week1.html#the-code-tab",
-    "href": "slides/week1.html#the-code-tab",
-    "title": "MGMT 675 - Week 1",
-    "section": "The Code tab",
-    "text": "The Code tab\n\n\n\n\nClick Code at the top of the window.\nPick a project folder.\nType a request."
-  },
-  {
-    "objectID": "slides/week1.html#starting-a-session",
-    "href": "slides/week1.html#starting-a-session",
-    "title": "MGMT 675 - Week 1",
-    "section": "Starting a session",
-    "text": "Starting a session\n\n\n\n\n\n\n\n\nLocal\nWhere the work runs\n\n\nexample\nThe project folder\n\n\nManual\nThe permission mode\n\n\nSonnet 5 · High\nThe model and its effort setting"
-  },
-  {
-    "objectID": "slides/week1.html#the-project-folder",
-    "href": "slides/week1.html#the-project-folder",
-    "title": "MGMT 675 - Week 1",
-    "section": "The project folder",
-    "text": "The project folder\n\n\n\n\n\n\nClick the folder name above the prompt box and choose Open folder…\nClaude looks in this folder first. It can still work outside it."
-  },
-  {
-    "objectID": "slides/week1.html#local-or-cloud",
-    "href": "slides/week1.html#local-or-cloud",
-    "title": "MGMT 675 - Week 1",
-    "section": "Local or Cloud",
-    "text": "Local or Cloud\n\n\nLocal\n\nRuns on your computer\nUses the software installed on it\nCan reach your files, the internet, databases and APIs\nSessions stay on your computer. They do not appear in claude.ai.\n\n\nCloud\n\nRuns on Anthropic’s computers\nWorks on a GitHub repository"
-  },
-  {
-    "objectID": "slides/week1.html#permission-modes",
-    "href": "slides/week1.html#permission-modes",
-    "title": "MGMT 675 - Week 1",
-    "section": "Permission modes",
-    "text": "Permission modes\nThe selector is in the row under the prompt box.\n\n\n\n\n\n\n\nMode\nWhat Claude does\n\n\n\n\nManual\nAsks before every edit and every command\n\n\nAccept edits\nMakes edits without asking. Still asks before commands.\n\n\nPlan\nReads and proposes a plan. Changes nothing.\n\n\nAuto\nDoes not ask. A classifier checks each action and blocks risky ones.\n\n\nBypass permissions\nNo prompts and no checks"
-  },
-  {
-    "objectID": "slides/week1.html#software-for-local-sessions",
-    "href": "slides/week1.html#software-for-local-sessions",
-    "title": "MGMT 675 - Week 1",
-    "section": "Software for Local sessions",
-    "text": "Software for Local sessions\nA Local session runs code with the software on your computer.\n\n\n\n\nWhere to get it\nCheck in a terminal\n\n\n\n\nPython\npython.org/downloads\npython --version\n\n\nNode.js\nnodejs.org, the LTS version\nnode --version\n\n\nGit\ngit-scm.com on Windows. Most Macs have it.\ngit --version\n\n\n\n\nWindows: on the first screen of the Python installer, check Add python.exe to PATH. Mac: install Homebrew, then run brew install python."
-  },
-  {
-    "objectID": "slides/week1.html#while-claude-works",
-    "href": "slides/week1.html#while-claude-works",
-    "title": "MGMT 675 - Week 1",
-    "section": "While Claude works",
-    "text": "While Claude works\n\n\n\n\n\n\n\nEsc or the stop button\nStops Claude and keeps the conversation\n\n\nType a message and press Enter\nClaude reads it after its current action\n\n\n@ and a file name\nAttaches the file\n\n\n/\nLists the slash commands\n\n\n+ New in the sidebar\nStarts a new conversation"
-  },
-  {
-    "objectID": "slides/week1.html#model-choices",
-    "href": "slides/week1.html#model-choices",
-    "title": "MGMT 675 - Week 1",
-    "section": "Model choices",
-    "text": "Model choices\n\n\n\n\n\n\n\nModel\nAnthropic’s description\n\n\n\n\nHaiku\n“the fastest and cheapest option, well suited to quick lookups, simple edits”\n\n\nSonnet\n“the right choice for the large majority of coding work”\n\n\nOpus\n“deeper reasoning for harder problems”; “uses meaningfully more of your quota”\n\n\nFable\n“the world’s most advanced models for coding and knowledge work”\n\n\n\n\nclaude.ai and Claude mode: click the model name next to the send button. Code mode: type /model."
-  },
-  {
-    "objectID": "slides/week1.html#effort-choices",
-    "href": "slides/week1.html#effort-choices",
-    "title": "MGMT 675 - Week 1",
-    "section": "Effort choices",
-    "text": "Effort choices\nEffort sets how much Claude thinks before it answers. “Higher effort means more thorough responses, but they take longer and use more tokens.”\n\n\n\n\n\n\n\nEffort\nAnthropic’s description\n\n\n\n\nLow, Medium\n“work well for routine tasks and stretch your usage further”\n\n\nHigh\n“the best overall balance of quality and speed”\n\n\nExtra high\n“designed for long-running coding and agentic tasks”\n\n\nMax\n“the most thorough option, best for tasks requiring the deepest possible reasoning”\n\n\n\n\nclaude.ai and Claude mode: click the model name, then Effort. Code mode: type /effort."
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Agentic AI: Personal and Enterprise",
+    "section": "",
+    "text": "Instructor\nKerry Back\nJ. Howard Creekmore Professor of Finance and Professor of Economics\nkerry.e.back@rice.edu\n\n\nMeeting Schedule\nMcNair 212\nTTh 12:30–2:00\n01/19/2027 – 02/25/2027\n\n\nCourse Description\nAn AI agent is a language model connected to tools. The model decides what to do, and the software around it carries out the action: it reads and writes files, runs code, searches the web, and works in your email, calendar, and databases. It does a piece of work and hands you the result — a spreadsheet, a report, a slide deck, or a working application.\nFour facts about agents organize the course.\n\nAn agent can build almost anything you can describe.\nAI agents are great brainstorming partners.\nYou cannot trust an agent to make decisions: they are good at writing code and poor at judgment.\nAgents bring security risks.\n\nThe course title names two applications. Personal use is your own work: analyzing data, producing documents, building software that automates a task you repeat, and running a personal assistant on your email and calendar. Enterprise use is work that other people depend on: writing a procedure down as a skill so that a colleague gets the same result you do, building an agent with a defined job, deploying software, sharing plugins across a team, and deciding which model to use and where it runs. The tools are the same in both settings.\nThe course is hands-on. You work on your own computer in every class, and the weekly assignments ask you to build something with what we covered.\n\n\nLearning Objectives\nBy the end of the course, you should be able to:\n\nDirect an agent to do real work for you — data analysis, documents, and software — and set it up with the standing instructions, skills, and connectors that fit how you work.\nExplain how a language model produces its output, predict where it will fail, and verify what an agent gives you before you rely on it.\nCustomize and build: write a skill, build a custom agent, deploy an application, and package your work so that someone else can use it.\nEvaluate an agent for use in an organization: what data it touches, what it is permitted to do, what can go wrong, and when a local or open-weight model is the right choice.\n\n\n\nTopics\nThe course covers the topics below.\n\nAI fundamentals: agents, sandboxing, MCP connectors, system prompts, skills, plugins\nAI reliability: how language models work, why they are good at coding and fail at judgment, effective prompting, verifying AI output\nAI outputs: Office documents, HTML and Markdown, vibe coding software to automate workflows\nCustomizing AI: skills that customize a generic agent, creating custom agents, AI wrapper businesses, AI security issues\nApplications and sharing: personal assistants, data retrieval and analysis, deploying software, sharing plugins in a marketplace\nAdditional topics: open-weight models, running models locally, retrieval-augmented generation, adding voice to an agent\n\n\n\nAI Tools\nRice provides each student with a Claude account. Sign in with netid@rice.edu at claude.ai or in the Claude Desktop app. We use Claude in the browser, Claude Desktop, and Claude Code.\nBring a laptop to every class. Early in the course, we install Claude Desktop and the other software we need (Python, Node.js, Git, the GitHub CLI, and LibreOffice). Claude does the installation; the instructions are at mgmt67501.kerryback.com/install.html.\n\n\nGrading\nGrades are based on individual weekly assignments. Each assignment asks you to apply the material from that week’s classes. You do the work yourself and submit your own result.\n\n\nSlides and Other Materials\nSlide decks and files are posted on the course home page as we reach each topic.\n\n\nHonor Code\nThe Rice University honor code applies to all work in this course. Use of generative AI is of course permitted. The weekly assignments are individual work.\n\n\nDisability Accommodations\nAny student with a documented disability requiring accommodations in this course is encouraged to contact me outside of class. All discussions will remain confidential. Any adjustments or accommodations regarding assignments must be made in advance. Students with disabilities should also contact Disability Support Services in the Allen Center."
   },
   {
     "objectID": "slides/1_intro.html#what-you-need-to-know-about-ai",
@@ -175,342 +84,6 @@
     "text": "Types of tools\n\n\nFiles\nRead, write and edit files in a folder\n\n\nCode\nRun shell commands and Python scripts\n\n\nWeb\nSearch the web and fetch pages\n\n\nConnectors\nEmail, calendar, cloud drives and databases, through MCP (model context protocol)\n\n\nComputer use\nClick, type and take screenshots in a browser or on the desktop\n\n\nSubagents\nStart another agent and read its report"
   },
   {
-    "objectID": "slides/1_intro.html#ways-to-use-claude",
-    "href": "slides/1_intro.html#ways-to-use-claude",
-    "title": "1. Introduction",
-    "section": "Ways to use Claude",
-    "text": "Ways to use Claude\n\n\n\n\n\n\n\n\n\nWhat it is\nCode runs on\n\n\n\n\nclaude.ai\nClaude in a browser\nAnthropic’s computers\n\n\nClaude Desktop, Claude mode\nThe same as claude.ai, plus access to folders on your computer\nAnthropic’s computers\n\n\nClaude Desktop, Code mode\nClaude Code in the desktop app\nYour computer\n\n\nClaude Code CLI\nClaude Code in a terminal\nYour computer\n\n\nClaude Code in VS Code and related IDEs (integrated development environments)\nClaude Code in a code editor\nYour computer\n\n\nClaude Code on the web\nClaude Code in a browser, at claude.ai/code\nAnthropic’s computers, or your computer\n\n\nClaude phone app, Code tab\nClaude Code on your phone\nAnthropic’s computers, or your computer\n\n\n\n\nFor the web and phone rows, see Code mode on web and phone and Remote Control."
-  },
-  {
-    "objectID": "slides/1_intro.html#signing-in",
-    "href": "slides/1_intro.html#signing-in",
-    "title": "1. Introduction",
-    "section": "Signing in",
-    "text": "Signing in\n\nGo to claude.ai in a browser, or download Claude Desktop from claude.com/download.\nWhen either first starts, it asks you to sign in. Enter netid@rice.edu.\nAfter you enter your Rice email address, a “Continue with SSO” button will appear. Click it.\n\n\nIf you already have a Claude account under netid@rice.edu, SSO sign-in still works. After signing in, a dropdown menu at the bottom left of the sidebar lets you choose between that account and the William Marsh Rice enterprise account."
-  },
-  {
-    "objectID": "slides/1_intro.html#what-is-in-claude.ai",
-    "href": "slides/1_intro.html#what-is-in-claude.ai",
-    "title": "1. Introduction",
-    "section": "What is in claude.ai",
-    "text": "What is in claude.ai\n\n\nProjects\nA workspace with its own files and standing instructions. One per course.\n\n\nArtifacts\nCharts, small apps, and documents that render beside the chat.\n\n\nCustomize\nInstall skills, or connectors to Google Drive, Gmail, and many other apps."
-  },
-  {
-    "objectID": "slides/1_intro.html#setting-up-a-project",
-    "href": "slides/1_intro.html#setting-up-a-project",
-    "title": "1. Introduction",
-    "section": "Setting up a Project",
-    "text": "Setting up a Project\n\nProjects → New project. Name it. For example, create a separate project for each class with the class name.\nAdd instructions: what the project is about and any specific instructions for Claude for the project.\nUpload any non-copyrighted materials that are needed for the project.\nStart each new chat inside the project.\n\n\nChats in a project see its files and instructions. Chats outside it do not."
-  },
-  {
-    "objectID": "slides/1_intro.html#artifacts",
-    "href": "slides/1_intro.html#artifacts",
-    "title": "1. Introduction",
-    "section": "Artifacts",
-    "text": "Artifacts\n\nAn artifact is something Claude makes for you to show others: a document, a deck, a dashboard, or a small interactive tool.\nIt opens beside the conversation. You can edit it, come back to it, and download it.\nYour artifacts are saved in Your library, in the left sidebar, under the Artifacts tab. The address is claude.ai/artifacts.\nYour library replaced the Artifacts row of the sidebar on December 14, 2026. The phone apps kept the Artifacts row.\nPublishing artifacts is under policy review at Rice. To share one now, download it and send the file.\n\n\nPrompt\nMake an interactive chart of a 10-year bond’s price as its yield moves from 0% to 10%. The bond pays a 5% annual coupon. Add a slider for the yield."
-  },
-  {
-    "objectID": "slides/1_intro.html#customize",
-    "href": "slides/1_intro.html#customize",
-    "title": "1. Introduction",
-    "section": "Customize",
-    "text": "Customize\n\n\nSkills and plugins\n\nInstructions and files that Claude loads when a task needs them\nBuilt-in skills for Word, Excel, PowerPoint, and PDF\nTo add your own: Customize → Skills, then upload the skill as a ZIP file\n\n\nConnectors\n\nAccess to Google Drive, Gmail, Calendar, and many other apps\nClaude asks before it acts in a connected app"
-  },
-  {
-    "objectID": "slides/1_intro.html#the-chat-tab-of-claude-desktop",
-    "href": "slides/1_intro.html#the-chat-tab-of-claude-desktop",
-    "title": "1. Introduction",
-    "section": "The Chat tab of Claude Desktop",
-    "text": "The Chat tab of Claude Desktop\n\n\nSame as claude.ai, synced\n\nChats, projects, and history\nArtifacts\nSkills and connectors\n\n\nAdded in the app\n\nAccess to folders on your computer: Claude reads, organizes, and creates files there\nTo add a folder: click + in the prompt box, click Add folder, and pick the folder\nCode still runs in Anthropic’s cloud"
-  },
-  {
-    "objectID": "slides/1_intro.html#brainstorm-analyze-validate",
-    "href": "slides/1_intro.html#brainstorm-analyze-validate",
-    "title": "1. Introduction",
-    "section": "Brainstorm, analyze, validate",
-    "text": "Brainstorm, analyze, validate\n\n\nBrainstorm Ask Claude how a problem like this is solved. Choose a method.\n\n\nAnalyze Give Claude the data. Ask it to apply that method.\n\n\nValidate Test the result with a separate check. Ask Claude for the evidence that it is right.\n\n\n\nCase: Kestrel Point Energy, the service desk schedule"
-  },
-  {
-    "objectID": "slides/1_intro.html#the-code-tab",
-    "href": "slides/1_intro.html#the-code-tab",
-    "title": "1. Introduction",
-    "section": "The Code tab",
-    "text": "The Code tab\n\n\n\n\nClick Code at the top of the window.\nPick a project folder.\nType a request."
-  },
-  {
-    "objectID": "slides/1_intro.html#starting-a-session",
-    "href": "slides/1_intro.html#starting-a-session",
-    "title": "1. Introduction",
-    "section": "Starting a session",
-    "text": "Starting a session\n\n\n\n\n\n\n\n\nLocal\nWhere the work runs\n\n\nexample\nThe project folder\n\n\nManual\nThe permission mode\n\n\nSonnet 5 · High\nThe model and its effort setting"
-  },
-  {
-    "objectID": "slides/1_intro.html#the-project-folder",
-    "href": "slides/1_intro.html#the-project-folder",
-    "title": "1. Introduction",
-    "section": "The project folder",
-    "text": "The project folder\n\n\n\n\n\n\nClick the folder name above the prompt box and choose Open folder…\nClaude looks in this folder first. It can still work outside it."
-  },
-  {
-    "objectID": "slides/1_intro.html#local-or-cloud",
-    "href": "slides/1_intro.html#local-or-cloud",
-    "title": "1. Introduction",
-    "section": "Local or Cloud",
-    "text": "Local or Cloud\n\n\nLocal\n\nRuns on your computer\nUses the software installed on it\nCan reach your files, the internet, databases and APIs\nSessions stay on your computer. They do not appear in claude.ai.\n\n\nCloud\n\nRuns on Anthropic’s computers\nWorks on a GitHub repository"
-  },
-  {
-    "objectID": "slides/1_intro.html#permission-modes",
-    "href": "slides/1_intro.html#permission-modes",
-    "title": "1. Introduction",
-    "section": "Permission modes",
-    "text": "Permission modes\nThe selector is in the row under the prompt box.\n\n\n\n\n\n\n\nMode\nWhat Claude does\n\n\n\n\nManual\nAsks before every edit and every command\n\n\nAccept edits\nMakes edits without asking. Still asks before commands.\n\n\nPlan\nReads and proposes a plan. Changes nothing.\n\n\nAuto\nDoes not ask. A classifier checks each action and blocks risky ones.\n\n\nBypass permissions\nNo prompts and no checks"
-  },
-  {
-    "objectID": "slides/1_intro.html#while-claude-works",
-    "href": "slides/1_intro.html#while-claude-works",
-    "title": "1. Introduction",
-    "section": "While Claude works",
-    "text": "While Claude works\n\n\n\n\n\n\n\nEsc or the stop button\nStops Claude and keeps the conversation\n\n\nType a message and press Enter\nClaude reads it after its current action\n\n\n@ and a file name\nAttaches the file\n\n\n/\nLists the slash commands\n\n\n+ New in the sidebar\nStarts a new conversation"
-  },
-  {
-    "objectID": "slides/1_intro.html#model-choices",
-    "href": "slides/1_intro.html#model-choices",
-    "title": "1. Introduction",
-    "section": "Model choices",
-    "text": "Model choices\n\n\n\n\n\n\n\nModel\nAnthropic’s description\n\n\n\n\nHaiku\n“the fastest and cheapest option, well suited to quick lookups, simple edits”\n\n\nSonnet\n“a good choice for lighter, well-scoped tasks”; “fast, capable, and cost-efficient”\n\n\nOpus\n“the recommended starting point for most coding”; “deeper reasoning for harder problems”; “uses meaningfully more of your quota”\n\n\nFable\n“for your hardest and longest-running tasks”\n\n\n\n\nclaude.ai and Claude mode: click the model name next to the send button. Code mode: type /model."
-  },
-  {
-    "objectID": "slides/1_intro.html#effort-choices",
-    "href": "slides/1_intro.html#effort-choices",
-    "title": "1. Introduction",
-    "section": "Effort choices",
-    "text": "Effort choices\nEffort sets how much Claude thinks before it answers. “Higher effort means more thorough responses, but they take longer and use more tokens.”\n\n\n\n\n\n\n\nEffort\nAnthropic’s description\n\n\n\n\nLow, Medium\n“work well for routine tasks and stretch your usage further”\n\n\nHigh\n“the best overall balance of quality and speed”\n\n\nExtra high\n“designed for long-running coding and agentic tasks”\n\n\nMax\n“the most thorough option, best for tasks requiring the deepest possible reasoning”\n\n\n\n\nclaude.ai and Claude mode: click the model name, then Effort. Code mode: type /effort."
-  },
-  {
-    "objectID": "slides/2_efficient.html#a-project-in-each-mode",
-    "href": "slides/2_efficient.html#a-project-in-each-mode",
-    "title": "2. Working Efficiently with AI",
-    "section": "A project in each mode",
-    "text": "A project in each mode\n\n\nClaude mode\n\nA project is a workspace in your Claude account\nIt holds instructions, uploaded files, and its chats\nIt is the same in claude.ai and in Claude Desktop\n\n\nCode mode\n\nA project is a folder on your computer\nIt holds your files and a CLAUDE.md file of instructions\nYou pick the folder when you start a session"
-  },
-  {
-    "objectID": "slides/2_efficient.html#standing-instructions",
-    "href": "slides/2_efficient.html#standing-instructions",
-    "title": "2. Working Efficiently with AI",
-    "section": "Standing instructions",
-    "text": "Standing instructions\nClaude reads them at the start of every conversation.\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode\n\n\n\n\nStored\nIn your Claude account, in the cloud\nIn files on your computer\n\n\nAll your work\nSettings → Your Claude → Instructions for Claude\n~/.claude/CLAUDE.md\n\n\nOne project\nThe instructions of the project\nCLAUDE.md in the project folder\n\n\n\n\n~ is your home folder: /Users/yourname on a Mac, C:\\Users\\yourname on Windows. In Code mode, /init writes a first CLAUDE.md from the files in the folder, and /memory opens the CLAUDE.md files for editing."
-  },
-  {
-    "objectID": "slides/2_efficient.html#what-to-put-in-instructions",
-    "href": "slides/2_efficient.html#what-to-put-in-instructions",
-    "title": "2. Working Efficiently with AI",
-    "section": "What to put in instructions",
-    "text": "What to put in instructions\n\nWhat the project is\nWhere its files are and what each file is\nThe formats you want for output\nWhat Claude must ask about first\n\nExample: a CLAUDE.md for a course project\nThis is my valuation project for corporate finance.\nThe data folder holds the financial statements.\nDo not edit the files in the data folder.\nSave new workbooks in the output folder.\nShow formulas in cells, not pasted values.\nAsk before you use data that I did not give you."
-  },
-  {
-    "objectID": "slides/2_efficient.html#where-claude-reads-from",
-    "href": "slides/2_efficient.html#where-claude-reads-from",
-    "title": "2. Working Efficiently with AI",
-    "section": "Where Claude reads from",
-    "text": "Where Claude reads from\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode, Local\n\n\n\n\nFiles in a prompt\nAttach with +\nAttach with @ and the file name\n\n\nProject files\nFiles uploaded to the project\nAll files in the project folder\n\n\nOther folders on your computer\nOnly a folder you add, and only while Claude Desktop is open\nAny folder. It looks in the project folder first.\n\n\nConnected apps\nGoogle Drive, Gmail and others, through connectors\nConnectors, databases and APIs\n\n\nThe web\nSearch and fetch pages\nSearch and fetch pages"
-  },
-  {
-    "objectID": "slides/2_efficient.html#where-claude-saves-to",
-    "href": "slides/2_efficient.html#where-claude-saves-to",
-    "title": "2. Working Efficiently with AI",
-    "section": "Where Claude saves to",
-    "text": "Where Claude saves to\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode, Local\n\n\n\n\nCode runs on\nAnthropic’s computers\nYour computer\n\n\nNew files\nIn the chat, as a download or an artifact. In a folder you add, in Claude Desktop.\nIn the project folder, or in any folder you name\n\n\nConnected apps\nThrough connectors, for example a file in Google Drive\nThrough connectors\n\n\nThe conversation\nIn your Claude account. It shows in claude.ai and in Claude Desktop.\nOn your computer. It does not show in claude.ai."
-  },
-  {
-    "objectID": "slides/2_efficient.html#two-of-my-instructions",
-    "href": "slides/2_efficient.html#two-of-my-instructions",
-    "title": "2. Working Efficiently with AI",
-    "section": "Two of my instructions",
-    "text": "Two of my instructions\nFrom my ~/.claude/CLAUDE.md. They apply to all my work in Code mode.\n\nWhen explaining things to me or giving me steps to follow, write in the spirit of ASD STE100 (Simplified Technical English): short, direct sentences in active voice; one action per procedural step; one term for one thing, with no synonyms swapped in for variety. Keep the reasoning: say why, not just what. This does not apply to writing meant for other readers (papers, slides, emails, documents), which follows its audience and any relevant skill.\n\n\nWhenever a judgment call must be made for which multiple options are defensible, do not choose. Present the options to me and expend equal effort in describing the virtues of each option."
-  },
-  {
-    "objectID": "slides/1_intro.html#claude-duet",
-    "href": "slides/1_intro.html#claude-duet",
-    "title": "1. Introduction",
-    "section": "Claude Duet",
-    "text": "Claude Duet\n\nA separate app from Anthropic. You message Claude, and Claude can start work before you ask.\nIt works on its own computer in the cloud. It keeps working after you close the app.\nEach morning it sends a brief. During the day it checks your connected apps every few hours.\nIt asks before important actions, for example sending an email or making a payment.\nSome actions are never allowed, for example trading securities.\n\n\nPro, Max, Ultra and Team plans. Enterprise plans can request private beta access. iPhone, Android, Mac, and claude.ai/duet."
-  },
-  {
-    "objectID": "slides/1_intro.html#quick-write",
-    "href": "slides/1_intro.html#quick-write",
-    "title": "1. Introduction",
-    "section": "Quick write",
-    "text": "Quick write\nA beta feature of Claude Desktop. Claude types text at your cursor in other apps.\n\n\n\n\n\n\n\n\nHold the key and\nMac\nWindows\n\n\n\n\nDictate. Your words are typed at the cursor.\nRight Command\nRight Ctrl\n\n\nSpeak a request to Claude\nRight Command + Right Option\nRight Ctrl + Right Shift\n\n\nType a request to Claude\nRight Option\nRight Alt\n\n\n\n\nTo change text, select it first and then make the request.\nIt does not work in terminals or password fields.\n\n\nTo turn it on: Settings → Desktop app → Quick write → Dictate anywhere. Free, Pro, Max and Ultra plans."
-  },
-  {
-    "objectID": "slides/1_intro.html#openai-skydive",
-    "href": "slides/1_intro.html#openai-skydive",
-    "title": "1. Introduction",
-    "section": "OpenAI Skydive",
-    "text": "OpenAI Skydive\nOpenAI: “a new interface for your computer that turns words into actions.”\n\nIt is in the ChatGPT desktop app, for Mac and Windows.\nYou speak or type what you want. It sees your screen, and it clicks, types and navigates in your apps.\nWhen you move the mouse, you take control.\nIt pauses before certain actions, for example sending a message or permanently deleting files.\nOpenAI’s test on OSWorld 2.1: about 2 minutes a task, against about 11 minutes for the existing ChatGPT computer use, with similar accuracy.\n\nVideos from OpenAI: Meet Skydive in ChatGPT (2 minutes) and the launch livestream (23 minutes).\n\nChatGPT Pro and Business Premium plans. On the Pro 100 plan, the allowance is 5 hours a week if all of it goes to Skydive."
-  },
-  {
-    "objectID": "slides/1_intro.html#the-claude-tab-of-claude-desktop",
-    "href": "slides/1_intro.html#the-claude-tab-of-claude-desktop",
-    "title": "1. Introduction",
-    "section": "The Claude tab of Claude Desktop",
-    "text": "The Claude tab of Claude Desktop\n\n\nSynced with claude.ai\n\nChats, projects, and history\nArtifacts\nSkills and connectors\n\n\nAdded in the app\n\nAccess to folders on your computer: Claude reads, organizes, and creates files there\nTo add a folder: click + in the prompt box, click Add folder, and pick the folder\nCode still runs in Anthropic’s cloud"
-  },
-  {
-    "objectID": "slides/1_intro.html#code-mode-on-web-and-phone",
-    "href": "slides/1_intro.html#code-mode-on-web-and-phone",
-    "title": "1. Introduction",
-    "section": "Code mode on web and phone",
-    "text": "Code mode on web and phone\n\n\n\n\n\n\n\n\n\nWhere you use it\nThe work runs on\n\n\n\n\nCloud session\nclaude.ai/code in a browser, or the Code tab of the Claude phone app\nAnthropic’s computers\n\n\nRemote Control\nThe same two places\nYour computer\n\n\n\n\nA cloud session works on a GitHub repository that you select. It keeps running after you close the browser or the app.\nAt claude.ai/code, you can also start a session with no repository.\nUse Remote Control when the work needs the files or the software on your computer.\n\n\nSign in to the phone app with the same account. On Team and Enterprise plans, an owner of the organization must first turn on the GitHub connector."
-  },
-  {
-    "objectID": "slides/2_efficient.html#auto-memory",
-    "href": "slides/2_efficient.html#auto-memory",
-    "title": "2. Working Efficiently with AI",
-    "section": "Auto memory",
-    "text": "Auto memory\nIn Code mode, Claude also keeps notes that it writes itself. Auto memory is on by default in Local sessions.\n\n\n\n\n\n\n\n\n\nCLAUDE.md\nAuto memory\n\n\n\n\nWritten by\nYou\nClaude\n\n\nHolds\nInstructions and rules\nYour preferences, your corrections, and facts about the project that are not in its files\n\n\nStored\nIn the project folder or in ~/.claude\nOn your computer, in a folder for each project\n\n\nLoaded\nAt the start of every session\nAt the start of every session: the first 200 lines of the index, MEMORY.md\n\n\n\n\nTo save a note, tell Claude: “remember that …”.\nTo read the notes or to turn auto memory off, type /memory.\n\n\nThe folder is ~/.claude/projects/&lt;project&gt;/memory/. Claude mode has its own memory, stored in your Claude account: Settings → Your Claude → Claude’s memory."
-  },
-  {
-    "objectID": "slides/1_intro.html#remote-control",
-    "href": "slides/1_intro.html#remote-control",
-    "title": "1. Introduction",
-    "section": "Remote Control",
-    "text": "Remote Control\n\n\nWhat it is\n\nIt connects claude.ai/code or the Claude phone app to a Local session\nThe session runs on your computer, with your files and your software\nThe conversation is the same on the computer, in the browser and on the phone\nYour computer must stay on, with Claude Desktop open\n\n\nTo use it\n\nIn a Local session in the Code tab, type /remote-control\nOn the phone, open the Claude app and tap Code. In a browser, go to claude.ai/code.\nPick the session in the list\nTo disconnect, type /remote-control again\n\n\n\nPro, Max, Ultra, Team and Enterprise plans. On Team and Enterprise plans, an owner of the organization must first turn on Remote Control."
-  },
-  {
-    "objectID": "slides/1_intro.html#the-microphone-button",
-    "href": "slides/1_intro.html#the-microphone-button",
-    "title": "1. Introduction",
-    "section": "The microphone button",
-    "text": "The microphone button\nDictation: you speak, and your words are typed into the prompt box.\n\n\n\n\n\n\n\nWhere\nHow\n\n\n\n\nCode tab of Claude Desktop\nClick the microphone in the row under the prompt box\n\n\nClaude Code CLI\nType /voice, then hold the space bar while you speak\n\n\nClaude phone app\nTap the microphone in the prompt box\n\n\n\n\nAnthropic: “you speak roughly 3× faster than you type, and your prompts get more detailed as a result.”\nYour audio goes to Anthropic’s servers for transcription.\nAn organization can turn dictation off.\n\n\nThe sound-wave button is a different feature, voice mode. You speak, and Claude answers out loud."
-  },
-  {
-    "objectID": "slides/2_efficient.html#use-claude-to-install-software",
-    "href": "slides/2_efficient.html#use-claude-to-install-software",
-    "title": "2. Working Efficiently with AI",
-    "section": "Use Claude to install software",
-    "text": "Use Claude to install software\n\n\n\n\nOpen mgmt675.kerryback.com/install.html\nCopy the prompt\nPaste it into a Local session in the Code tab\nWhen Claude finishes, quit Claude Desktop and open it again\n\n\n\n\n\n\nProgram\nVersion\n\n\n\n\nPython\n3.15.3\n\n\nNode.js\n26.15.1\n\n\nGit\n2.56.1 on Windows\n\n\nGitHub CLI\n2.108.0\n\n\nLibreOffice\n26.8.4\n\n\n\n\n\nThe prompt also installs 19 Python libraries. On a Mac, Git comes from Apple’s Command Line Tools, and Apple sets the version."
-  },
-  {
-    "objectID": "slides/1_intro.html#claude-and-claude-code",
-    "href": "slides/1_intro.html#claude-and-claude-code",
-    "title": "1. Introduction",
-    "section": "Claude and Claude Code",
-    "text": "Claude and Claude Code\nClaude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are two harnesses around them.\n\n\nThe chat app, also called Claude\n\nThe Claude tab of claude.ai, Claude Desktop, and the phone app\nTools: web search, artifacts, connectors, code in a sandbox\nCode runs on Anthropic’s computers\n\n\nClaude Code\n\nThe Code tab of claude.ai, Claude Desktop, and the phone app, plus the CLI and VS Code\nTools: read and edit files in a folder, run shell commands and Python scripts\nCode runs on your computer (local) or on Anthropic’s computers (cloud - requires GitHub)"
-  },
-  {
-    "objectID": "slides/1_intro.html#data-merging-filtering-aggregation",
-    "href": "slides/1_intro.html#data-merging-filtering-aggregation",
-    "title": "1. Introduction",
-    "section": "Data merging, filtering, aggregation, …",
-    "text": "Data merging, filtering, aggregation, …\nFive spreadsheets from a fictitious company — customers, orders, order details, products, categories — are in northwind.zip. Unzip it and add the folder in the Claude tab.\nPrompts\n\n\nWhich countries generated the most revenue? Compute revenue as price times quantity.\nCreate a bar chart of revenue by country for the top five countries.\nCreate a Word document that reports revenue by country. Embed the chart.\n\n\n\nThe model writes code to merge orders with order details and then merge with customers, then add revenue across all order details of orders from customers, grouped by country."
-  },
-  {
-    "objectID": "slides/1_intro.html#limits-of-claude-mode",
-    "href": "slides/1_intro.html#limits-of-claude-mode",
-    "title": "1. Introduction",
-    "section": "Limits of Claude mode",
-    "text": "Limits of Claude mode\nTry the following in Claude mode.\nPrompts\n\n\nCan you search for a file outside this folder?\nCan you install software on my computer?"
-  },
-  {
-    "objectID": "slides/1_intro.html#use-claude-to-install-software",
-    "href": "slides/1_intro.html#use-claude-to-install-software",
-    "title": "1. Introduction",
-    "section": "Use Claude to install software",
-    "text": "Use Claude to install software\n\n\n\n\nOpen mgmt675.kerryback.com/install.html\nCopy the prompt\nPaste it into a Local session in the Code tab\nWhen Claude finishes, quit Claude Desktop and open it again\n\n\n\n\n\n\nProgram\nVersion\n\n\n\n\nPython\n3.15.3\n\n\nNode.js\n26.15.1\n\n\nGit\n2.56.1 on Windows\n\n\nGitHub CLI\n2.108.0\n\n\nLibreOffice\n26.8.4\n\n\n\n\n\nThe prompt also installs 19 Python libraries. On a Mac, Git comes from Apple’s Command Line Tools, and Apple sets the version."
-  },
-  {
-    "objectID": "slides/1_intro.html#smart-local-search",
-    "href": "slides/1_intro.html#smart-local-search",
-    "title": "1. Introduction",
-    "section": "Smart local search",
-    "text": "Smart local search\nIn Code mode in Claude Desktop, you can ask Claude to search your entire hard drive, or within folders, for a file.\n\nPrompt\nFind a file that says … about …\n\n\n\nClaude first runs a keyword search, using several keywords it thinks may appear in the file. The search runs on your computer and does not use tokens.\nClaude then reads the files that look relevant."
-  },
-  {
-    "objectID": "slides/1_intro.html#tokens",
-    "href": "slides/1_intro.html#tokens",
-    "title": "1. Introduction",
-    "section": "Tokens",
-    "text": "Tokens\nA token is a piece of text that a model processes: a word or part of a word.\n\n\nInput tokens: what the model reads\n\nYour prompt and any files you attach\nTool results, for example a web page or the output of a script\nThe whole conversation so far, again on every turn\n\n\nOutput tokens: what the model writes\n\nThe reply\nIts thinking before the reply\nIts requests to use tools\n\n\n\nThe more tokens a task uses, the more of your plan’s limits it uses."
-  },
-  {
-    "objectID": "slides/1_intro.html#models-and-your-limit",
-    "href": "slides/1_intro.html#models-and-your-limit",
-    "title": "1. Introduction",
-    "section": "Models and your limit",
-    "text": "Models and your limit\nA subscription has a session limit that resets every five hours and a weekly limit. claude.ai, Claude Desktop and Claude Code all count toward the same limits.\n\n\n\n\n\n\n\nModel\nOn a subscription\n\n\n\n\nHaiku\nCounts toward your limits\n\n\nSonnet\nCounts toward your limits. It uses your quota faster than Haiku.\n\n\nOpus\nCounts toward your limits. It uses your quota faster than Haiku or Sonnet.\n\n\nFable\nCounts towards a separate Fable limit.\n\n\n\n\nAnthropic does not publish how much a token of each model counts toward the plan limits. To see what you have used, go to Settings → Usage."
-  },
-  {
-    "objectID": "slides/1_intro.html#local-file-search",
-    "href": "slides/1_intro.html#local-file-search",
-    "title": "1. Introduction",
-    "section": "Local file search",
-    "text": "Local file search\nIn Code mode, you can ask Claude to search your entire hard drive, or within folders, for a file.\n\nPrompt\nFind a file that says … about …\n\n\n\nClaude first runs a keyword search, using several keywords it thinks may appear in the file. The search runs on your computer and does not use tokens.\nClaude then reads the files that look relevant."
-  },
-  {
-    "objectID": "slides/1_intro.html#limitation-of-the-code-mode",
-    "href": "slides/1_intro.html#limitation-of-the-code-mode",
-    "title": "1. Introduction",
-    "section": "Limitation of the Code mode",
-    "text": "Limitation of the Code mode\nTry the following in Code mode.\nPrompts\n\n\nWrite a Python script to compute Apple monthly stock returns for the past 12 months using yfinance to get the data.\nRun the script and tell me the returns.\n\n\n\nThe second prompt should fail unless you have Python installed on your computer, because a Local session in Code mode cannot run Python on Anthropic’s servers. Claude may ask to install Python. Say no for now. We do that next."
-  },
-  {
-    "objectID": "slides/1_intro.html#example-data-merging-filtering-aggregation",
-    "href": "slides/1_intro.html#example-data-merging-filtering-aggregation",
-    "title": "1. Introduction",
-    "section": "Example: Data merging, filtering, aggregation, …",
-    "text": "Example: Data merging, filtering, aggregation, …\nFive spreadsheets from a fictitious company — customers, orders, order details, products, categories — are in northwind.zip. Unzip it and add the folder in the Claude tab.\nPrompts\n\n\nWhich countries generated the most revenue? Compute revenue as price times quantity.\nCreate a bar chart of revenue by country for the top five countries.\nCreate a Word document that reports revenue by country. Embed the chart.\n\n\n\nThe model writes code to merge orders with order details and then merge with customers, then add revenue across all order details of orders from customers, grouped by country."
-  },
-  {
-    "objectID": "slides/1_intro.html#claude-code-has-wo-modes-local-and-cloud",
-    "href": "slides/1_intro.html#claude-code-has-wo-modes-local-and-cloud",
-    "title": "1. Introduction",
-    "section": "Claude Code has wo modes: local and cloud",
-    "text": "Claude Code has wo modes: local and cloud\nAvoid the cloud mode, at least for now. It requires that you have files at GitHub. We will do everything in the local mode."
-  },
-  {
-    "objectID": "slides/1_intro.html#another-limitation-of-code-mode-local-and-the-workaround",
-    "href": "slides/1_intro.html#another-limitation-of-code-mode-local-and-the-workaround",
-    "title": "1. Introduction",
-    "section": "Another limitation of Code mode (local) and the workaround",
-    "text": "Another limitation of Code mode (local) and the workaround\n\nIn Claude mode, your conversations are stored on Anthropic’s servers. They are available in Claude Desktop, at claude.ai, and on the phone app. They are always synced.\nIn Code (local) mode, your conversations are stored on your own computer. But they can be made available at claude.ai/code and on the phone app (Code tab) using Remote Control."
-  },
-  {
-    "objectID": "slides/1_intro.html#remote-control-example",
-    "href": "slides/1_intro.html#remote-control-example",
-    "title": "1. Introduction",
-    "section": "Remote control example",
-    "text": "Remote control example\n\nStart a conversation in Code mode. Ask Claude to run the Python script. Then enter the prompt: /remote-control and select Yes when prompted.\nInstall the Claude app on your phone if you have not done so. Open it. Find the Code tab and select it. See image below for iPhone.\nSelect the conversation you already started. Continue by asking Claude to generate a histogram of Apple’s returns and to save it to your computer."
-  },
-  {
-    "objectID": "slides/1_intro.html#section",
-    "href": "slides/1_intro.html#section",
-    "title": "1. Introduction",
-    "section": "",
-    "text": "Claude Code can pretty much completely control your computer. By using Remote Control, you can control your computer from your phone. Your computer must stay on, with Claude Desktop open."
-  },
-  {
-    "objectID": "slides/1_intro.html#limitations-of-claude-mode",
-    "href": "slides/1_intro.html#limitations-of-claude-mode",
-    "title": "1. Introduction",
-    "section": "Limitations of Claude mode",
-    "text": "Limitations of Claude mode\nTry the following in Claude mode in Claude Desktop with a folder added (the same folder as before is fine).\nPrompts\n\n\nCan you search for a file outside this folder?\nCan you install software on my computer?"
-  },
-  {
-    "objectID": "slides/1_intro.html#claude-code-has-two-modes-local-and-cloud",
-    "href": "slides/1_intro.html#claude-code-has-two-modes-local-and-cloud",
-    "title": "1. Introduction",
-    "section": "Claude Code has two modes: local and cloud",
-    "text": "Claude Code has two modes: local and cloud\nAvoid the cloud mode, at least for now. It requires that you have files at GitHub. We will do everything in the local mode."
-  },
-  {
-    "objectID": "slides/1_intro.html#anatomy-of-an-agent",
-    "href": "slides/1_intro.html#anatomy-of-an-agent",
-    "title": "1. Introduction",
-    "section": "Anatomy of an agent",
-    "text": "Anatomy of an agent\n\n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n\n  \n  \n\n  \n  User\n  \n  LLM\n\n  \n  \n  messages[]\n  system + tools + user + assistant + tool_result + …\n  grows each turn; includes tool calls and results\n\n  \n    User types prompt\n    Send system prompt\n    LLM returns\n    If tool call → execute tool\n    If final answer → display to user\n  \n  \n    + tool definitions + history\n    text OR tool call\n    send result back, loop to step 2\n  \n\n  \n    1\n    2\n    3\n    4\n    5\n  \n\n  \n  \n  tool call\n\n  \n  Tools (defined as JSON, executed by the harness)\n  \n    Read\n    Edit\n    Bash\n    WebSearch\n    WebFetch\n    Agent"
-  },
-  {
     "objectID": "slides/1_intro.html#other-elements-of-a-harness",
     "href": "slides/1_intro.html#other-elements-of-a-harness",
     "title": "1. Introduction",
@@ -525,11 +98,11 @@
     "text": "Schematic of an agent\n\n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n\n  \n  \n  \n  \n  \n\n  \n  \n  \n\n  \n  User\n  \n  LLM\n\n  \n  \n  Harness\n  \n  Message list\n  system prompt, your prompts,\n  replies, tool calls, tool results\n  grows with every step\n\n  \n    Prompt\n    Message list\n    Tool call\n    Final answer\n  \n  \n    + tool descriptions\n    or final answer\n  \n  If tool call\n  harness runs the tool\n  Tool result\n  added to the message list\n\n  \n    1\n    2\n    3\n    4\n    5\n  \n\n  \n  Tools (described to the LLM, run by the harness)\n  \n    Read\n    Edit\n    Bash\n    WebSearch\n    WebFetch\n    Agent\n  \n\n  Steps 2 to 4 repeat until the LLM returns a final answer."
   },
   {
-    "objectID": "slides/1_intro.html#schematic-of-an-agent-option-b",
-    "href": "slides/1_intro.html#schematic-of-an-agent-option-b",
+    "objectID": "slides/1_intro.html#signing-in",
+    "href": "slides/1_intro.html#signing-in",
     "title": "1. Introduction",
-    "section": "Schematic of an agent (option B)",
-    "text": "Schematic of an agent (option B)\n\n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n\n  \n  \n  \n  \n  \n\n  \n  \n  \n\n  \n  User\n  \n  LLM\n\n  \n  \n  Harness\n  \n  Message list\n  system prompt, your prompts,\n  replies, tool calls, tool results\n  grows with every step\n\n  \n    Prompt\n    Message list\n    Tool call\n    Final answer\n  \n  \n    + tool descriptions\n    or final answer\n  \n  If tool call\n  harness runs the tool\n  Tool result\n  added to the message list\n\n  \n    1\n    2\n    3\n    4\n    5\n  \n\n  \n  Tools (described to the LLM, run by the harness)\n  \n    Read\n    Edit\n    Bash\n    WebSearch\n    WebFetch\n    Agent\n  \n\n  Steps 2 to 4 repeat until the LLM returns a final answer."
+    "section": "Signing in",
+    "text": "Signing in\n\nGo to claude.ai in a browser, or download Claude Desktop from claude.com/download.\nWhen either first starts, it asks you to sign in. Enter netid@rice.edu.\nAfter you enter your Rice email address, a “Continue with SSO” button will appear. Click it.\n\n\nIf you already have a Claude account under netid@rice.edu, SSO sign-in still works. After signing in, a dropdown menu at the bottom left of the sidebar lets you choose between that account and the William Marsh Rice enterprise account."
   },
   {
     "objectID": "slides/1_intro.html#the-claude.ai-window",
@@ -564,14 +137,14 @@
     "href": "slides/1_intro.html#whats-added-in-claude-desktop",
     "title": "1. Introduction",
     "section": "What’s added in Claude Desktop",
-    "text": "What’s added in Claude Desktop\n\n\nProject becomes Project or folder\n\nThe selector under the prompt box now says Project or folder\nClick it, click Add folder, and pick a folder on your computer\nClaude reaches only the folders you add, and only while Claude Desktop is open\n\n\nReading and writing local files\n\nClaude reads the files in the folder. You do not upload them.\nClaude writes new files to the folder. You do not download them.\nClaude can also change and organize the files that are there\nBy default, Claude asks before it permanently deletes a file\nCode still runs on Anthropic’s computers. Claude fetches a copy of a file when a task needs it.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
+    "text": "What’s added in Claude Desktop\n\n\nProject or folder\nClick Project or folder under the prompt box and add a folder on your computer. Claude reaches only the folders you add.\n\n\nLocal files\nClaude reads the files in the folder and writes new files to it. You do not upload or download them.\n\n\nBuilt-in browser\nClaude opens sites, reads pages, clicks and fills in forms.\n\n\nComputer use\nClaude takes screenshots of your screen, and clicks and types in your apps.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
   },
   {
-    "objectID": "slides/1_intro.html#the-two-tabs",
-    "href": "slides/1_intro.html#the-two-tabs",
+    "objectID": "slides/1_intro.html#example-data-merging-filtering-aggregation",
+    "href": "slides/1_intro.html#example-data-merging-filtering-aggregation",
     "title": "1. Introduction",
-    "section": "The two tabs",
-    "text": "The two tabs\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode in claude.ai requires GitHub to be useful.\nCode tab in Claude Desktop requires either GitHub or local software (Python, etc.)."
+    "section": "Example: Data merging, filtering, aggregation, …",
+    "text": "Example: Data merging, filtering, aggregation, …\nFive spreadsheets from a fictitious company — customers, orders, order details, products, categories — are in northwind.zip. Unzip it and add the folder in the Claude tab.\nPrompts\n\n\nWhich countries generated the most revenue? Compute revenue as price times quantity.\nCreate a bar chart of revenue by country for the top five countries.\nCreate a Word document that reports revenue by country. Embed the chart.\n\n\n\nThe model writes code to merge orders with order details and then merge with customers, then add revenue across all order details of orders from customers, grouped by country."
   },
   {
     "objectID": "slides/1_intro.html#how-to-check-it",
@@ -588,18 +161,39 @@
     "text": "Project or folder?\nA project is a folder stored in the cloud, with instructions and chats attached.\n\n\n\n\n\n\n\n\n\nProject\nFolder\n\n\n\n\nStored\nIn your Claude account, in the cloud\nOn your computer\n\n\nAvailable in\nclaude.ai and Claude Desktop\nClaude Desktop only\n\n\nHolds\nFiles you upload, instructions, and its own chats\nYour files on your disk\n\n\nFiles Claude reads\nThe copies you uploaded\nThe files themselves\n\n\nFiles Claude makes\nAppear in the chat. You download them.\nAre saved in the folder"
   },
   {
+    "objectID": "slides/1_intro.html#limitations-of-claude-mode",
+    "href": "slides/1_intro.html#limitations-of-claude-mode",
+    "title": "1. Introduction",
+    "section": "Limitations of Claude mode",
+    "text": "Limitations of Claude mode\nTry the following in Claude mode in Claude Desktop with a folder added (the same folder as before is fine).\nPrompts\n\n\nCan you search for a file outside this folder?\nCan you install software on my computer?"
+  },
+  {
+    "objectID": "slides/1_intro.html#the-two-tabs",
+    "href": "slides/1_intro.html#the-two-tabs",
+    "title": "1. Introduction",
+    "section": "The two tabs",
+    "text": "The two tabs\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode in claude.ai requires GitHub to be useful.\nCode tab in Claude Desktop requires either GitHub or local software (Python, etc.)."
+  },
+  {
+    "objectID": "slides/1_intro.html#claude-and-claude-code",
+    "href": "slides/1_intro.html#claude-and-claude-code",
+    "title": "1. Introduction",
+    "section": "Claude and Claude Code",
+    "text": "Claude and Claude Code\nClaude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are two harnesses around them.\n\n\nThe chat app, also called Claude\n\nThe Claude tab of claude.ai, Claude Desktop, and the phone app\nTools: web search, artifacts, connectors, code in a sandbox\nCode runs on Anthropic’s computers\n\n\nClaude Code\n\nThe Code tab of claude.ai, Claude Desktop, and the phone app, plus the CLI and VS Code\nTools: read and edit files in a folder, run shell commands and Python scripts\nCode runs on your computer (local) or on Anthropic’s computers (cloud - requires GitHub)"
+  },
+  {
+    "objectID": "slides/1_intro.html#smart-local-search",
+    "href": "slides/1_intro.html#smart-local-search",
+    "title": "1. Introduction",
+    "section": "Smart local search",
+    "text": "Smart local search\nIn Code mode in Claude Desktop, you can ask Claude to search your entire hard drive, or within folders, for a file.\n\nPrompt\nFind a file that says … about …\n\n\n\nClaude first runs a keyword search, using several keywords it thinks may appear in the file. The search runs on your computer and does not use tokens.\nClaude then reads the files that look relevant."
+  },
+  {
     "objectID": "slides/1_intro.html#example-of-installing-software",
     "href": "slides/1_intro.html#example-of-installing-software",
     "title": "1. Introduction",
     "section": "Example of installing software",
     "text": "Example of installing software\nIn Code mode in Claude Desktop, ask Claude to install MDHero (a free open-source markdown file viewer that can be useful).\n\nClaude installs it with its Bash tool. The Bash tool runs commands in a terminal (the command line) on your computer.\nMany tasks can be done at the command line: install software, run scripts, convert and rename files.\nThe command line is the reason that power users use Code mode.\nCode mode is most useful when software such as Python is installed on your computer. We will install it."
-  },
-  {
-    "objectID": "slides/1_intro.html#limitation-of-code",
-    "href": "slides/1_intro.html#limitation-of-code",
-    "title": "1. Introduction",
-    "section": "Limitation of Code",
-    "text": "Limitation of Code\nTry the following in Code mode.\nPrompts\n\n\nWrite a Python script to compute Apple monthly stock returns for the past 12 months using yfinance to get the data.\nRun the script and tell me the returns.\n\n\n\nThe second prompt should fail unless you have Python installed on your computer, because a Local session in Code mode cannot run Python on Anthropic’s servers. Claude may ask to install Python. Say no for now. We do that next."
   },
   {
     "objectID": "slides/1_intro.html#command-line-vs-gui",
@@ -609,66 +203,17 @@
     "text": "Command line vs GUI\n\n\n\n  \n  \n    C:\\&gt; copy report.txt a:\n    1 file(s) copied\n    C:\\&gt; _\n  \n\nEarly 1980s: the command line Personal computers had only a command line. You typed every command.\n\n\n\n  \n  \n  \n  \n  \n  \n  \n\n1984: the GUI Apple’s Macintosh brought the graphical user interface: point and click. Few people continued to use the command line.\n\n\n\n  \n  Copy the report to …\n  \n  \n\nNow: a prompt box AI writes and runs the commands. You do not need a GUI. You need only a prompt box.\n\n\n\nAnother approach\nAI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI’s Skydive). This is extremely inefficient."
   },
   {
-    "objectID": "slides/2_software.html#use-claude-to-install-software",
-    "href": "slides/2_software.html#use-claude-to-install-software",
-    "title": "2. Software and Accounts",
+    "objectID": "slides/1_intro.html#use-claude-to-install-software",
+    "href": "slides/1_intro.html#use-claude-to-install-software",
+    "title": "1. Introduction",
     "section": "Use Claude to install software",
-    "text": "Use Claude to install software\n\n\n\n\nOpen mgmt67501.kerryback.com/install.html\nCopy the prompt\nPaste it into a Local session in the Code tab\nWhen Claude finishes, quit Claude Desktop and open it again\n\n\n\n\n\n\nProgram\nVersion\n\n\n\n\nPython\n3.15.3\n\n\nNode.js\n26.15.1\n\n\nGit\n2.56.1 on Windows\n\n\nGitHub CLI\n2.108.0\n\n\nLibreOffice\n26.8.4\n\n\n\n\n\nThe prompt also installs 19 Python libraries. On a Mac, Git comes from Apple’s Command Line Tools, and Apple sets the version."
+    "text": "Use Claude to install software\n\nPower users use Claude Code: in Claude Desktop, in the CLI, or in VS Code.\nIt lets Claude use the command line on your computer. We use that in this course.\nTo get maximum use of Claude Code, we need to install software.\n\n\n\nOpen mgmt67501.kerryback.com/install.html\nCopy the prompt\nPaste it into a Local session in the Code tab\nWhen Claude finishes, quit Claude Desktop and open it again"
   },
   {
-    "objectID": "slides/3_efficient.html#a-project-in-each-mode",
-    "href": "slides/3_efficient.html#a-project-in-each-mode",
-    "title": "3. Working Efficiently with AI",
-    "section": "A project in each mode",
-    "text": "A project in each mode\n\n\nClaude mode\n\nA project is a workspace in your Claude account\nIt holds instructions, uploaded files, and its chats\nIt is the same in claude.ai and in Claude Desktop\n\n\nCode mode\n\nA project is a folder on your computer\nIt holds your files and a CLAUDE.md file of instructions\nYou pick the folder when you start a session"
-  },
-  {
-    "objectID": "slides/3_efficient.html#standing-instructions",
-    "href": "slides/3_efficient.html#standing-instructions",
-    "title": "3. Working Efficiently with AI",
-    "section": "Standing instructions",
-    "text": "Standing instructions\nClaude reads them at the start of every conversation.\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode\n\n\n\n\nStored\nIn your Claude account, in the cloud\nIn files on your computer\n\n\nAll your work\nSettings → Your Claude → Instructions for Claude\n~/.claude/CLAUDE.md\n\n\nOne project\nThe instructions of the project\nCLAUDE.md in the project folder\n\n\n\n\n~ is your home folder: /Users/yourname on a Mac, C:\\Users\\yourname on Windows. In Code mode, /init writes a first CLAUDE.md from the files in the folder, and /memory opens the CLAUDE.md files for editing."
-  },
-  {
-    "objectID": "slides/3_efficient.html#two-of-my-instructions",
-    "href": "slides/3_efficient.html#two-of-my-instructions",
-    "title": "3. Working Efficiently with AI",
-    "section": "Two of my instructions",
-    "text": "Two of my instructions\nFrom my ~/.claude/CLAUDE.md. They apply to all my work in Code mode.\n\nWhen explaining things to me or giving me steps to follow, write in the spirit of ASD STE100 (Simplified Technical English): short, direct sentences in active voice; one action per procedural step; one term for one thing, with no synonyms swapped in for variety. Keep the reasoning: say why, not just what. This does not apply to writing meant for other readers (papers, slides, emails, documents), which follows its audience and any relevant skill.\n\n\nWhenever a judgment call must be made for which multiple options are defensible, do not choose. Present the options to me and expend equal effort in describing the virtues of each option."
-  },
-  {
-    "objectID": "slides/3_efficient.html#what-to-put-in-instructions",
-    "href": "slides/3_efficient.html#what-to-put-in-instructions",
-    "title": "3. Working Efficiently with AI",
-    "section": "What to put in instructions",
-    "text": "What to put in instructions\n\nWhat the project is\nWhere its files are and what each file is\nThe formats you want for output\nWhat Claude must ask about first\n\nExample: a CLAUDE.md for a course project\nThis is my valuation project for corporate finance.\nThe data folder holds the financial statements.\nDo not edit the files in the data folder.\nSave new workbooks in the output folder.\nShow formulas in cells, not pasted values.\nAsk before you use data that I did not give you."
-  },
-  {
-    "objectID": "slides/3_efficient.html#auto-memory",
-    "href": "slides/3_efficient.html#auto-memory",
-    "title": "3. Working Efficiently with AI",
-    "section": "Auto memory",
-    "text": "Auto memory\nIn Code mode, Claude also keeps notes that it writes itself. Auto memory is on by default in Local sessions.\n\n\n\n\n\n\n\n\n\nCLAUDE.md\nAuto memory\n\n\n\n\nWritten by\nYou\nClaude\n\n\nHolds\nInstructions and rules\nYour preferences, your corrections, and facts about the project that are not in its files\n\n\nStored\nIn the project folder or in ~/.claude\nOn your computer, in a folder for each project\n\n\nLoaded\nAt the start of every session\nAt the start of every session: the first 200 lines of the index, MEMORY.md\n\n\n\n\nTo save a note, tell Claude: “remember that …”.\nTo read the notes or to turn auto memory off, type /memory.\n\n\nThe folder is ~/.claude/projects/&lt;project&gt;/memory/. Claude mode has its own memory, stored in your Claude account: Settings → Your Claude → Claude’s memory."
-  },
-  {
-    "objectID": "slides/3_efficient.html#where-claude-reads-from",
-    "href": "slides/3_efficient.html#where-claude-reads-from",
-    "title": "3. Working Efficiently with AI",
-    "section": "Where Claude reads from",
-    "text": "Where Claude reads from\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode, Local\n\n\n\n\nFiles in a prompt\nAttach with +\nAttach with @ and the file name\n\n\nProject files\nFiles uploaded to the project\nAll files in the project folder\n\n\nOther folders on your computer\nOnly a folder you add, and only while Claude Desktop is open\nAny folder. It looks in the project folder first.\n\n\nConnected apps\nGoogle Drive, Gmail and others, through connectors\nConnectors, databases and APIs\n\n\nThe web\nSearch and fetch pages\nSearch and fetch pages"
-  },
-  {
-    "objectID": "slides/3_efficient.html#where-claude-saves-to",
-    "href": "slides/3_efficient.html#where-claude-saves-to",
-    "title": "3. Working Efficiently with AI",
-    "section": "Where Claude saves to",
-    "text": "Where Claude saves to\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode, Local\n\n\n\n\nCode runs on\nAnthropic’s computers\nYour computer\n\n\nNew files\nIn the chat, as a download or an artifact. In a folder you add, in Claude Desktop.\nIn the project folder, or in any folder you name\n\n\nConnected apps\nThrough connectors, for example a file in Google Drive\nThrough connectors\n\n\nThe conversation\nIn your Claude account. It shows in claude.ai and in Claude Desktop.\nOn your computer. It does not show in claude.ai."
-  },
-  {
-    "objectID": "syllabus.html",
-    "href": "syllabus.html",
-    "title": "Agentic AI: Personal and Enterprise",
-    "section": "",
-    "text": "Instructor\nKerry Back\nJ. Howard Creekmore Professor of Finance and Professor of Economics\nkerry.e.back@rice.edu\n\n\nMeeting Schedule\nMcNair 212\nTTh 12:30–2:00\n01/19/2027 – 02/25/2027\n\n\nCourse Description\nAn AI agent is a language model connected to tools. The model decides what to do, and the software around it carries out the action: it reads and writes files, runs code, searches the web, and works in your email, calendar, and databases. It does a piece of work and hands you the result — a spreadsheet, a report, a slide deck, or a working application.\nFour facts about agents organize the course.\n\nAn agent can build almost anything you can describe.\nAI agents are great brainstorming partners.\nYou cannot trust an agent to make decisions: they are good at writing code and poor at judgment.\nAgents bring security risks.\n\nThe course title names two applications. Personal use is your own work: analyzing data, producing documents, building software that automates a task you repeat, and running a personal assistant on your email and calendar. Enterprise use is work that other people depend on: writing a procedure down as a skill so that a colleague gets the same result you do, building an agent with a defined job, deploying software, sharing plugins across a team, and deciding which model to use and where it runs. The tools are the same in both settings.\nThe course is hands-on. You work on your own computer in every class, and the weekly assignments ask you to build something with what we covered.\n\n\nLearning Objectives\nBy the end of the course, you should be able to:\n\nDirect an agent to do real work for you — data analysis, documents, and software — and set it up with the standing instructions, skills, and connectors that fit how you work.\nExplain how a language model produces its output, predict where it will fail, and verify what an agent gives you before you rely on it.\nCustomize and build: write a skill, build a custom agent, deploy an application, and package your work so that someone else can use it.\nEvaluate an agent for use in an organization: what data it touches, what it is permitted to do, what can go wrong, and when a local or open-weight model is the right choice.\n\n\n\nTopics\nThe course covers the topics below.\n\nAI fundamentals: agents, sandboxing, MCP connectors, system prompts, skills, plugins\nAI reliability: how language models work, why they are good at coding and fail at judgment, effective prompting, verifying AI output\nAI outputs: Office documents, HTML and Markdown, vibe coding software to automate workflows\nCustomizing AI: skills that customize a generic agent, creating custom agents, AI wrapper businesses, AI security issues\nApplications and sharing: personal assistants, data retrieval and analysis, deploying software, sharing plugins in a marketplace\nAdditional topics: open-weight models, running models locally, retrieval-augmented generation, adding voice to an agent\n\n\n\nAI Tools\nRice provides each student with a Claude account. Sign in with netid@rice.edu at claude.ai or in the Claude Desktop app. We use Claude in the browser, Claude Desktop, and Claude Code.\nBring a laptop to every class. Early in the course, we install Claude Desktop and the other software we need (Python, Node.js, Git, the GitHub CLI, and LibreOffice). Claude does the installation; the instructions are at mgmt67501.kerryback.com/install.html.\n\n\nGrading\nGrades are based on individual weekly assignments. Each assignment asks you to apply the material from that week’s classes. You do the work yourself and submit your own result.\n\n\nSlides and Other Materials\nSlide decks and files are posted on the course home page as we reach each topic.\n\n\nHonor Code\nThe Rice University honor code applies to all work in this course. Use of generative AI is of course permitted. The weekly assignments are individual work.\n\n\nDisability Accommodations\nAny student with a documented disability requiring accommodations in this course is encouraged to contact me outside of class. All discussions will remain confidential. Any adjustments or accommodations regarding assignments must be made in advance. Students with disabilities should also contact Disability Support Services in the Allen Center."
+    "objectID": "slides/1_intro.html#some-useful-services",
+    "href": "slides/1_intro.html#some-useful-services",
+    "title": "1. Introduction",
+    "section": "Some useful services",
+    "text": "Some useful services\n\n\nGitHub\nStores code and files in repositories, with the history of every change. github.com\n\n\nRailway\nHosts apps and databases. The Free plan includes $5 of usage credits a month, which is enough for this course. railway.com\n\n\nOpenRouter\nOne API and one key for hundreds of AI models from many companies. openrouter.ai\n\n\nOllama\nRuns open-weight AI models on your computer. Larger models run in Ollama’s cloud. ollama.com\n\n\nDNSimple\nRegisters domain names and hosts their DNS records. dnsimple.com\n\n\n\n\nGet a free account at each service.\nPrompt Claude: Run the login commands for the GitHub, Railway, and DNSimple CLIs."
   }
 ]

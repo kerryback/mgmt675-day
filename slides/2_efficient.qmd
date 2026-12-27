@@ -1,5 +1,5 @@
 ---
-title: '3\. Working Efficiently with AI'
+title: '2\. Working Efficiently with AI'
 subtitle: "MGMT 675 - Spring 2027"
 author: "Prof Kerry Back"
 institute: "Jones Graduate School of Business"
