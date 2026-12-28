@@ -35,7 +35,7 @@ a 16:10 viewport would just letterbox the slides with bands of page either side.
 
 | Deck | Theme | Canvas | `--size` | Page |
 |---|---|---|---|---|
-| `1_intro`, `2_efficient`, `week3`–`week6` | `mint.scss` | 1280x720, 16:9 | 1920x1080 | 1440x810pt |
+| `1_intro`, `2_skills`, `week3`–`week6` | `mint.scss` | 1280x720, 16:9 | 1920x1080 | 1440x810pt |
 
 A deck built here on another canvas gets a second row, and matches its own
 aspect ratio rather than keeping this number.

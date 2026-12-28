@@ -1,0 +1,495 @@
+---
+title: '2\. Skills, Connectors, and Plugins'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+    include-in-header:
+      text: |
+        <style>.reveal .slides > section#title-slide h1.title { font-size: 0.66em; }</style>
+---
+
+# Skills
+
+Instructions for one task. Claude reads them when the task comes up.
+
+## What a skill is
+
+::: {.cards .cards-2}
+::: {.card}
+[The files]{.card-title}
+
+A folder with a `SKILL.md` file in it: the instructions for one task. The scripts, templates and reference files for the task go in the same folder.
+:::
+
+::: {.card .card-dark}
+[What Claude reads, and when]{.card-title}
+
+The name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description.
+:::
+:::
+
+::: {.note}
+Claude reads standing instructions in full at the start of every conversation.
+:::
+
+## A skill is a folder {.title-left}
+
+```
+skill-name/
+  SKILL.md       the instructions
+  references/    longer material, read when needed
+  scripts/       code that the skill runs
+```
+
+`SKILL.md` starts with the name and the description of the skill. The instructions follow in plain text.
+
+## A skill file
+
+```
+---
+name: variance-analysis
+description: Explain why an actual is off budget, split into price, volume,
+  mix, rate and headcount. Use for any question about a budget variance.
+---
+1. Pull actual and budget at the same grain: month, region, product, channel.
+2. Revenue: price variance = (actual price - budget price) x actual units;
+   volume variance = (actual units - budget units) x budget price.
+3. Run variance.py for the arithmetic, and report numbers from its printout.
+4. Check that the parts add to the total.
+```
+
+::: {.note}
+Claude reads the description when it decides whether the skill applies. It reads the steps when the skill applies.
+:::
+
+## The skills that come with Claude
+
+:::: {.columns}
+::: {.column width="42%"}
+- Anthropic includes 13 skills.
+- [xlsx]{.accent}, [docx]{.accent}, [pptx]{.accent} and [pdf]{.accent} make and edit Excel, Word, PowerPoint and PDF files.
+- [skill-creator]{.accent} writes new skills.
+- To see the list: Plugins → Skills → Your plugins → Show all.
+:::
+
+::: {.column width="58%"}
+![](images/skills-included.png){width=620}
+:::
+::::
+
+## The description of the xlsx skill
+
+![](images/skill-xlsx.png){width=1040 fig-align="center"}
+
+## Three ways to invoke a skill
+
+:::: {.columns}
+::: {.column width="46%"}
+| | |
+|---|---|
+| Slash command | `/skill-name` |
+| By name | "Use the xlsx skill to ..." |
+| Automatically | "Create an Excel file ..." |
+
+Claude invokes a skill automatically when the request matches the description of the skill.
+:::
+
+::: {.column width="54%"}
+![](images/skill-slash.png){width=580}
+:::
+::::
+
+## Creating a skill
+
+:::: {.step-flow-3}
+::: {.step-card}
+[1]{.step-title}
+[Work with Claude on a task until you get the result that you want.]{.step-desc}
+:::
+
+::: {.step-card}
+[2]{.step-title}
+[You want the same result the next time, without the same iterations.]{.step-desc}
+:::
+
+::: {.step-card}
+[3]{.step-title}
+[Tell Claude to save the final method as a skill.]{.step-desc}
+:::
+::::
+
+- Give the skill a name that says what it does.
+- When you find something to add or change, tell Claude to edit the skill.
+
+## Where a skill is stored {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Claude mode]{.label}
+
+- In your Claude account
+- Claude writes it: Plugins → Add → Create with Claude
+- You write it: Plugins → Add → Create a plugin
+- It works in claude.ai and in Claude Desktop
+:::
+
+::: {.column width="50%"}
+[Code mode]{.label}
+
+- In a folder on your computer
+- For all your projects: the `skills` folder in `~/.claude`
+- For one project: the `skills` folder in `.claude` in the project folder
+- The skills in your Claude account also work in the Code tab of Claude Desktop
+:::
+::::
+
+## Create a plugin {.no-title}
+
+![](images/create-plugin.png){height=590 fig-align="center"}
+
+## Example: a pirate skill
+
+::: {.steps}
+1. Tell Claude: Create a skill named pirate with this content: "Always answer like a pirate."
+2. Start a new conversation.
+3. Enter the prompt below.
+:::
+
+::: {.prompt-box}
+/pirate Tell me about the efficient markets hypothesis.
+:::
+
+## The same file in other agents
+
+Anthropic wrote the skill format and released it as an open standard.
+
+| Agent | Where it looks for skills |
+|---|---|
+| Claude Code | `.claude/skills/` |
+| Codex and ChatGPT | `.agents/skills/` |
+| Gemini CLI | `.gemini/skills/` or `.agents/skills/` |
+
+# Connectors
+
+MCP servers that give Claude tools for an app or a database.
+
+## Where the MCP server sits
+
+```{=html}
+<svg viewBox="0 0 1040 500" role="img" aria-label="The user and the LLM each exchange messages with the harness. The harness connects to an MCP server, and the MCP server connects to an app or a database."
+     style="display:block;margin:0 auto;width:900px;max-width:100%"
+     font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="mcp-g" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"/>
+    </marker>
+    <marker id="mcp-m" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#12a88b"/>
+    </marker>
+  </defs>
+
+  <!-- user <-> harness <-> LLM -->
+  <path d="M190 62 H332" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#mcp-g)"/>
+  <path d="M340 98 H198" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#mcp-g)"/>
+  <path d="M580 62 H842" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#mcp-g)"/>
+  <path d="M850 98 H588" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#mcp-g)"/>
+
+  <!-- harness <-> server <-> service -->
+  <path d="M440 125 V207" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#mcp-m)"/>
+  <path d="M480 215 V133" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#mcp-m)"/>
+  <path d="M440 305 V387" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#mcp-m)"/>
+  <path d="M480 395 V313" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#mcp-m)"/>
+
+  <rect x="30" y="35" width="160" height="90" fill="#36393B"/>
+  <text x="110" y="89" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#ffffff">User</text>
+  <rect x="850" y="35" width="160" height="90" fill="#36393B"/>
+  <text x="930" y="89" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#ffffff">LLM</text>
+
+  <rect x="340" y="35" width="240" height="90" fill="#f4f3f4"/>
+  <rect x="340" y="35" width="240" height="6" fill="#3AEFCC"/>
+  <text x="460" y="91" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#36393B">Harness</text>
+
+  <rect x="340" y="215" width="240" height="90" fill="#12a88b"/>
+  <text x="460" y="269" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#ffffff">MCP server</text>
+
+  <rect x="340" y="395" width="240" height="90" fill="#E7E4E6"/>
+  <text x="460" y="436" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1" fill="#36393B">App or database</text>
+  <text x="460" y="464" text-anchor="middle" font-size="15" fill="#36393B">Gmail, Google Drive, FRED</text>
+
+  <g font-size="18" fill="#36393B">
+    <text x="610" y="162" font-weight="700">The harness asks the server what tools it has.</text>
+    <text x="610" y="188" fill="#6b6e71">It sends the tool calls of the LLM to the server.</text>
+    <text x="610" y="342" font-weight="700">The server holds the credentials.</text>
+    <text x="610" y="368" fill="#6b6e71">It makes the calls to the app or the database.</text>
+  </g>
+</svg>
+```
+
+## What the server tells the harness {.compare .smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Tools of the Gmail connector]{.label}
+
+```
+search_threads   find threads that match a query
+get_message      fetch one message
+create_draft     write a draft, unsent
+send_message     send a message
+label_message    add a label to a message
+list_labels      list the labels on the account
+```
+:::
+
+::: {.column width="50%"}
+[Calls to the Gmail API]{.label}
+
+```
+GET  users/me/threads?q=
+GET  users/me/messages/{id}
+POST users/me/drafts
+POST users/me/messages/send
+POST users/me/messages/{id}/modify
+GET  users/me/labels
+```
+:::
+::::
+
+- The harness gets the name and the description of each tool from the server. It sends that list to the LLM with every request.
+- The LLM answers with a tool name and inputs. The server converts the tool call into a call to the Gmail API.
+
+## The Plugins page {.no-title}
+
+![](images/plugins-home.png){height=600 fig-align="center"}
+
+## Connectors in the Rice account
+
+:::: {.columns}
+::: {.column width="52%"}
+- [From your organization]{.accent} lists the connectors that Rice has approved: Gmail, Google Drive, Google Calendar, Canva, Slack, Notion and others.
+- To add a connector, click the + on its row. Then sign in to the service.
+- [Add custom connector]{.accent} is off. An organization owner adds custom connectors.
+:::
+
+::: {.column width="48%"}
+![](images/plugins-add-menu.png){width=500}
+:::
+::::
+
+## Permissions for each tool {.no-title}
+
+![](images/connector-permissions.png){height=600 fig-align="center"}
+
+## Three permissions
+
+On the Permissions tab of a connector, you set a permission for each tool.
+
+| Permission | What Claude does |
+|---|---|
+| Always allow | Uses the tool without asking |
+| Needs approval | Asks you each time, before it uses the tool |
+| Blocked | Does not use the tool |
+
+::: {.note}
+In the Gmail connector, the read-only tools start at Always allow. The write and delete tools start at Needs approval.
+:::
+
+## Connectors in a chat
+
+:::: {.columns}
+::: {.column width="38%"}
+- Click [+]{.accent} in the prompt box.
+- Choose Plugins, then Connectors.
+- There is a switch for each connector.
+- [Tool access]{.accent} opens the permissions.
+:::
+
+::: {.column width="62%"}
+![](images/connectors-toggle.png){width=660}
+:::
+::::
+
+## The directory: Finances {.no-title}
+
+![](images/directory-finances.png){height=600 fig-align="center"}
+
+## Companies with MCP servers
+
+::: {.cards .cards-2}
+::: {.card}
+[Warehouses]{.card-title}
+
+Snowflake, Databricks, BigQuery, MongoDB, dbt
+:::
+
+::: {.card .card-dark}
+[Business systems]{.card-title}
+
+Salesforce, HubSpot, Workday, SAP, ServiceNow, NetSuite
+:::
+
+::: {.card .card-dark}
+[Work and code]{.card-title}
+
+Slack, Notion, Linear, GitHub, Atlassian, Figma
+:::
+
+::: {.card}
+[Money and markets]{.card-title}
+
+Stripe, Shopify, PayPal, Plaid, Xero, Interactive Brokers
+:::
+:::
+
+## A custom MCP server in Code mode
+
+In Code mode, Claude adds an MCP server to Claude Code on your computer.
+
+::: {.prompt-box}
+Add the MCP server at https://fred.kerryback.com/mcp. Name it fred.
+:::
+
+::: {.steps}
+1. Enter the prompt in a Local session in the Code tab.
+2. Claude asks for permission to run a command. Allow it.
+3. Start a new session. The tools of the server load at the start of a session.
+:::
+
+::: {.note}
+The server gives Claude tools for FRED, the economic database of the Federal Reserve Bank of St. Louis. The command is `claude mcp add --transport http fred` followed by the address.
+:::
+
+## Try it: FRED
+
+::: {.prompt-box}
+Get the US consumer price index from FRED. Compute quarterly percent changes and annualize them. Plot the result.
+:::
+
+::: {.prompt-box}
+Get three series from FRED, 1990 to date: the 30-year mortgage rate (MORTGAGE30US), the median sales price of houses (MSPUS), and median household income (MEHOINUSA646N). Plot the monthly mortgage payment on the median house as a share of median monthly income.
+:::
+
+## Plugins in the Code tab
+
+:::: {.columns}
+::: {.column width="36%"}
+- [Installed locally]{.accent} marks skills and MCP servers that are stored on your computer.
+- They work in Code mode on this computer only.
+:::
+
+::: {.column width="64%"}
+![](images/plugins-code-tab.png){width=690}
+:::
+::::
+
+## Breakout
+
+Open Plugins and look through the categories of the directory.
+
+::: {.steps}
+1. Which connectors reach data or services that your work depends on?
+2. What is the first thing that you would ask Claude to do with one of them?
+:::
+
+# Plugins
+
+A package of skills, connectors and other files that you add in one step.
+
+## What a plugin carries
+
+::: {.cards .cards-2}
+::: {.card}
+[What is in it]{.card-title}
+
+Skills, slash commands, subagents, hooks and MCP servers. One plugin can have many of each.
+:::
+
+::: {.card .card-dark}
+[What you get]{.card-title}
+
+Every file and script in the plugin, in the correct place. You do not copy files.
+:::
+:::
+
+::: {.note}
+In Claude Desktop, the Plugins page lists plugins, connectors and skills together. The Connectors and Skills tabs filter the list.
+:::
+
+## A plugin is a folder {.no-title}
+
+![](images/plugin-files.png){height=600 fig-align="center"}
+
+## Marketplaces
+
+:::: {.columns}
+::: {.column width="52%"}
+- A marketplace is a Git repository that lists plugins.
+- Two of Anthropic's: `claude-plugins-official` and `knowledge-work-plugins`, in the `anthropics` account on GitHub.
+- Any person can publish a marketplace.
+- To add one: Plugins → Add → Add marketplace.
+:::
+
+::: {.column width="48%"}
+![](images/add-marketplace.png){width=500 style="border-radius: 16px;"}
+:::
+::::
+
+## Example: the finance-data plugin
+
+A plugin of mine. Its skill fetches prices, fundamentals, SEC filings, FRED series and Fama-French factors from free sources and saves them as CSV files.
+
+::: {.steps}
+1. Open Plugins. Click Add, then Add marketplace.
+2. Enter `kerryback/kerryback-public` and click Sync.
+3. Open the finance-data plugin and click Add.
+4. Start a new conversation. The skills of a plugin load at the start of a conversation.
+:::
+
+::: {.prompt-box}
+Compute monthly stock returns for Apple since the start of 2020 and make a histogram.
+:::
+
+## Example: the critique plugin
+
+The same marketplace has a plugin named critique. Its skill reviews a draft, a deck or code from three perspectives: correctness, clarity, and a devil's advocate. It writes the review as an HTML page.
+
+::: {.prompt-box}
+/critique report.docx
+:::
+
+::: {.note}
+In the Claude Code CLI, the commands are `/plugin marketplace add kerryback/kerryback-public` and `/plugin install critique@kerryback-public`.
+:::
+
+## Skills, connectors, and plugins compared {.shrink}
+
+| | Skill | Connector | Plugin |
+|---|---|---|---|
+| What it is | Instructions for one task, in a folder | An MCP server with tools for an app or a database | A package of skills, connectors and other files |
+| What Claude reads at the start | The name and the description | The name and the description of each tool | The same, for each skill and connector in it |
+| What it adds | A method for a task | Access to an app or a database | Both |
+| Comes from | Anthropic, your organization, or you | The company that operates the app, or a third party | A marketplace |
+
+## Exercise: a skill for your work
+
+::: {.steps}
+1. Think of a task that you do regularly.
+2. Ask Claude to create hypothetical data for the task: reports, Excel files, or the other files that the task uses.
+3. Do the task with prompts. Repeat until the result is what you want.
+4. Tell Claude to save the method as a skill.
+5. Start a new conversation and run the skill on new data.
+:::

@@ -1,59 +1,227 @@
 [
   {
-    "objectID": "slides/2_efficient.html#a-project-in-each-mode",
-    "href": "slides/2_efficient.html#a-project-in-each-mode",
-    "title": "2. Working Efficiently with AI",
-    "section": "A project in each mode",
-    "text": "A project in each mode\n\n\nClaude mode\n\nA project is a workspace in your Claude account\nIt holds instructions, uploaded files, and its chats\nIt is the same in claude.ai and in Claude Desktop\n\n\nCode mode\n\nA project is a folder on your computer\nIt holds your files and a CLAUDE.md file of instructions\nYou pick the folder when you start a session"
+    "objectID": "slides/2_skills.html#what-a-skill-is",
+    "href": "slides/2_skills.html#what-a-skill-is",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "What a skill is",
+    "text": "What a skill is\n\n\nThe files\nA folder with a SKILL.md file in it: the instructions for one task. The scripts, templates and reference files for the task go in the same folder.\n\n\nWhat Claude reads, and when\nThe name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description.\n\n\n\nClaude reads standing instructions in full at the start of every conversation."
   },
   {
-    "objectID": "slides/2_efficient.html#standing-instructions",
-    "href": "slides/2_efficient.html#standing-instructions",
-    "title": "2. Working Efficiently with AI",
-    "section": "Standing instructions",
-    "text": "Standing instructions\nClaude reads them at the start of every conversation.\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode\n\n\n\n\nStored\nIn your Claude account, in the cloud\nIn files on your computer\n\n\nAll your work\nSettings → Your Claude → Instructions for Claude\n~/.claude/CLAUDE.md\n\n\nOne project\nThe instructions of the project\nCLAUDE.md in the project folder\n\n\n\n\n~ is your home folder: /Users/yourname on a Mac, C:\\Users\\yourname on Windows. In Code mode, /init writes a first CLAUDE.md from the files in the folder, and /memory opens the CLAUDE.md files for editing."
+    "objectID": "slides/2_skills.html#a-skill-is-a-folder",
+    "href": "slides/2_skills.html#a-skill-is-a-folder",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "A skill is a folder",
+    "text": "A skill is a folder\nskill-name/\n  SKILL.md       the instructions\n  references/    longer material, read when needed\n  scripts/       code that the skill runs\nSKILL.md starts with the name and the description of the skill. The instructions follow in plain text."
   },
   {
-    "objectID": "slides/2_efficient.html#two-of-my-instructions",
-    "href": "slides/2_efficient.html#two-of-my-instructions",
-    "title": "2. Working Efficiently with AI",
-    "section": "Two of my instructions",
-    "text": "Two of my instructions\nFrom my ~/.claude/CLAUDE.md. They apply to all my work in Code mode.\n\nWhen explaining things to me or giving me steps to follow, write in the spirit of ASD STE100 (Simplified Technical English): short, direct sentences in active voice; one action per procedural step; one term for one thing, with no synonyms swapped in for variety. Keep the reasoning: say why, not just what. This does not apply to writing meant for other readers (papers, slides, emails, documents), which follows its audience and any relevant skill.\n\n\nWhenever a judgment call must be made for which multiple options are defensible, do not choose. Present the options to me and expend equal effort in describing the virtues of each option."
+    "objectID": "slides/2_skills.html#a-skill-file",
+    "href": "slides/2_skills.html#a-skill-file",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "A skill file",
+    "text": "A skill file\n---\nname: variance-analysis\ndescription: Explain why an actual is off budget, split into price, volume,\n  mix, rate and headcount. Use for any question about a budget variance.\n---\n1. Pull actual and budget at the same grain: month, region, product, channel.\n2. Revenue: price variance = (actual price - budget price) x actual units;\n   volume variance = (actual units - budget units) x budget price.\n3. Run variance.py for the arithmetic, and report numbers from its printout.\n4. Check that the parts add to the total.\n\nClaude reads the description when it decides whether the skill applies. It reads the steps when the skill applies."
   },
   {
-    "objectID": "slides/2_efficient.html#what-to-put-in-instructions",
-    "href": "slides/2_efficient.html#what-to-put-in-instructions",
-    "title": "2. Working Efficiently with AI",
-    "section": "What to put in instructions",
-    "text": "What to put in instructions\n\nWhat the project is\nWhere its files are and what each file is\nThe formats you want for output\nWhat Claude must ask about first\n\nExample: a CLAUDE.md for a course project\nThis is my valuation project for corporate finance.\nThe data folder holds the financial statements.\nDo not edit the files in the data folder.\nSave new workbooks in the output folder.\nShow formulas in cells, not pasted values.\nAsk before you use data that I did not give you."
+    "objectID": "slides/2_skills.html#the-skills-that-come-with-claude",
+    "href": "slides/2_skills.html#the-skills-that-come-with-claude",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "The skills that come with Claude",
+    "text": "The skills that come with Claude\n\n\n\nAnthropic includes 13 skills.\nxlsx, docx, pptx and pdf make and edit Excel, Word, PowerPoint and PDF files.\nskill-creator writes new skills.\nTo see the list: Plugins → Skills → Your plugins → Show all."
   },
   {
-    "objectID": "slides/2_efficient.html#auto-memory",
-    "href": "slides/2_efficient.html#auto-memory",
-    "title": "2. Working Efficiently with AI",
-    "section": "Auto memory",
-    "text": "Auto memory\nIn Code mode, Claude also keeps notes that it writes itself. Auto memory is on by default in Local sessions.\n\n\n\n\n\n\n\n\n\nCLAUDE.md\nAuto memory\n\n\n\n\nWritten by\nYou\nClaude\n\n\nHolds\nInstructions and rules\nYour preferences, your corrections, and facts about the project that are not in its files\n\n\nStored\nIn the project folder or in ~/.claude\nOn your computer, in a folder for each project\n\n\nLoaded\nAt the start of every session\nAt the start of every session: the first 200 lines of the index, MEMORY.md\n\n\n\n\nTo save a note, tell Claude: “remember that …”.\nTo read the notes or to turn auto memory off, type /memory.\n\n\nThe folder is ~/.claude/projects/&lt;project&gt;/memory/. Claude mode has its own memory, stored in your Claude account: Settings → Your Claude → Claude’s memory."
+    "objectID": "slides/2_skills.html#the-description-of-the-xlsx-skill",
+    "href": "slides/2_skills.html#the-description-of-the-xlsx-skill",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "The description of the xlsx skill",
+    "text": "The description of the xlsx skill"
   },
   {
-    "objectID": "slides/2_efficient.html#where-claude-reads-from",
-    "href": "slides/2_efficient.html#where-claude-reads-from",
-    "title": "2. Working Efficiently with AI",
-    "section": "Where Claude reads from",
-    "text": "Where Claude reads from\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode, Local\n\n\n\n\nFiles in a prompt\nAttach with +\nAttach with @ and the file name\n\n\nProject files\nFiles uploaded to the project\nAll files in the project folder\n\n\nOther folders on your computer\nOnly a folder you add, and only while Claude Desktop is open\nAny folder. It looks in the project folder first.\n\n\nConnected apps\nGoogle Drive, Gmail and others, through connectors\nConnectors, databases and APIs\n\n\nThe web\nSearch and fetch pages\nSearch and fetch pages"
+    "objectID": "slides/2_skills.html#three-ways-to-invoke-a-skill",
+    "href": "slides/2_skills.html#three-ways-to-invoke-a-skill",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Three ways to invoke a skill",
+    "text": "Three ways to invoke a skill\n\n\n\n\n\nSlash command\n/skill-name\n\n\nBy name\n“Use the xlsx skill to …”\n\n\nAutomatically\n“Create an Excel file …”\n\n\n\nClaude invokes a skill automatically when the request matches the description of the skill."
   },
   {
-    "objectID": "slides/2_efficient.html#where-claude-saves-to",
-    "href": "slides/2_efficient.html#where-claude-saves-to",
-    "title": "2. Working Efficiently with AI",
-    "section": "Where Claude saves to",
-    "text": "Where Claude saves to\n\n\n\n\n\n\n\n\n\nClaude mode\nCode mode, Local\n\n\n\n\nCode runs on\nAnthropic’s computers\nYour computer\n\n\nNew files\nIn the chat, as a download or an artifact. In a folder you add, in Claude Desktop.\nIn the project folder, or in any folder you name\n\n\nConnected apps\nThrough connectors, for example a file in Google Drive\nThrough connectors\n\n\nThe conversation\nIn your Claude account. It shows in claude.ai and in Claude Desktop.\nOn your computer. It does not show in claude.ai."
+    "objectID": "slides/2_skills.html#creating-a-skill",
+    "href": "slides/2_skills.html#creating-a-skill",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Creating a skill",
+    "text": "Creating a skill\n\n\n1 Work with Claude on a task until you get the result that you want.\n\n\n2 You want the same result the next time, without the same iterations.\n\n\n3 Tell Claude to save the final method as a skill.\n\n\n\nGive the skill a name that says what it does.\nWhen you find something to add or change, tell Claude to edit the skill."
+  },
+  {
+    "objectID": "slides/2_skills.html#where-a-skill-is-stored",
+    "href": "slides/2_skills.html#where-a-skill-is-stored",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Where a skill is stored",
+    "text": "Where a skill is stored\n\n\nClaude mode\n\nIn your Claude account\nClaude writes it: Plugins → Add → Create with Claude\nYou write it: Plugins → Add → Create a plugin\nIt works in claude.ai and in Claude Desktop\n\n\nCode mode\n\nIn a folder on your computer\nFor all your projects: the skills folder in ~/.claude\nFor one project: the skills folder in .claude in the project folder\nThe skills in your Claude account also work in the Code tab of Claude Desktop"
+  },
+  {
+    "objectID": "slides/2_skills.html#create-a-plugin",
+    "href": "slides/2_skills.html#create-a-plugin",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Create a plugin",
+    "text": "Create a plugin"
+  },
+  {
+    "objectID": "slides/2_skills.html#example-a-pirate-skill",
+    "href": "slides/2_skills.html#example-a-pirate-skill",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Example: a pirate skill",
+    "text": "Example: a pirate skill\n\n\nTell Claude: Create a skill named pirate with this content: “Always answer like a pirate.”\nStart a new conversation.\nEnter the prompt below.\n\n\n\n/pirate Tell me about the efficient markets hypothesis."
+  },
+  {
+    "objectID": "slides/2_skills.html#the-same-file-in-other-agents",
+    "href": "slides/2_skills.html#the-same-file-in-other-agents",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "The same file in other agents",
+    "text": "The same file in other agents\nAnthropic wrote the skill format and released it as an open standard.\n\n\n\nAgent\nWhere it looks for skills\n\n\n\n\nClaude Code\n.claude/skills/\n\n\nCodex and ChatGPT\n.agents/skills/\n\n\nGemini CLI\n.gemini/skills/ or .agents/skills/"
+  },
+  {
+    "objectID": "slides/2_skills.html#where-the-mcp-server-sits",
+    "href": "slides/2_skills.html#where-the-mcp-server-sits",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Where the MCP server sits",
+    "text": "Where the MCP server sits\n\n  \n    \n      \n    \n    \n      \n    \n  \n\n  \n  \n  \n  \n  \n\n  \n  \n  \n  \n  \n\n  \n  User\n  \n  LLM\n\n  \n  \n  Harness\n\n  \n  MCP server\n\n  \n  App or database\n  Gmail, Google Drive, FRED\n\n  \n    The harness asks the server what tools it has.\n    It sends the tool calls of the LLM to the server.\n    The server holds the credentials.\n    It makes the calls to the app or the database."
+  },
+  {
+    "objectID": "slides/2_skills.html#what-the-server-tells-the-harness",
+    "href": "slides/2_skills.html#what-the-server-tells-the-harness",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "What the server tells the harness",
+    "text": "What the server tells the harness\n\n\nTools of the Gmail connector\nsearch_threads   find threads that match a query\nget_message      fetch one message\ncreate_draft     write a draft, unsent\nsend_message     send a message\nlabel_message    add a label to a message\nlist_labels      list the labels on the account\n\nCalls to the Gmail API\nGET  users/me/threads?q=\nGET  users/me/messages/{id}\nPOST users/me/drafts\nPOST users/me/messages/send\nPOST users/me/messages/{id}/modify\nGET  users/me/labels\n\n\nThe harness gets the name and the description of each tool from the server. It sends that list to the LLM with every request.\nThe LLM answers with a tool name and inputs. The server converts the tool call into a call to the Gmail API."
+  },
+  {
+    "objectID": "slides/2_skills.html#the-plugins-page",
+    "href": "slides/2_skills.html#the-plugins-page",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "The Plugins page",
+    "text": "The Plugins page"
+  },
+  {
+    "objectID": "slides/2_skills.html#connectors-in-the-rice-account",
+    "href": "slides/2_skills.html#connectors-in-the-rice-account",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Connectors in the Rice account",
+    "text": "Connectors in the Rice account\n\n\n\nFrom your organization lists the connectors that Rice has approved: Gmail, Google Drive, Google Calendar, Canva, Slack, Notion and others.\nTo add a connector, click the + on its row. Then sign in to the service.\nAdd custom connector is off. An organization owner adds custom connectors."
+  },
+  {
+    "objectID": "slides/2_skills.html#permissions-for-each-tool",
+    "href": "slides/2_skills.html#permissions-for-each-tool",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Permissions for each tool",
+    "text": "Permissions for each tool"
+  },
+  {
+    "objectID": "slides/2_skills.html#three-permissions",
+    "href": "slides/2_skills.html#three-permissions",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Three permissions",
+    "text": "Three permissions\nOn the Permissions tab of a connector, you set a permission for each tool.\n\n\n\nPermission\nWhat Claude does\n\n\n\n\nAlways allow\nUses the tool without asking\n\n\nNeeds approval\nAsks you each time, before it uses the tool\n\n\nBlocked\nDoes not use the tool\n\n\n\n\nIn the Gmail connector, the read-only tools start at Always allow. The write and delete tools start at Needs approval."
+  },
+  {
+    "objectID": "slides/2_skills.html#connectors-in-a-chat",
+    "href": "slides/2_skills.html#connectors-in-a-chat",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Connectors in a chat",
+    "text": "Connectors in a chat\n\n\n\nClick + in the prompt box.\nChoose Plugins, then Connectors.\nThere is a switch for each connector.\nTool access opens the permissions."
+  },
+  {
+    "objectID": "slides/2_skills.html#the-directory-finances",
+    "href": "slides/2_skills.html#the-directory-finances",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "The directory: Finances",
+    "text": "The directory: Finances"
+  },
+  {
+    "objectID": "slides/2_skills.html#companies-with-mcp-servers",
+    "href": "slides/2_skills.html#companies-with-mcp-servers",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Companies with MCP servers",
+    "text": "Companies with MCP servers\n\n\nWarehouses\nSnowflake, Databricks, BigQuery, MongoDB, dbt\n\n\nBusiness systems\nSalesforce, HubSpot, Workday, SAP, ServiceNow, NetSuite\n\n\nWork and code\nSlack, Notion, Linear, GitHub, Atlassian, Figma\n\n\nMoney and markets\nStripe, Shopify, PayPal, Plaid, Xero, Interactive Brokers"
+  },
+  {
+    "objectID": "slides/2_skills.html#a-custom-mcp-server-in-code-mode",
+    "href": "slides/2_skills.html#a-custom-mcp-server-in-code-mode",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "A custom MCP server in Code mode",
+    "text": "A custom MCP server in Code mode\nIn Code mode, Claude adds an MCP server to Claude Code on your computer.\n\nAdd the MCP server at https://fred.kerryback.com/mcp. Name it fred.\n\n\n\nEnter the prompt in a Local session in the Code tab.\nClaude asks for permission to run a command. Allow it.\nStart a new session. The tools of the server load at the start of a session.\n\n\n\nThe server gives Claude tools for FRED, the economic database of the Federal Reserve Bank of St. Louis. The command is claude mcp add --transport http fred followed by the address."
+  },
+  {
+    "objectID": "slides/2_skills.html#try-it-fred",
+    "href": "slides/2_skills.html#try-it-fred",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Try it: FRED",
+    "text": "Try it: FRED\n\nGet the US consumer price index from FRED. Compute quarterly percent changes and annualize them. Plot the result.\n\n\nGet three series from FRED, 1990 to date: the 30-year mortgage rate (MORTGAGE30US), the median sales price of houses (MSPUS), and median household income (MEHOINUSA646N). Plot the monthly mortgage payment on the median house as a share of median monthly income."
+  },
+  {
+    "objectID": "slides/2_skills.html#plugins-in-the-code-tab",
+    "href": "slides/2_skills.html#plugins-in-the-code-tab",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Plugins in the Code tab",
+    "text": "Plugins in the Code tab\n\n\n\nInstalled locally marks skills and MCP servers that are stored on your computer.\nThey work in Code mode on this computer only."
+  },
+  {
+    "objectID": "slides/2_skills.html#breakout",
+    "href": "slides/2_skills.html#breakout",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Breakout",
+    "text": "Breakout\nOpen Plugins and look through the categories of the directory.\n\n\nWhich connectors reach data or services that your work depends on?\nWhat is the first thing that you would ask Claude to do with one of them?"
+  },
+  {
+    "objectID": "slides/2_skills.html#what-a-plugin-carries",
+    "href": "slides/2_skills.html#what-a-plugin-carries",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "What a plugin carries",
+    "text": "What a plugin carries\n\n\nWhat is in it\nSkills, slash commands, subagents, hooks and MCP servers. One plugin can have many of each.\n\n\nWhat you get\nEvery file and script in the plugin, in the correct place. You do not copy files.\n\n\n\nIn Claude Desktop, the Plugins page lists plugins, connectors and skills together. The Connectors and Skills tabs filter the list."
+  },
+  {
+    "objectID": "slides/2_skills.html#a-plugin-is-a-folder",
+    "href": "slides/2_skills.html#a-plugin-is-a-folder",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "A plugin is a folder",
+    "text": "A plugin is a folder"
+  },
+  {
+    "objectID": "slides/2_skills.html#marketplaces",
+    "href": "slides/2_skills.html#marketplaces",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Marketplaces",
+    "text": "Marketplaces\n\n\n\nA marketplace is a Git repository that lists plugins.\nTwo of Anthropic’s: claude-plugins-official and knowledge-work-plugins, in the anthropics account on GitHub.\nAny person can publish a marketplace.\nTo add one: Plugins → Add → Add marketplace."
+  },
+  {
+    "objectID": "slides/2_skills.html#example-the-finance-data-plugin",
+    "href": "slides/2_skills.html#example-the-finance-data-plugin",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Example: the finance-data plugin",
+    "text": "Example: the finance-data plugin\nA plugin of mine. Its skill fetches prices, fundamentals, SEC filings, FRED series and Fama-French factors from free sources and saves them as CSV files.\n\n\nOpen Plugins. Click Add, then Add marketplace.\nEnter kerryback/kerryback-public and click Sync.\nOpen the finance-data plugin and click Add.\nStart a new conversation. The skills of a plugin load at the start of a conversation.\n\n\n\nCompute monthly stock returns for Apple since the start of 2020 and make a histogram."
+  },
+  {
+    "objectID": "slides/2_skills.html#example-the-critique-plugin",
+    "href": "slides/2_skills.html#example-the-critique-plugin",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Example: the critique plugin",
+    "text": "Example: the critique plugin\nThe same marketplace has a plugin named critique. Its skill reviews a draft, a deck or code from three perspectives: correctness, clarity, and a devil’s advocate. It writes the review as an HTML page.\n\n/critique report.docx\n\n\nIn the Claude Code CLI, the commands are /plugin marketplace add kerryback/kerryback-public and /plugin install critique@kerryback-public."
+  },
+  {
+    "objectID": "slides/2_skills.html#skills-connectors-and-plugins-compared",
+    "href": "slides/2_skills.html#skills-connectors-and-plugins-compared",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Skills, connectors, and plugins compared",
+    "text": "Skills, connectors, and plugins compared\n\n\n\n\n\n\n\n\n\n\nSkill\nConnector\nPlugin\n\n\n\n\nWhat it is\nInstructions for one task, in a folder\nAn MCP server with tools for an app or a database\nA package of skills, connectors and other files\n\n\nWhat Claude reads at the start\nThe name and the description\nThe name and the description of each tool\nThe same, for each skill and connector in it\n\n\nWhat it adds\nA method for a task\nAccess to an app or a database\nBoth\n\n\nComes from\nAnthropic, your organization, or you\nThe company that operates the app, or a third party\nA marketplace"
+  },
+  {
+    "objectID": "slides/2_skills.html#exercise-a-skill-for-your-work",
+    "href": "slides/2_skills.html#exercise-a-skill-for-your-work",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Exercise: a skill for your work",
+    "text": "Exercise: a skill for your work\n\n\nThink of a task that you do regularly.\nAsk Claude to create hypothetical data for the task: reports, Excel files, or the other files that the task uses.\nDo the task with prompts. Repeat until the result is what you want.\nTell Claude to save the method as a skill.\nStart a new conversation and run the skill on new data."
   },
   {
     "objectID": "syllabus.html",
     "href": "syllabus.html",
     "title": "Agentic AI: Personal and Enterprise",
     "section": "",
-    "text": "Instructor\nKerry Back\nJ. Howard Creekmore Professor of Finance and Professor of Economics\nkerry.e.back@rice.edu\n\n\nMeeting Schedule\nMcNair 212\nTTh 12:30–2:00\n01/19/2027 – 02/25/2027\n\n\nCourse Description\nAn AI agent is a language model connected to tools. The model decides what to do, and the software around it carries out the action: it reads and writes files, runs code, searches the web, and works in your email, calendar, and databases. It does a piece of work and hands you the result — a spreadsheet, a report, a slide deck, or a working application.\nFour facts about agents organize the course.\n\nAn agent can build almost anything you can describe.\nAI agents are great brainstorming partners.\nYou cannot trust an agent to make decisions: they are good at writing code and poor at judgment.\nAgents bring security risks.\n\nThe course title names two applications. Personal use is your own work: analyzing data, producing documents, building software that automates a task you repeat, and running a personal assistant on your email and calendar. Enterprise use is work that other people depend on: writing a procedure down as a skill so that a colleague gets the same result you do, building an agent with a defined job, deploying software, sharing plugins across a team, and deciding which model to use and where it runs. The tools are the same in both settings.\nThe course is hands-on. You work on your own computer in every class, and the weekly assignments ask you to build something with what we covered.\n\n\nLearning Objectives\nBy the end of the course, you should be able to:\n\nDirect an agent to do real work for you — data analysis, documents, and software — and set it up with the standing instructions, skills, and connectors that fit how you work.\nExplain how a language model produces its output, predict where it will fail, and verify what an agent gives you before you rely on it.\nCustomize and build: write a skill, build a custom agent, deploy an application, and package your work so that someone else can use it.\nEvaluate an agent for use in an organization: what data it touches, what it is permitted to do, what can go wrong, and when a local or open-weight model is the right choice.\n\n\n\nTopics\nThe course covers the topics below.\n\nAI fundamentals: agents, sandboxing, MCP connectors, system prompts, skills, plugins\nAI reliability: how language models work, why they are good at coding and fail at judgment, effective prompting, verifying AI output\nAI outputs: Office documents, HTML and Markdown, vibe coding software to automate workflows\nCustomizing AI: skills that customize a generic agent, creating custom agents, AI wrapper businesses, AI security issues\nApplications and sharing: personal assistants, data retrieval and analysis, deploying software, sharing plugins in a marketplace\nAdditional topics: open-weight models, running models locally, retrieval-augmented generation, adding voice to an agent\n\n\n\nAI Tools\nRice provides each student with a Claude account. Sign in with netid@rice.edu at claude.ai or in the Claude Desktop app. We use Claude in the browser, Claude Desktop, and Claude Code.\nBring a laptop to every class. Early in the course, we install Claude Desktop and the other software we need (Python, Node.js, Git, the GitHub CLI, and LibreOffice). Claude does the installation; the instructions are at mgmt67501.kerryback.com/install.html.\n\n\nGrading\nGrades are based on individual weekly assignments. Each assignment asks you to apply the material from that week’s classes. You do the work yourself and submit your own result.\n\n\nSlides and Other Materials\nSlide decks and files are posted on the course home page as we reach each topic.\n\n\nHonor Code\nThe Rice University honor code applies to all work in this course. Use of generative AI is of course permitted. The weekly assignments are individual work.\n\n\nDisability Accommodations\nAny student with a documented disability requiring accommodations in this course is encouraged to contact me outside of class. All discussions will remain confidential. Any adjustments or accommodations regarding assignments must be made in advance. Students with disabilities should also contact Disability Support Services in the Allen Center."
+    "text": "Instructor\nKerry Back\nJ. Howard Creekmore Professor of Finance and Professor of Economics\nkerry.e.back@rice.edu\n\n\nMeeting Schedule\nMcNair 212\nTTh 12:30–2:00\n01/19/2027 – 02/25/2027\n\n\nCourse Description\nAn AI agent is a language model connected to tools. The model decides what to do, and the software around it carries out the action: it reads and writes files, runs code, searches the web, and works in your email, calendar, and databases. It does a piece of work and hands you the result — a spreadsheet, a report, a slide deck, or a working application.\nFour facts about agents organize the course.\n\nAn agent can build almost anything you can describe.\nAI agents are great brainstorming partners.\nYou cannot trust an agent to make decisions: they are good at writing code and poor at judgment.\nAgents bring security risks.\n\nThe course title names two applications. Personal use is your own work: analyzing data, producing documents, building software that automates a task you repeat, and running a personal assistant on your email and calendar. Enterprise use is work that other people depend on: writing a procedure down as a skill so that a colleague gets the same result you do, building an agent with a defined job, deploying software, sharing plugins across a team, and deciding which model to use and where it runs. The tools are the same in both settings.\nThe course is hands-on. You work on your own computer in every class, and the weekly assignments ask you to build something with what we covered.\n\n\nLearning Objectives\nBy the end of the course, you should be able to:\n\nDirect an agent to do real work for you — data analysis, documents, and software — and set it up with the standing instructions, skills, and connectors that fit how you work.\nExplain how a language model produces its output, predict where it will fail, and verify what an agent gives you before you rely on it.\nCustomize and build: write a skill, build a custom agent, deploy an application, and package your work so that someone else can use it.\nEvaluate an agent for use in an organization: what data it touches, what it is permitted to do, what can go wrong, and when a local or open-weight model is the right choice.\n\n\n\nTopics\nThe course covers the topics below.\n\nAI fundamentals: agents, sandboxing, MCP connectors, system prompts, skills, plugins\nAI reliability: how language models work, why they are good at coding and fail at judgment, effective prompting, verifying AI output\nAI outputs: Office documents, HTML and Markdown, vibe coding software to automate workflows\nCustomizing AI: skills that customize a generic agent, creating custom agents, AI wrapper businesses, AI security issues\nApplications and sharing: personal assistants, data retrieval and analysis, deploying software, sharing plugins in a marketplace\nAdditional topics: open-weight models, running models locally, retrieval-augmented generation, adding voice to an agent\n\n\n\nAI Tools\nRice provides each student with a Claude account. Sign in with netid@rice.edu at claude.ai or in the Claude Desktop app. We use Claude in the browser, Claude Desktop, and Claude Code.\nBring a laptop to every class. Early in the course, we install Claude Desktop and the other software we need (Python, Node.js, Git, the GitHub CLI, and LibreOffice). Claude does the installation; the instructions are at mgmt67501.kerryback.com/install.html.\n\n\nGrading\nGrades are based on individual weekly assignments. Each assignment asks you to apply the material from that week’s classes. You do the work yourself and submit your own result.\n\n\nSlides and Other Materials\nSlide decks and data files are linked in Canvas as we reach each topic. In the course menu, select Modules. Each part of the course has its own module.\n\n\nHonor Code\nThe Rice University honor code applies to all work in this course. Use of generative AI is of course permitted. The weekly assignments are individual work.\n\n\nDisability Accommodations\nAny student with a documented disability requiring accommodations in this course is encouraged to contact me outside of class. All discussions will remain confidential. Any adjustments or accommodations regarding assignments must be made in advance. Students with disabilities should also contact Disability Support Services in the Allen Center."
   },
   {
     "objectID": "slides/1_intro.html#what-you-need-to-know-about-ai",
@@ -215,12 +383,5 @@
     "title": "1. Introduction",
     "section": "Some useful services",
     "text": "Some useful services\n\n\nGitHub\nStores code and files in repositories, with the history of every change. github.com\n\n\nRailway\nHosts apps and databases. The Free plan includes $5 of usage credits a month, which is enough for this course. railway.com\n\n\nOpenRouter\nOne API and one key for hundreds of AI models from many companies. openrouter.ai\n\n\nOllama\nRuns open-weight AI models on your computer. Larger models run in Ollama’s cloud. ollama.com\n\n\nDNSimple\nRegisters domain names and hosts their DNS records. dnsimple.com\n\n\n\n\nGet a free account at each service.\nPrompt Claude: Run the login commands for the GitHub, Railway, and DNSimple CLIs."
-  },
-  {
-    "objectID": "slides/1_intro.html#assignment",
-    "href": "slides/1_intro.html#assignment",
-    "title": "1. Introduction",
-    "section": "Assignment",
-    "text": "Assignment\n\n\nPrompt Claude: I want to create a personal homepage using GitHub Pages.\nAfter creating the page, enter the link at mgmt67501.kerryback.com/homepage.html\n\n\n\nYour grade on this assignment is based on creating a page.\nYou will not be graded on the page content."
   }
 ]

@@ -207,3 +207,112 @@ Videos from OpenAI: [Meet Skydive in ChatGPT](https://www.youtube.com/watch?v=PT
 ::: {.note}
 ChatGPT Pro and Business Premium plans. On the Pro 100 plan, the allowance is 5 hours a week if all of it goes to Skydive.
 :::
+
+# Projects and instructions
+
+A project in Claude mode and a project in Code mode.
+
+## A project in each mode {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Claude mode]{.label}
+
+- A project is a workspace in your Claude account
+- It holds instructions, uploaded files, and its chats
+- It is the same in claude.ai and in Claude Desktop
+:::
+
+::: {.column width="50%"}
+[Code mode]{.label}
+
+- A project is a folder on your computer
+- It holds your files and a `CLAUDE.md` file of instructions
+- You pick the folder when you start a session
+:::
+::::
+
+## Standing instructions
+
+Claude reads them at the start of every conversation.
+
+| | Claude mode | Code mode |
+|---|---|---|
+| Stored | In your Claude account, in the cloud | In files on your computer |
+| All your work | Settings → Your Claude → Instructions for Claude | `~/.claude/CLAUDE.md` |
+| One project | The instructions of the project | `CLAUDE.md` in the project folder |
+
+::: {.note}
+`~` is your home folder: `/Users/yourname` on a Mac, `C:\Users\yourname` on Windows. In Code mode, `/init` writes a first `CLAUDE.md` from the files in the folder, and `/memory` opens the `CLAUDE.md` files for editing.
+:::
+
+## Two of my instructions
+
+From my `~/.claude/CLAUDE.md`. They apply to all my work in Code mode.
+
+::: {.info-box}
+When explaining things to me or giving me steps to follow, write in the spirit of ASD STE100 (Simplified Technical English): short, direct sentences in active voice; one action per procedural step; one term for one thing, with no synonyms swapped in for variety. Keep the reasoning: say why, not just what. This does not apply to writing meant for other readers (papers, slides, emails, documents), which follows its audience and any relevant skill.
+:::
+
+::: {.info-box}
+Whenever a judgment call must be made for which multiple options are defensible, do not choose. Present the options to me and expend equal effort in describing the virtues of each option.
+:::
+
+## What to put in instructions {.title-left}
+
+- What the project is
+- Where its files are and what each file is
+- The formats you want for output
+- What Claude must ask about first
+
+[Example: a `CLAUDE.md` for a course project]{.label}
+
+```
+This is my valuation project for corporate finance.
+The data folder holds the financial statements.
+Do not edit the files in the data folder.
+Save new workbooks in the output folder.
+Show formulas in cells, not pasted values.
+Ask before you use data that I did not give you.
+```
+
+## Auto memory {.shrink}
+
+In Code mode, Claude also keeps notes that it writes itself. Auto memory is on by default in Local sessions.
+
+| | `CLAUDE.md` | Auto memory |
+|---|---|---|
+| Written by | You | Claude |
+| Holds | Instructions and rules | Your preferences, your corrections, and facts about the project that are not in its files |
+| Stored | In the project folder or in `~/.claude` | On your computer, in a folder for each project |
+| Loaded | At the start of every session | At the start of every session: the first 200 lines of the index, `MEMORY.md` |
+
+- To save a note, tell Claude: "remember that ...".
+- To read the notes or to turn auto memory off, type `/memory`.
+
+::: {.note}
+The folder is `~/.claude/projects/<project>/memory/`. Claude mode has its own memory, stored in your Claude account: Settings → Your Claude → Claude's memory.
+:::
+
+# Reading and saving
+
+Where Claude reads from and saves to in each mode.
+
+## Where Claude reads from
+
+| | Claude mode | Code mode, Local |
+|---|---|---|
+| Files in a prompt | Attach with + | Attach with `@` and the file name |
+| Project files | Files uploaded to the project | All files in the project folder |
+| Other folders on your computer | Only a folder you add, and only while Claude Desktop is open | Any folder. It looks in the project folder first. |
+| Connected apps | Google Drive, Gmail and others, through connectors | Connectors, databases and APIs |
+| The web | Search and fetch pages | Search and fetch pages |
+
+## Where Claude saves to
+
+| | Claude mode | Code mode, Local |
+|---|---|---|
+| Code runs on | Anthropic's computers | Your computer |
+| New files | In the chat, as a download or an artifact. In a folder you add, in Claude Desktop. | In the project folder, or in any folder you name |
+| Connected apps | Through connectors, for example a file in Google Drive | Through connectors |
+| The conversation | In your Claude account. It shows in claude.ai and in Claude Desktop. | On your computer. It does not show in claude.ai. |
