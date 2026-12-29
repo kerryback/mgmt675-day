@@ -4,7 +4,7 @@
     "href": "slides/2_skills.html#what-a-skill-is",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "What a skill is",
-    "text": "What a skill is\n\n\nThe files\nA folder with a SKILL.md file in it: the instructions for one task. The scripts, templates and reference files for the task go in the same folder.\n\n\nWhat Claude reads, and when\nThe name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description."
+    "text": "What a skill is\n\n\nThe files\nA folder with a SKILL.md file in it: the instructions for one task. The scripts, templates and reference files for the task go in the same folder.\n\n\nWhat Claude reads, and when\nThe name and the description of each skill at the start of every conversation. The rest of the skill when a task matches the description."
   },
   {
     "objectID": "slides/2_skills.html#a-skill-is-a-folder",
@@ -81,7 +81,7 @@
     "href": "slides/2_skills.html#where-the-mcp-server-sits",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "Where the MCP server sits",
-    "text": "Where the MCP server sits\n\n  \n    \n      \n    \n    \n      \n    \n  \n\n  \n  \n  \n  \n  \n\n  \n  \n  \n  \n  \n\n  \n  User\n  \n  LLM\n\n  \n  \n  Harness\n\n  \n  MCP server\n\n  \n  App or database\n  Gmail, Google Drive, FRED\n\n  \n    The harness asks the server what tools it has.\n    It sends the tool calls of the LLM to the server.\n    The server holds the credentials.\n    It makes the calls to the app or the database."
+    "text": "Where the MCP server sits\n\n  \n    \n      \n    \n    \n      \n    \n  \n\n  \n  \n  \n  \n  \n\n  \n  \n  \n  \n  \n\n  \n  User\n  \n  LLM\n\n  \n  \n  Harness\n\n  \n  MCP server\n\n  \n  App or database\n  Gmail, Google Drive\n\n  \n    The harness asks the server what tools it has.\n    It sends the tool calls of the LLM to the server.\n    The server holds the credentials.\n    It makes the calls to the app or the database."
   },
   {
     "objectID": "slides/2_skills.html#what-the-server-tells-the-harness",
@@ -389,7 +389,7 @@
     "href": "slides/2_skills.html#example-the-frontend-design-skill",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "Example: the frontend-design skill",
-    "text": "Example: the frontend-design skill\n\n\n\n\nOpen Plugins in Claude mode. Type frontend in the search box.\nOpen frontend-design. It is a plugin from Anthropic with one skill.\nClick Add.\nStart a new conversation. The skills of a plugin load at the start of a conversation.\n\n\n\n\n\n\nUse the frontend-design skill to make a web page that compares a 15-year mortgage and a 30-year mortgage."
+    "text": "Example: the frontend-design skill\n\n\n\n\nOpen Plugins in Claude mode. Type frontend in the search box.\nOpen frontend-design. It is a plugin from Anthropic with one skill.\nClick Add.\nStart a new conversation. The skills of a plugin load at the start of a conversation."
   },
   {
     "objectID": "slides/2_skills.html#the-plugins-page-1",

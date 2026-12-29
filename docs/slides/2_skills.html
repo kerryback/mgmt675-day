@@ -212,7 +212,7 @@ Prof Kerry Back
 </div>
 <div class="card card-dark">
 <p><span class="card-title">What Claude reads, and when</span></p>
-<p>The name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description.</p>
+<p>The name and the description of each skill at the start of every conversation. The rest of the skill when a task matches the description.</p>
 </div>
 </div>
 </section>
@@ -322,9 +322,6 @@ description: Explain why an actual is off budget, split into price, volume,
 </div><div class="column" style="width:56%;">
 <p><img data-src="images/skill-frontend-design.png" width="600"></p>
 </div></div>
-<div class="prompt-box">
-<p>Use the frontend-design skill to make a web page that compares a 15-year mortgage and a 30-year mortgage.</p>
-</div>
 </section>
 <section id="the-same-file-in-other-agents" class="slide level2">
 <h2>The same file in other agents</h2>
@@ -395,7 +392,7 @@ description: Explain why an actual is off budget, split into price, volume,
 
   <rect x="340" y="395" width="240" height="90" fill="#E7E4E6"></rect>
   <text x="460" y="436" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1" fill="#36393B">App or database</text>
-  <text x="460" y="464" text-anchor="middle" font-size="15" fill="#36393B">Gmail, Google Drive, FRED</text>
+  <text x="460" y="464" text-anchor="middle" font-size="15" fill="#36393B">Gmail, Google Drive</text>
 
   <g font-size="18" fill="#36393B">
     <text x="610" y="162" font-weight="700">The harness asks the server what tools it has.</text>
@@ -488,20 +485,6 @@ GET  users/me/labels</code></pre>
 <p>In the Gmail connector, the read-only tools start at Always allow. The write and delete tools start at Needs approval.</p>
 </div>
 </section>
-<section id="connectors-in-a-chat" class="slide level2">
-<h2>Connectors in a chat</h2>
-<div class="columns">
-<div class="column" style="width:38%;">
-<ul>
-<li>Click <span class="accent">+</span> in the prompt box.</li>
-<li>Choose Plugins, then Connectors.</li>
-<li>There is a switch for each connector.</li>
-<li><span class="accent">Tool access</span> opens the permissions.</li>
-</ul>
-</div><div class="column" style="width:62%;">
-<p><img data-src="images/connectors-toggle.png" width="660"></p>
-</div></div>
-</section>
 <section id="the-directory-finances" class="slide level2 no-title">
 <h2>The directory: Finances</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -530,44 +513,6 @@ GET  users/me/labels</code></pre>
 <p>Stripe, Shopify, PayPal, Plaid, Xero, Interactive Brokers</p>
 </div>
 </div>
-</section>
-<section id="a-custom-mcp-server-in-code-mode" class="slide level2">
-<h2>A custom MCP server in Code mode</h2>
-<p>In Code mode, Claude adds an MCP server to Claude Code on your computer.</p>
-<div class="prompt-box">
-<p>Add the MCP server at https://fred.kerryback.com/mcp. Name it fred.</p>
-</div>
-<div class="steps">
-<ol type="1">
-<li>Enter the prompt in a Local session in the Code tab.</li>
-<li>Claude asks for permission to run a command. Allow it.</li>
-<li>Start a new session. The tools of the server load at the start of a session.</li>
-</ol>
-</div>
-<div class="note">
-<p>The server gives Claude tools for FRED, the economic database of the Federal Reserve Bank of St.&nbsp;Louis. The command is <code>claude mcp add --transport http fred</code> followed by the address.</p>
-</div>
-</section>
-<section id="try-it-fred" class="slide level2">
-<h2>Try it: FRED</h2>
-<div class="prompt-box">
-<p>Get the US consumer price index from FRED. Compute quarterly percent changes and annualize them. Plot the result.</p>
-</div>
-<div class="prompt-box">
-<p>Get three series from FRED, 1990 to date: the 30-year mortgage rate (MORTGAGE30US), the median sales price of houses (MSPUS), and median household income (MEHOINUSA646N). Plot the monthly mortgage payment on the median house as a share of median monthly income.</p>
-</div>
-</section>
-<section id="plugins-in-the-code-tab" class="slide level2">
-<h2>Plugins in the Code tab</h2>
-<div class="columns">
-<div class="column" style="width:36%;">
-<ul>
-<li><span class="accent">Installed locally</span> marks skills and MCP servers that are stored on your computer.</li>
-<li>They work in Code mode on this computer only.</li>
-</ul>
-</div><div class="column" style="width:64%;">
-<p><img data-src="images/plugins-code-tab.png" width="690"></p>
-</div></div>
 </section>
 <section id="breakout" class="slide level2">
 <h2>Breakout</h2>
@@ -618,21 +563,6 @@ GET  users/me/labels</code></pre>
 </div><div class="column" style="width:48%;">
 <p><img data-src="images/add-marketplace.png" style="border-radius: 16px;" width="500"></p>
 </div></div>
-</section>
-<section id="example-the-finance-data-plugin" class="slide level2">
-<h2>Example: the finance-data plugin</h2>
-<p>A plugin of mine. Its skill fetches prices, fundamentals, SEC filings, FRED series and Fama-French factors from free sources and saves them as CSV files.</p>
-<div class="steps">
-<ol type="1">
-<li>Open Plugins. Click Add, then Add marketplace.</li>
-<li>Enter <code>kerryback/kerryback-public</code> and click Sync.</li>
-<li>Open the finance-data plugin and click Add.</li>
-<li>Start a new conversation. The skills of a plugin load at the start of a conversation.</li>
-</ol>
-</div>
-<div class="prompt-box">
-<p>Compute monthly stock returns for Apple since the start of 2020 and make a histogram.</p>
-</div>
 </section>
 <section id="example-the-critique-plugin" class="slide level2">
 <h2>Example: the critique plugin</h2>

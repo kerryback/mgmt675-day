@@ -94,7 +94,7 @@ A folder with a `SKILL.md` file in it: the instructions for one task. The script
 ::: {.card .card-dark}
 [What Claude reads, and when]{.card-title}
 
-The name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description.
+The name and the description of each skill at the start of every conversation. The rest of the skill when a task matches the description.
 :::
 :::
 
@@ -203,10 +203,6 @@ Claude invokes a skill automatically when the request matches the description of
 :::
 ::::
 
-::: {.prompt-box}
-Use the frontend-design skill to make a web page that compares a 15-year mortgage and a 30-year mortgage.
-:::
-
 ## The same file in other agents
 
 Anthropic wrote the skill format and released it as an open standard.
@@ -262,7 +258,7 @@ MCP servers that give Claude tools for an app or a database.
 
   <rect x="340" y="395" width="240" height="90" fill="#E7E4E6"/>
   <text x="460" y="436" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1" fill="#36393B">App or database</text>
-  <text x="460" y="464" text-anchor="middle" font-size="15" fill="#36393B">Gmail, Google Drive, FRED</text>
+  <text x="460" y="464" text-anchor="middle" font-size="15" fill="#36393B">Gmail, Google Drive</text>
 
   <g font-size="18" fill="#36393B">
     <text x="610" y="162" font-weight="700">The harness asks the server what tools it has.</text>
@@ -342,21 +338,6 @@ On the Permissions tab of a connector, you set a permission for each tool.
 In the Gmail connector, the read-only tools start at Always allow. The write and delete tools start at Needs approval.
 :::
 
-## Connectors in a chat
-
-:::: {.columns}
-::: {.column width="38%"}
-- Click [+]{.accent} in the prompt box.
-- Choose Plugins, then Connectors.
-- There is a switch for each connector.
-- [Tool access]{.accent} opens the permissions.
-:::
-
-::: {.column width="62%"}
-![](images/connectors-toggle.png){width=660}
-:::
-::::
-
 ## The directory: Finances {.no-title}
 
 ![](images/directory-finances.png){height=600 fig-align="center"}
@@ -388,47 +369,6 @@ Slack, Notion, Linear, GitHub, Atlassian, Figma
 Stripe, Shopify, PayPal, Plaid, Xero, Interactive Brokers
 :::
 :::
-
-## A custom MCP server in Code mode
-
-In Code mode, Claude adds an MCP server to Claude Code on your computer.
-
-::: {.prompt-box}
-Add the MCP server at https://fred.kerryback.com/mcp. Name it fred.
-:::
-
-::: {.steps}
-1. Enter the prompt in a Local session in the Code tab.
-2. Claude asks for permission to run a command. Allow it.
-3. Start a new session. The tools of the server load at the start of a session.
-:::
-
-::: {.note}
-The server gives Claude tools for FRED, the economic database of the Federal Reserve Bank of St. Louis. The command is `claude mcp add --transport http fred` followed by the address.
-:::
-
-## Try it: FRED
-
-::: {.prompt-box}
-Get the US consumer price index from FRED. Compute quarterly percent changes and annualize them. Plot the result.
-:::
-
-::: {.prompt-box}
-Get three series from FRED, 1990 to date: the 30-year mortgage rate (MORTGAGE30US), the median sales price of houses (MSPUS), and median household income (MEHOINUSA646N). Plot the monthly mortgage payment on the median house as a share of median monthly income.
-:::
-
-## Plugins in the Code tab
-
-:::: {.columns}
-::: {.column width="36%"}
-- [Installed locally]{.accent} marks skills and MCP servers that are stored on your computer.
-- They work in Code mode on this computer only.
-:::
-
-::: {.column width="64%"}
-![](images/plugins-code-tab.png){width=690}
-:::
-::::
 
 ## Breakout
 
@@ -477,21 +417,6 @@ Every file and script in the plugin, in the correct place. You do not copy files
 ![](images/add-marketplace.png){width=500 style="border-radius: 16px;"}
 :::
 ::::
-
-## Example: the finance-data plugin
-
-A plugin of mine. Its skill fetches prices, fundamentals, SEC filings, FRED series and Fama-French factors from free sources and saves them as CSV files.
-
-::: {.steps}
-1. Open Plugins. Click Add, then Add marketplace.
-2. Enter `kerryback/kerryback-public` and click Sync.
-3. Open the finance-data plugin and click Add.
-4. Start a new conversation. The skills of a plugin load at the start of a conversation.
-:::
-
-::: {.prompt-box}
-Compute monthly stock returns for Apple since the start of 2020 and make a histogram.
-:::
 
 ## Example: the critique plugin
 
