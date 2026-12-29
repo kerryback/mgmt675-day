@@ -262,7 +262,7 @@ The desktop app, with access to folders on your computer.
 ::: {.card}
 [Project or folder]{.card-title}
 
-Click [Project or folder]{.accent} under the prompt box and add a folder on your computer. Claude reaches only the folders you add.
+Click [Project or folder]{.accent} under the prompt box, then [Add folder]{.accent}, and choose a folder on your computer. Claude can use only the folders you add.
 :::
 
 ::: {.card}
@@ -316,15 +316,19 @@ Try the following prompts:
 
 ## Project or folder?
 
-A project is a folder stored in the cloud, with instructions and chats attached.
+Adding a folder does not create a project.
 
 | | Project | Folder |
 |---|---|---|
-| Stored | In your Claude account, in the cloud | On your computer |
+| Where it is | In your Claude account | On your computer |
+| How you make one | On the [Projects]{.accent} page | [Add folder]{.accent} in the [Project or folder]{.accent} menu |
 | Available in | claude.ai and Claude Desktop | Claude Desktop only |
-| Holds | Files you upload, instructions, and its own chats | Your files on your disk |
-| Files Claude reads | The copies you uploaded | The files themselves |
+| Holds | Instructions, files you upload, and its own chats | Your files on your computer |
 | Files Claude makes | Appear in the chat. You download them. | Are saved in the folder |
+
+::: {.note}
+In Claude Desktop, you can connect a folder to a project.
+:::
 
 ## Limitations of Claude mode
 

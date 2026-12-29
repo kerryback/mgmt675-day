@@ -32,7 +32,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-704b3c758ad5d997597ad9b16e57f9ab.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-ba1a68ee182bad7f7801db67a2f5e512.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -124,7 +124,6 @@
       margin-right: 0; 
     }
   </style>
-  <style>.reveal .slides > section#title-slide h1.title { font-size: 0.66em; }</style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -146,6 +145,59 @@ Prof Kerry Back
 </div>
 
 </section>
+<section id="standing-instructions" class="slide level2 compare">
+<h2>Standing instructions</h2>
+<p>Your own instructions. Claude reads them at the start of every conversation.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">Claude mode</span></p>
+<ul>
+<li>Stored in your Claude account</li>
+<li>For all your chats: the Instructions box in Settings</li>
+<li>For one project: the project’s instructions</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="label">Code mode</span></p>
+<ul>
+<li>Stored in files on your computer</li>
+<li>For all your projects: the <code>CLAUDE.md</code> file in <code>~/.claude</code></li>
+<li>For one project: the <code>CLAUDE.md</code> file in the project folder</li>
+</ul>
+</div></div>
+<div class="note">
+<p>The Instructions box and the <code>CLAUDE.md</code> files are separate. A change to one does not change the other.</p>
+</div>
+</section>
+<section id="the-instructions-box" class="slide level2">
+<h2>The Instructions box</h2>
+<div class="columns">
+<div class="column" style="width:36%;">
+<ul>
+<li>Open Settings. Click <span class="accent">Your Claude</span>.</li>
+<li>Type your instructions in the box.</li>
+<li>Examples from mine: Avoid boldfacing text. Write short, direct sentences in active voice. When more than one option is defensible, do not choose. Present the options to me.</li>
+</ul>
+</div><div class="column" style="width:64%;">
+<p><img data-src="images/settings-instructions.png" width="690"></p>
+</div></div>
+<div class="note">
+<p>You probably want to turn on “Search and reference chats” and “Generate memory from chats.”</p>
+</div>
+</section>
+<section id="the-plugins-page" class="slide level2">
+<h2>The Plugins page</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li>A <span class="accent">skill</span> is instructions for one task.</li>
+<li>A <span class="accent">connector</span> gives Claude tools for an app or a database.</li>
+<li>A <span class="accent">plugin</span> is a package of skills, connectors and other files.</li>
+<li>The Plugins page lists plugins, connectors and skills together. The Connectors and Skills tabs filter the list.</li>
+</ul>
+</div><div class="column" style="width:60%;">
+<p><img data-src="images/plugins-home.png" width="640"></p>
+</div></div>
+</section>
 <section>
 <section id="skills" class="title-slide slide level1 center">
 <h1>Skills</h1>
@@ -162,9 +214,6 @@ Prof Kerry Back
 <p><span class="card-title">What Claude reads, and when</span></p>
 <p>The name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description.</p>
 </div>
-</div>
-<div class="note">
-<p>Claude reads standing instructions in full at the start of every conversation.</p>
 </div>
 </section>
 <section id="a-skill-is-a-folder" class="slide level2 title-left">
@@ -199,7 +248,7 @@ description: Explain why an actual is off budget, split into price, volume,
 <li>Anthropic includes 13 skills.</li>
 <li><span class="accent">xlsx</span>, <span class="accent">docx</span>, <span class="accent">pptx</span> and <span class="accent">pdf</span> make and edit Excel, Word, PowerPoint and PDF files.</li>
 <li><span class="accent">skill-creator</span> writes new skills.</li>
-<li>To see the list: Plugins → Skills → Your plugins → Show all.</li>
+<li>To see the list in Claude mode: Plugins → Your plugins → Show all → Skills → Included.</li>
 </ul>
 </div><div class="column" style="width:58%;">
 <p><img data-src="images/skills-included.png" width="620"></p>
@@ -238,24 +287,6 @@ description: Explain why an actual is off budget, split into price, volume,
 <p><img data-src="images/skill-slash.png" width="580"></p>
 </div></div>
 </section>
-<section id="creating-a-skill" class="slide level2">
-<h2>Creating a skill</h2>
-<div class="step-flow-3">
-<div class="step-card">
-<p><span class="step-title">1</span> <span class="step-desc">Work with Claude on a task until you get the result that you want.</span></p>
-</div>
-<div class="step-card">
-<p><span class="step-title">2</span> <span class="step-desc">You want the same result the next time, without the same iterations.</span></p>
-</div>
-<div class="step-card">
-<p><span class="step-title">3</span> <span class="step-desc">Tell Claude to save the final method as a skill.</span></p>
-</div>
-</div>
-<ul>
-<li>Give the skill a name that says what it does.</li>
-<li>When you find something to add or change, tell Claude to edit the skill.</li>
-</ul>
-</section>
 <section id="where-a-skill-is-stored" class="slide level2 compare">
 <h2>Where a skill is stored</h2>
 <div class="columns">
@@ -263,8 +294,7 @@ description: Explain why an actual is off budget, split into price, volume,
 <p><span class="label">Claude mode</span></p>
 <ul>
 <li>In your Claude account</li>
-<li>Claude writes it: Plugins → Add → Create with Claude</li>
-<li>You write it: Plugins → Add → Create a plugin</li>
+<li>You add it on the Plugins page. It comes in a plugin.</li>
 <li>It works in claude.ai and in Claude Desktop</li>
 </ul>
 </div><div class="column" style="width:50%;">
@@ -277,25 +307,23 @@ description: Explain why an actual is off budget, split into price, volume,
 </ul>
 </div></div>
 </section>
-<section id="create-a-plugin" class="slide level2 no-title">
-<h2>Create a plugin</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/create-plugin.png" class="quarto-figure quarto-figure-center" height="590"></p>
-</figure>
-</div>
-</section>
-<section id="example-a-pirate-skill" class="slide level2">
-<h2>Example: a pirate skill</h2>
+<section id="example-the-frontend-design-skill" class="slide level2">
+<h2>Example: the frontend-design skill</h2>
+<div class="columns">
+<div class="column" style="width:44%;">
 <div class="steps">
 <ol type="1">
-<li>Tell Claude: Create a skill named pirate with this content: “Always answer like a pirate.”</li>
-<li>Start a new conversation.</li>
-<li>Enter the prompt below.</li>
+<li>Open Plugins in Claude mode. Type frontend in the search box.</li>
+<li>Open frontend-design. It is a plugin from Anthropic with one skill.</li>
+<li>Click Add.</li>
+<li>Start a new conversation. The skills of a plugin load at the start of a conversation.</li>
 </ol>
 </div>
+</div><div class="column" style="width:56%;">
+<p><img data-src="images/skill-frontend-design.png" width="600"></p>
+</div></div>
 <div class="prompt-box">
-<p>/pirate Tell me about the efficient markets hypothesis.</p>
+<p>Use the frontend-design skill to make a web page that compares a 15-year mortgage and a 30-year mortgage.</p>
 </div>
 </section>
 <section id="the-same-file-in-other-agents" class="slide level2">
@@ -402,7 +430,7 @@ GET  users/me/labels</code></pre>
 <li>The LLM answers with a tool name and inputs. The server converts the tool call into a call to the Gmail API.</li>
 </ul>
 </section>
-<section id="the-plugins-page" class="slide level2 no-title">
+<section id="the-plugins-page-1" class="slide level2 no-title">
 <h2>The Plugins page</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -568,9 +596,6 @@ GET  users/me/labels</code></pre>
 <p>Every file and script in the plugin, in the correct place. You do not copy files.</p>
 </div>
 </div>
-<div class="note">
-<p>In Claude Desktop, the Plugins page lists plugins, connectors and skills together. The Connectors and Skills tabs filter the list.</p>
-</div>
 </section>
 <section id="a-plugin-is-a-folder" class="slide level2 no-title">
 <h2>A plugin is a folder</h2>
@@ -663,6 +688,125 @@ GET  users/me/labels</code></pre>
 </tr>
 </tbody>
 </table>
+</section></section>
+<section>
+<section id="creating-skills-and-plugins" class="title-slide slide level1 center">
+<h1>Creating skills and plugins</h1>
+<p>A skill of your own, a plugin that packages it, and a marketplace that lists it.</p>
+</section>
+<section id="creating-a-skill" class="slide level2">
+<h2>Creating a skill</h2>
+<div class="step-flow-3">
+<div class="step-card">
+<p><span class="step-title">1</span> <span class="step-desc">Work with Claude on a task until you get the result that you want.</span></p>
+</div>
+<div class="step-card">
+<p><span class="step-title">2</span> <span class="step-desc">You want the same result the next time, without the same iterations.</span></p>
+</div>
+<div class="step-card">
+<p><span class="step-title">3</span> <span class="step-desc">Tell Claude to save the final method as a skill.</span></p>
+</div>
+</div>
+<ul>
+<li>Give the skill a name that says what it does.</li>
+<li>When you find something to add or change, tell Claude to edit the skill.</li>
+</ul>
+</section>
+<section id="where-to-create-a-skill" class="slide level2 compare">
+<h2>Where to create a skill</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">Claude mode</span></p>
+<ul>
+<li>Claude writes it: Plugins → Add → Create with Claude, or tell Claude in a chat</li>
+<li>In a chat, Claude shows a <span class="accent">Save plugin</span> card. Click Save.</li>
+<li>You write it: Plugins → Add → Create a plugin</li>
+<li>It is saved in your Claude account</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="label">Code mode</span></p>
+<ul>
+<li>Tell Claude to create the skill, for all your projects or for one project</li>
+<li>Claude writes the skill folder on your computer</li>
+<li>The Add menu has Create with Claude. It does not have Create a plugin.</li>
+</ul>
+</div></div>
+</section>
+<section id="create-a-plugin" class="slide level2 no-title">
+<h2>Create a plugin</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/create-plugin.png" class="quarto-figure quarto-figure-center" height="590"></p>
+</figure>
+</div>
+</section>
+<section id="example-a-pirate-skill" class="slide level2">
+<h2>Example: a pirate skill</h2>
+<div class="steps">
+<ol type="1">
+<li>Tell Claude: Create a skill named pirate. When I type /pirate, answer like a pirate.</li>
+<li>In Claude mode, click Save on the Save plugin card.</li>
+<li>Start a new conversation.</li>
+<li>Enter the prompt below.</li>
+</ol>
+</div>
+<div class="prompt-box">
+<p>/pirate Tell me about the efficient markets hypothesis.</p>
+</div>
+</section>
+<section id="creating-a-plugin" class="slide level2 title-left">
+<h2>Creating a plugin</h2>
+<pre><code>finance-data/
+  .claude-plugin/
+    plugin.json     the name, the description, the version
+  skills/
+    finance-data/
+      SKILL.md</code></pre>
+<ul>
+<li>In Claude mode: Plugins → Add → Create a plugin. Enter a name and a description, add the files, and click Save version.</li>
+<li>In Code mode: tell Claude to make a plugin from a skill.</li>
+</ul>
+</section>
+<section id="creating-a-marketplace" class="slide level2">
+<h2>Creating a marketplace</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="steps">
+<ol type="1">
+<li>Put the plugins in one Git repository.</li>
+<li>Add a <code>marketplace.json</code> file that lists them.</li>
+<li>Push the repository to GitHub.</li>
+<li>Other people add it: Plugins → Add → Add marketplace.</li>
+</ol>
+</div>
+</div><div class="column" style="width:48%;">
+<pre><code>kerryback-public/
+  .claude-plugin/
+    marketplace.json
+  plugins/
+    finance-data/
+    critique/</code></pre>
+</div></div>
+<div class="note">
+<p>In Code mode, Claude can do steps 1 to 3. It needs Git and a GitHub account.</p>
+</div>
+</section>
+<section id="a-marketplace-file" class="slide level2">
+<h2>A marketplace file</h2>
+<pre><code>{
+  "name": "kerryback-public",
+  "owner": { "name": "Kerry Back" },
+  "plugins": [
+    {
+      "name": "finance-data",
+      "source": "./plugins/finance-data",
+      "description": "Fetch free financial, market, and economic data ..."
+    }
+  ]
+}</code></pre>
+<div class="note">
+<p>From <code>kerryback/kerryback-public</code>, with one of its plugins. Each entry gives the name of a plugin, its folder and its description.</p>
+</div>
 </section>
 <section id="exercise-a-skill-for-your-work" class="slide level2">
 <h2>Exercise: a skill for your work</h2>

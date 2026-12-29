@@ -4,7 +4,7 @@
     "href": "slides/2_skills.html#what-a-skill-is",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "What a skill is",
-    "text": "What a skill is\n\n\nThe files\nA folder with a SKILL.md file in it: the instructions for one task. The scripts, templates and reference files for the task go in the same folder.\n\n\nWhat Claude reads, and when\nThe name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description.\n\n\n\nClaude reads standing instructions in full at the start of every conversation."
+    "text": "What a skill is\n\n\nThe files\nA folder with a SKILL.md file in it: the instructions for one task. The scripts, templates and reference files for the task go in the same folder.\n\n\nWhat Claude reads, and when\nThe name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description."
   },
   {
     "objectID": "slides/2_skills.html#a-skill-is-a-folder",
@@ -25,7 +25,7 @@
     "href": "slides/2_skills.html#the-skills-that-come-with-claude",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "The skills that come with Claude",
-    "text": "The skills that come with Claude\n\n\n\nAnthropic includes 13 skills.\nxlsx, docx, pptx and pdf make and edit Excel, Word, PowerPoint and PDF files.\nskill-creator writes new skills.\nTo see the list: Plugins → Skills → Your plugins → Show all."
+    "text": "The skills that come with Claude\n\n\n\nAnthropic includes 13 skills.\nxlsx, docx, pptx and pdf make and edit Excel, Word, PowerPoint and PDF files.\nskill-creator writes new skills.\nTo see the list in Claude mode: Plugins → Your plugins → Show all → Skills → Included."
   },
   {
     "objectID": "slides/2_skills.html#the-description-of-the-xlsx-skill",
@@ -53,7 +53,7 @@
     "href": "slides/2_skills.html#where-a-skill-is-stored",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "Where a skill is stored",
-    "text": "Where a skill is stored\n\n\nClaude mode\n\nIn your Claude account\nClaude writes it: Plugins → Add → Create with Claude\nYou write it: Plugins → Add → Create a plugin\nIt works in claude.ai and in Claude Desktop\n\n\nCode mode\n\nIn a folder on your computer\nFor all your projects: the skills folder in ~/.claude\nFor one project: the skills folder in .claude in the project folder\nThe skills in your Claude account also work in the Code tab of Claude Desktop"
+    "text": "Where a skill is stored\n\n\nClaude mode\n\nIn your Claude account\nYou add it on the Plugins page. It comes in a plugin.\nIt works in claude.ai and in Claude Desktop\n\n\nCode mode\n\nIn a folder on your computer\nFor all your projects: the skills folder in ~/.claude\nFor one project: the skills folder in .claude in the project folder\nThe skills in your Claude account also work in the Code tab of Claude Desktop"
   },
   {
     "objectID": "slides/2_skills.html#create-a-plugin",
@@ -67,7 +67,7 @@
     "href": "slides/2_skills.html#example-a-pirate-skill",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "Example: a pirate skill",
-    "text": "Example: a pirate skill\n\n\nTell Claude: Create a skill named pirate with this content: “Always answer like a pirate.”\nStart a new conversation.\nEnter the prompt below.\n\n\n\n/pirate Tell me about the efficient markets hypothesis."
+    "text": "Example: a pirate skill\n\n\nTell Claude: Create a skill named pirate. When I type /pirate, answer like a pirate.\nIn Claude mode, click Save on the Save plugin card.\nStart a new conversation.\nEnter the prompt below.\n\n\n\n/pirate Tell me about the efficient markets hypothesis."
   },
   {
     "objectID": "slides/2_skills.html#the-same-file-in-other-agents",
@@ -95,7 +95,7 @@
     "href": "slides/2_skills.html#the-plugins-page",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "The Plugins page",
-    "text": "The Plugins page"
+    "text": "The Plugins page\n\n\n\nA skill is instructions for one task.\nA connector gives Claude tools for an app or a database.\nA plugin is a package of skills, connectors and other files.\nThe Plugins page lists plugins, connectors and skills together. The Connectors and Skills tabs filter the list."
   },
   {
     "objectID": "slides/2_skills.html#connectors-in-the-rice-account",
@@ -172,7 +172,7 @@
     "href": "slides/2_skills.html#what-a-plugin-carries",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "What a plugin carries",
-    "text": "What a plugin carries\n\n\nWhat is in it\nSkills, slash commands, subagents, hooks and MCP servers. One plugin can have many of each.\n\n\nWhat you get\nEvery file and script in the plugin, in the correct place. You do not copy files.\n\n\n\nIn Claude Desktop, the Plugins page lists plugins, connectors and skills together. The Connectors and Skills tabs filter the list."
+    "text": "What a plugin carries\n\n\nWhat is in it\nSkills, slash commands, subagents, hooks and MCP servers. One plugin can have many of each.\n\n\nWhat you get\nEvery file and script in the plugin, in the correct place. You do not copy files."
   },
   {
     "objectID": "slides/2_skills.html#a-plugin-is-a-folder",
@@ -305,7 +305,7 @@
     "href": "slides/1_intro.html#whats-added-in-claude-desktop",
     "title": "1. Introduction",
     "section": "What’s added in Claude Desktop",
-    "text": "What’s added in Claude Desktop\n\n\nProject or folder\nClick Project or folder under the prompt box and add a folder on your computer. Claude reaches only the folders you add.\n\n\nLocal files\nClaude reads the files in the folder and writes new files to it. You do not upload or download them.\n\n\nBuilt-in browser\nClaude opens sites, reads pages, clicks and fills in forms.\n\n\nComputer use\nClaude takes screenshots of your screen, and clicks and types in your apps.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
+    "text": "What’s added in Claude Desktop\n\n\nProject or folder\nClick Project or folder under the prompt box, then Add folder, and choose a folder on your computer. Claude can use only the folders you add.\n\n\nLocal files\nClaude reads the files in the folder and writes new files to it. You do not upload or download them.\n\n\nBuilt-in browser\nClaude opens sites, reads pages, clicks and fills in forms.\n\n\nComputer use\nClaude takes screenshots of your screen, and clicks and types in your apps.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
   },
   {
     "objectID": "slides/1_intro.html#example-data-merging-filtering-aggregation",
@@ -326,7 +326,7 @@
     "href": "slides/1_intro.html#project-or-folder",
     "title": "1. Introduction",
     "section": "Project or folder?",
-    "text": "Project or folder?\nA project is a folder stored in the cloud, with instructions and chats attached.\n\n\n\n\n\n\n\n\n\nProject\nFolder\n\n\n\n\nStored\nIn your Claude account, in the cloud\nOn your computer\n\n\nAvailable in\nclaude.ai and Claude Desktop\nClaude Desktop only\n\n\nHolds\nFiles you upload, instructions, and its own chats\nYour files on your disk\n\n\nFiles Claude reads\nThe copies you uploaded\nThe files themselves\n\n\nFiles Claude makes\nAppear in the chat. You download them.\nAre saved in the folder"
+    "text": "Project or folder?\nAdding a folder does not create a project.\n\n\n\n\n\n\n\n\n\nProject\nFolder\n\n\n\n\nWhere it is\nIn your Claude account\nOn your computer\n\n\nHow you make one\nOn the Projects page\nAdd folder in the Project or folder menu\n\n\nAvailable in\nclaude.ai and Claude Desktop\nClaude Desktop only\n\n\nHolds\nInstructions, files you upload, and its own chats\nYour files on your computer\n\n\nFiles Claude makes\nAppear in the chat. You download them.\nAre saved in the folder\n\n\n\n\nIn Claude Desktop, you can connect a folder to a project."
   },
   {
     "objectID": "slides/1_intro.html#limitations-of-claude-mode",
@@ -383,5 +383,61 @@
     "title": "1. Introduction",
     "section": "Some useful services",
     "text": "Some useful services\n\n\nGitHub\nStores code and files in repositories, with the history of every change. github.com\n\n\nRailway\nHosts apps and databases. The Free plan includes $5 of usage credits a month, which is enough for this course. railway.com\n\n\nOpenRouter\nOne API and one key for hundreds of AI models from many companies. openrouter.ai\n\n\nOllama\nRuns open-weight AI models on your computer. Larger models run in Ollama’s cloud. ollama.com\n\n\nDNSimple\nRegisters domain names and hosts their DNS records. dnsimple.com\n\n\n\n\nGet a free account at each service.\nPrompt Claude: Run the login commands for the GitHub, Railway, and DNSimple CLIs."
+  },
+  {
+    "objectID": "slides/2_skills.html#example-the-frontend-design-skill",
+    "href": "slides/2_skills.html#example-the-frontend-design-skill",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Example: the frontend-design skill",
+    "text": "Example: the frontend-design skill\n\n\n\n\nOpen Plugins in Claude mode. Type frontend in the search box.\nOpen frontend-design. It is a plugin from Anthropic with one skill.\nClick Add.\nStart a new conversation. The skills of a plugin load at the start of a conversation.\n\n\n\n\n\n\nUse the frontend-design skill to make a web page that compares a 15-year mortgage and a 30-year mortgage."
+  },
+  {
+    "objectID": "slides/2_skills.html#the-plugins-page-1",
+    "href": "slides/2_skills.html#the-plugins-page-1",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "The Plugins page",
+    "text": "The Plugins page"
+  },
+  {
+    "objectID": "slides/2_skills.html#where-to-create-a-skill",
+    "href": "slides/2_skills.html#where-to-create-a-skill",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Where to create a skill",
+    "text": "Where to create a skill\n\n\nClaude mode\n\nClaude writes it: Plugins → Add → Create with Claude, or tell Claude in a chat\nIn a chat, Claude shows a Save plugin card. Click Save.\nYou write it: Plugins → Add → Create a plugin\nIt is saved in your Claude account\n\n\nCode mode\n\nTell Claude to create the skill, for all your projects or for one project\nClaude writes the skill folder on your computer\nThe Add menu has Create with Claude. It does not have Create a plugin."
+  },
+  {
+    "objectID": "slides/2_skills.html#creating-a-plugin",
+    "href": "slides/2_skills.html#creating-a-plugin",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Creating a plugin",
+    "text": "Creating a plugin\nfinance-data/\n  .claude-plugin/\n    plugin.json     the name, the description, the version\n  skills/\n    finance-data/\n      SKILL.md\n\nIn Claude mode: Plugins → Add → Create a plugin. Enter a name and a description, add the files, and click Save version.\nIn Code mode: tell Claude to make a plugin from a skill."
+  },
+  {
+    "objectID": "slides/2_skills.html#creating-a-marketplace",
+    "href": "slides/2_skills.html#creating-a-marketplace",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Creating a marketplace",
+    "text": "Creating a marketplace\n\n\n\n\nPut the plugins in one Git repository.\nAdd a marketplace.json file that lists them.\nPush the repository to GitHub.\nOther people add it: Plugins → Add → Add marketplace.\n\n\n\nkerryback-public/\n  .claude-plugin/\n    marketplace.json\n  plugins/\n    finance-data/\n    critique/\n\n\nIn Code mode, Claude can do steps 1 to 3. It needs Git and a GitHub account."
+  },
+  {
+    "objectID": "slides/2_skills.html#a-marketplace-file",
+    "href": "slides/2_skills.html#a-marketplace-file",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "A marketplace file",
+    "text": "A marketplace file\n{\n  \"name\": \"kerryback-public\",\n  \"owner\": { \"name\": \"Kerry Back\" },\n  \"plugins\": [\n    {\n      \"name\": \"finance-data\",\n      \"source\": \"./plugins/finance-data\",\n      \"description\": \"Fetch free financial, market, and economic data ...\"\n    }\n  ]\n}\n\nFrom kerryback/kerryback-public, with one of its plugins. Each entry gives the name of a plugin, its folder and its description."
+  },
+  {
+    "objectID": "slides/2_skills.html#standing-instructions",
+    "href": "slides/2_skills.html#standing-instructions",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Standing instructions",
+    "text": "Standing instructions\nYour own instructions. Claude reads them at the start of every conversation.\n\n\nClaude mode\n\nStored in your Claude account\nFor all your chats: the Instructions box in Settings\nFor one project: the project’s instructions\n\n\nCode mode\n\nStored in files on your computer\nFor all your projects: the CLAUDE.md file in ~/.claude\nFor one project: the CLAUDE.md file in the project folder\n\n\n\nThe Instructions box and the CLAUDE.md files are separate. A change to one does not change the other."
+  },
+  {
+    "objectID": "slides/2_skills.html#the-instructions-box",
+    "href": "slides/2_skills.html#the-instructions-box",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "The Instructions box",
+    "text": "The Instructions box\n\n\n\nOpen Settings. Click Your Claude.\nType your instructions in the box.\nExamples from mine: Avoid boldfacing text. Write short, direct sentences in active voice. When more than one option is defensible, do not choose. Present the options to me.\n\n\n\n\n\nYou probably want to turn on “Search and reference chats” and “Generate memory from chats.”"
   }
 ]

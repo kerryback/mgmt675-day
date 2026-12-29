@@ -17,10 +17,66 @@ format:
     highlight-style: github
     html-math-method: mathjax
     link-external-newwindow: true
-    include-in-header:
-      text: |
-        <style>.reveal .slides > section#title-slide h1.title { font-size: 0.66em; }</style>
 ---
+
+## Standing instructions {.compare}
+
+Your own instructions. Claude reads them at the start of every conversation.
+
+:::: {.columns}
+::: {.column width="50%"}
+[Claude mode]{.label}
+
+- Stored in your Claude account
+- For all your chats: the Instructions box in Settings
+- For one project: the project's instructions
+:::
+
+::: {.column width="50%"}
+[Code mode]{.label}
+
+- Stored in files on your computer
+- For all your projects: the `CLAUDE.md` file in `~/.claude`
+- For one project: the `CLAUDE.md` file in the project folder
+:::
+::::
+
+::: {.note}
+The Instructions box and the `CLAUDE.md` files are separate. A change to one does not change the other.
+:::
+
+## The Instructions box
+
+:::: {.columns}
+::: {.column width="36%"}
+- Open Settings. Click [Your Claude]{.accent}.
+- Type your instructions in the box.
+- Examples from mine: Avoid boldfacing text. Write short, direct sentences in active voice. When more than one option is defensible, do not choose. Present the options to me.
+:::
+
+::: {.column width="64%"}
+![](images/settings-instructions.png){width=690}
+:::
+::::
+
+::: {.note}
+You probably want to turn on "Search and reference chats" and "Generate memory from chats."
+:::
+
+## The Plugins page
+
+:::: {.columns}
+::: {.column width="40%"}
+- A [skill]{.accent} is instructions for one task.
+- A [connector]{.accent} gives Claude tools for an app or a database.
+- A [plugin]{.accent} is a package of skills, connectors and other files.
+- The Plugins page lists plugins, connectors and skills together. The Connectors and Skills tabs filter the list.
+:::
+
+::: {.column width="60%"}
+![](images/plugins-home.png){width=640}
+:::
+::::
 
 # Skills
 
@@ -40,10 +96,6 @@ A folder with a `SKILL.md` file in it: the instructions for one task. The script
 
 The name and the description of each skill at the start of every conversation, about 100 tokens a skill. The rest of the skill when a task matches the description.
 :::
-:::
-
-::: {.note}
-Claude reads standing instructions in full at the start of every conversation.
 :::
 
 ## A skill is a folder {.title-left}
@@ -83,7 +135,7 @@ Claude reads the description when it decides whether the skill applies. It reads
 - Anthropic includes 13 skills.
 - [xlsx]{.accent}, [docx]{.accent}, [pptx]{.accent} and [pdf]{.accent} make and edit Excel, Word, PowerPoint and PDF files.
 - [skill-creator]{.accent} writes new skills.
-- To see the list: Plugins → Skills → Your plugins → Show all.
+- To see the list in Claude mode: Plugins → Your plugins → Show all → Skills → Included.
 :::
 
 ::: {.column width="58%"}
@@ -113,28 +165,6 @@ Claude invokes a skill automatically when the request matches the description of
 :::
 ::::
 
-## Creating a skill
-
-:::: {.step-flow-3}
-::: {.step-card}
-[1]{.step-title}
-[Work with Claude on a task until you get the result that you want.]{.step-desc}
-:::
-
-::: {.step-card}
-[2]{.step-title}
-[You want the same result the next time, without the same iterations.]{.step-desc}
-:::
-
-::: {.step-card}
-[3]{.step-title}
-[Tell Claude to save the final method as a skill.]{.step-desc}
-:::
-::::
-
-- Give the skill a name that says what it does.
-- When you find something to add or change, tell Claude to edit the skill.
-
 ## Where a skill is stored {.compare}
 
 :::: {.columns}
@@ -142,8 +172,7 @@ Claude invokes a skill automatically when the request matches the description of
 [Claude mode]{.label}
 
 - In your Claude account
-- Claude writes it: Plugins → Add → Create with Claude
-- You write it: Plugins → Add → Create a plugin
+- You add it on the Plugins page. It comes in a plugin.
 - It works in claude.ai and in Claude Desktop
 :::
 
@@ -157,20 +186,25 @@ Claude invokes a skill automatically when the request matches the description of
 :::
 ::::
 
-## Create a plugin {.no-title}
+## Example: the frontend-design skill
 
-![](images/create-plugin.png){height=590 fig-align="center"}
-
-## Example: a pirate skill
-
+:::: {.columns}
+::: {.column width="44%"}
 ::: {.steps}
-1. Tell Claude: Create a skill named pirate with this content: "Always answer like a pirate."
-2. Start a new conversation.
-3. Enter the prompt below.
+1. Open Plugins in Claude mode. Type frontend in the search box.
+2. Open frontend-design. It is a plugin from Anthropic with one skill.
+3. Click Add.
+4. Start a new conversation. The skills of a plugin load at the start of a conversation.
+:::
 :::
 
+::: {.column width="56%"}
+![](images/skill-frontend-design.png){width=600}
+:::
+::::
+
 ::: {.prompt-box}
-/pirate Tell me about the efficient markets hypothesis.
+Use the frontend-design skill to make a web page that compares a 15-year mortgage and a 30-year mortgage.
 :::
 
 ## The same file in other agents
@@ -425,10 +459,6 @@ Every file and script in the plugin, in the correct place. You do not copy files
 :::
 :::
 
-::: {.note}
-In Claude Desktop, the Plugins page lists plugins, connectors and skills together. The Connectors and Skills tabs filter the list.
-:::
-
 ## A plugin is a folder {.no-title}
 
 ![](images/plugin-files.png){height=600 fig-align="center"}
@@ -483,6 +513,132 @@ In the Claude Code CLI, the commands are `/plugin marketplace add kerryback/kerr
 | What Claude reads at the start | The name and the description | The name and the description of each tool | The same, for each skill and connector in it |
 | What it adds | A method for a task | Access to an app or a database | Both |
 | Comes from | Anthropic, your organization, or you | The company that operates the app, or a third party | A marketplace |
+
+# Creating skills and plugins
+
+A skill of your own, a plugin that packages it, and a marketplace that lists it.
+
+## Creating a skill
+
+:::: {.step-flow-3}
+::: {.step-card}
+[1]{.step-title}
+[Work with Claude on a task until you get the result that you want.]{.step-desc}
+:::
+
+::: {.step-card}
+[2]{.step-title}
+[You want the same result the next time, without the same iterations.]{.step-desc}
+:::
+
+::: {.step-card}
+[3]{.step-title}
+[Tell Claude to save the final method as a skill.]{.step-desc}
+:::
+::::
+
+- Give the skill a name that says what it does.
+- When you find something to add or change, tell Claude to edit the skill.
+
+## Where to create a skill {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Claude mode]{.label}
+
+- Claude writes it: Plugins → Add → Create with Claude, or tell Claude in a chat
+- In a chat, Claude shows a [Save plugin]{.accent} card. Click Save.
+- You write it: Plugins → Add → Create a plugin
+- It is saved in your Claude account
+:::
+
+::: {.column width="50%"}
+[Code mode]{.label}
+
+- Tell Claude to create the skill, for all your projects or for one project
+- Claude writes the skill folder on your computer
+- The Add menu has Create with Claude. It does not have Create a plugin.
+:::
+::::
+
+## Create a plugin {.no-title}
+
+![](images/create-plugin.png){height=590 fig-align="center"}
+
+## Example: a pirate skill
+
+::: {.steps}
+1. Tell Claude: Create a skill named pirate. When I type /pirate, answer like a pirate.
+2. In Claude mode, click Save on the Save plugin card.
+3. Start a new conversation.
+4. Enter the prompt below.
+:::
+
+::: {.prompt-box}
+/pirate Tell me about the efficient markets hypothesis.
+:::
+
+## Creating a plugin {.title-left}
+
+```
+finance-data/
+  .claude-plugin/
+    plugin.json     the name, the description, the version
+  skills/
+    finance-data/
+      SKILL.md
+```
+
+- In Claude mode: Plugins → Add → Create a plugin. Enter a name and a description, add the files, and click Save version.
+- In Code mode: tell Claude to make a plugin from a skill.
+
+## Creating a marketplace
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.steps}
+1. Put the plugins in one Git repository.
+2. Add a `marketplace.json` file that lists them.
+3. Push the repository to GitHub.
+4. Other people add it: Plugins → Add → Add marketplace.
+:::
+:::
+
+::: {.column width="48%"}
+```
+kerryback-public/
+  .claude-plugin/
+    marketplace.json
+  plugins/
+    finance-data/
+    critique/
+```
+:::
+::::
+
+::: {.note}
+In Code mode, Claude can do steps 1 to 3. It needs Git and a GitHub account.
+:::
+
+## A marketplace file
+
+```
+{
+  "name": "kerryback-public",
+  "owner": { "name": "Kerry Back" },
+  "plugins": [
+    {
+      "name": "finance-data",
+      "source": "./plugins/finance-data",
+      "description": "Fetch free financial, market, and economic data ..."
+    }
+  ]
+}
+```
+
+::: {.note}
+From `kerryback/kerryback-public`, with one of its plugins. Each entry gives the name of a plugin, its folder and its description.
+:::
 
 ## Exercise: a skill for your work
 
