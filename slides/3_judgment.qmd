@@ -1,0 +1,32 @@
+---
+title: '3\. Judgment'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+## An example of poor reasoning {.no-strip}
+
+![](images/carwash-haiku-crop.png){height=440 fig-align="center"}
+
+[Claude Haiku 4.5, an older version of Anthropic's smallest model, October 17, 2026]{.eyebrow style="text-align: center;"}
+
+## Newer models are better {.no-strip}
+
+![](images/carwash-haiku55.png){height=360 fig-align="center"}
+
+[Claude Haiku 5.5, October 17, 2026]{.eyebrow style="text-align: center;"}
