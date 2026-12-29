@@ -173,7 +173,7 @@ Claude invokes a skill automatically when the request matches the description of
 
 - In your Claude account
 - You add it on the Plugins page. It comes in a plugin.
-- It works in claude.ai and in Claude Desktop
+- It works in claude.ai and in the desktop app
 :::
 
 ::: {.column width="50%"}
@@ -182,7 +182,7 @@ Claude invokes a skill automatically when the request matches the description of
 - In a folder on your computer
 - For all your projects: the `skills` folder in `~/.claude`
 - For one project: the `skills` folder in `.claude` in the project folder
-- The skills in your Claude account also work in the Code tab of Claude Desktop
+- The skills in your Claude account also work in the Code tab of the desktop app
 :::
 ::::
 

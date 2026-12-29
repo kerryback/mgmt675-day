@@ -53,7 +53,7 @@
     "href": "slides/2_skills.html#where-a-skill-is-stored",
     "title": "2. Skills, Connectors, and Plugins",
     "section": "Where a skill is stored",
-    "text": "Where a skill is stored\n\n\nClaude mode\n\nIn your Claude account\nYou add it on the Plugins page. It comes in a plugin.\nIt works in claude.ai and in Claude Desktop\n\n\nCode mode\n\nIn a folder on your computer\nFor all your projects: the skills folder in ~/.claude\nFor one project: the skills folder in .claude in the project folder\nThe skills in your Claude account also work in the Code tab of Claude Desktop"
+    "text": "Where a skill is stored\n\n\nClaude mode\n\nIn your Claude account\nYou add it on the Plugins page. It comes in a plugin.\nIt works in claude.ai and in the desktop app\n\n\nCode mode\n\nIn a folder on your computer\nFor all your projects: the skills folder in ~/.claude\nFor one project: the skills folder in .claude in the project folder\nThe skills in your Claude account also work in the Code tab of the desktop app"
   },
   {
     "objectID": "slides/2_skills.html#create-a-plugin",
@@ -270,7 +270,7 @@
     "href": "slides/1_intro.html#signing-in",
     "title": "1. Introduction",
     "section": "Signing in",
-    "text": "Signing in\n\nGo to claude.ai in a browser, or download Claude Desktop from claude.com/download.\nWhen either first starts, it asks you to sign in. Enter netid@rice.edu.\nAfter you enter your Rice email address, a “Continue with SSO” button will appear. Click it.\n\n\nIf you already have a Claude account under netid@rice.edu, SSO sign-in still works. After signing in, a dropdown menu at the bottom left of the sidebar lets you choose between that account and the William Marsh Rice enterprise account."
+    "text": "Signing in\n\nGo to claude.ai in a browser, or download the desktop app from claude.com/download.\nWhen either first starts, it asks you to sign in. Enter netid@rice.edu.\nAfter you enter your Rice email address, a “Continue with SSO” button will appear. Click it.\n\n\nIf you already have a Claude account under netid@rice.edu, SSO sign-in still works. After signing in, a dropdown menu at the bottom left of the sidebar lets you choose between that account and the William Marsh Rice enterprise account."
   },
   {
     "objectID": "slides/1_intro.html#the-claude.ai-window",
@@ -325,43 +325,43 @@
     "objectID": "slides/1_intro.html#project-or-folder",
     "href": "slides/1_intro.html#project-or-folder",
     "title": "1. Introduction",
-    "section": "Project or folder?",
-    "text": "Project or folder?\nAdding a folder does not create a project.\n\n\n\n\n\n\n\n\n\nProject\nFolder\n\n\n\n\nWhere it is\nIn your Claude account\nOn your computer\n\n\nHow you make one\nOn the Projects page\nAdd folder in the Project or folder menu\n\n\nAvailable in\nclaude.ai and Claude Desktop\nClaude Desktop only\n\n\nHolds\nInstructions, files you upload, and its own chats\nYour files on your computer\n\n\nFiles Claude makes\nAppear in the chat. You download them.\nAre saved in the folder\n\n\n\n\nIn Claude Desktop, you can connect a folder to a project."
+    "section": "Project or folder",
+    "text": "Project or folder\n\nA project is a record in your Claude account. It holds instructions, the files you upload and its own chats.\nA folder is a folder on your computer. You connect it to a chat with Add folder in the Project or folder menu.\nAdd folder does not create a project.\nIn the desktop app, you can connect a folder to a project. The files stay on the computer."
   },
   {
     "objectID": "slides/1_intro.html#limitations-of-claude-mode",
     "href": "slides/1_intro.html#limitations-of-claude-mode",
     "title": "1. Introduction",
     "section": "Limitations of Claude mode",
-    "text": "Limitations of Claude mode\nTry the following in Claude mode in Claude Desktop with a folder added (the same folder as before is fine).\nPrompts\n\n\nCan you search for a file outside this folder?\nCan you install software on my computer?"
+    "text": "Limitations of Claude mode\nTry the following in Claude mode in the desktop app with a folder added (the same folder as before is fine).\nPrompts\n\n\nCan you search for a file outside this folder?\nCan you install software on my computer?"
   },
   {
     "objectID": "slides/1_intro.html#the-two-tabs",
     "href": "slides/1_intro.html#the-two-tabs",
     "title": "1. Introduction",
     "section": "The two tabs",
-    "text": "The two tabs\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode in claude.ai requires GitHub to be useful.\nCode tab in Claude Desktop requires either GitHub or local software (Python, etc.)."
+    "text": "The two tabs\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode in claude.ai requires GitHub to be useful.\nCode tab in the desktop app requires either GitHub or local software (Python, etc.)."
   },
   {
     "objectID": "slides/1_intro.html#claude-and-claude-code",
     "href": "slides/1_intro.html#claude-and-claude-code",
     "title": "1. Introduction",
     "section": "Claude and Claude Code",
-    "text": "Claude and Claude Code\nClaude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are two harnesses around them.\n\n\nThe chat app, also called Claude\n\nThe Claude tab of claude.ai, Claude Desktop, and the phone app\nTools: web search, artifacts, connectors, code in a sandbox\nCode runs on Anthropic’s computers\n\n\nClaude Code\n\nThe Code tab of claude.ai, Claude Desktop, and the phone app, plus the CLI and VS Code\nTools: read and edit files in a folder, run shell commands and Python scripts\nCode runs on your computer (local) or on Anthropic’s computers (cloud - requires GitHub)"
+    "text": "Claude and Claude Code\nClaude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are two harnesses around them.\n\n\nThe chat app, also called Claude\n\nThe Claude tab of claude.ai, the desktop app, and the phone app\nTools: web search, artifacts, connectors, code in a sandbox\nCode runs on Anthropic’s computers\n\n\nClaude Code\n\nThe Code tab of claude.ai, the desktop app, and the phone app, plus the CLI and VS Code\nTools: read and edit files in a folder, run shell commands and Python scripts\nCode runs on your computer (local) or on Anthropic’s computers (cloud - requires GitHub)"
   },
   {
     "objectID": "slides/1_intro.html#smart-local-search",
     "href": "slides/1_intro.html#smart-local-search",
     "title": "1. Introduction",
     "section": "Smart local search",
-    "text": "Smart local search\nIn Code mode in Claude Desktop, you can ask Claude to search your entire hard drive, or within folders, for a file.\n\nPrompt\nFind a file that says … about …\n\n\n\nClaude first runs a keyword search, using several keywords it thinks may appear in the file. The search runs on your computer and does not use tokens.\nClaude then reads the files that look relevant."
+    "text": "Smart local search\nIn Code mode in the desktop app, you can ask Claude to search your entire hard drive, or within folders, for a file.\n\nPrompt\nFind a file that says … about …\n\n\n\nClaude first runs a keyword search, using several keywords it thinks may appear in the file. The search runs on your computer and does not use tokens.\nClaude then reads the files that look relevant."
   },
   {
     "objectID": "slides/1_intro.html#example-of-installing-software",
     "href": "slides/1_intro.html#example-of-installing-software",
     "title": "1. Introduction",
     "section": "Example of installing software",
-    "text": "Example of installing software\nIn Code mode in Claude Desktop, ask Claude to install MDHero (a free open-source markdown file viewer that can be useful).\n\nClaude installs it with its Bash tool. The Bash tool runs commands in a terminal (the command line) on your computer.\nMany tasks can be done at the command line: install software, run scripts, convert and rename files.\nThe command line is the reason that power users use Code mode.\nCode mode is most useful when software such as Python is installed on your computer. We will install it."
+    "text": "Example of installing software\nIn Code mode in the desktop app, ask Claude to install MDHero (a free open-source markdown file viewer that can be useful).\n\nClaude installs it with its Bash tool. The Bash tool runs commands in a terminal (the command line) on your computer.\nMany tasks can be done at the command line: install software, run scripts, convert and rename files.\nThe command line is the reason that power users use Code mode.\nCode mode is most useful when software such as Python is installed on your computer. We will install it."
   },
   {
     "objectID": "slides/1_intro.html#command-line-vs-gui",
@@ -375,7 +375,7 @@
     "href": "slides/1_intro.html#use-claude-to-install-software",
     "title": "1. Introduction",
     "section": "Use Claude to install software",
-    "text": "Use Claude to install software\n\nPower users use Claude Code: in Claude Desktop, in the CLI, or in VS Code.\nIt lets Claude use the command line on your computer. We use that in this course.\nTo get maximum use of Claude Code, we need to install software.\n\n\n\nOpen mgmt67501.kerryback.com/install.html\nCopy the prompt\nPaste it into a Local session in the Code tab\nWhen Claude finishes, quit Claude Desktop and open it again"
+    "text": "Use Claude to install software\n\nPower users use Claude Code: in the desktop app, in the CLI, or in VS Code.\nIt lets Claude use the command line on your computer. We use that in this course.\nTo get maximum use of Claude Code, we need to install software.\n\n\n\nOpen mgmt67501.kerryback.com/install.html\nCopy the prompt\nPaste it into a Local session in the Code tab\nWhen Claude finishes, quit the desktop app and open it again"
   },
   {
     "objectID": "slides/1_intro.html#some-useful-services",
@@ -439,5 +439,33 @@
     "title": "2. Skills, Connectors, and Plugins",
     "section": "The Instructions box",
     "text": "The Instructions box\n\n\n\nOpen Settings. Click Your Claude.\nType your instructions in the box.\nExamples from mine: Avoid boldfacing text. Write short, direct sentences in active voice. When more than one option is defensible, do not choose. Present the options to me.\n\n\n\n\n\nYou probably want to turn on “Search and reference chats” and “Generate memory from chats.”"
+  },
+  {
+    "objectID": "slides/2_skills.html#fmp-in-code-mode",
+    "href": "slides/2_skills.html#fmp-in-code-mode",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "FMP in Code mode",
+    "text": "FMP in Code mode\nFinancial Modeling Prep (FMP) has stock prices, financial statements and analyst estimates. Its MCP server needs an API key.\n\n\nCreate a free account at financialmodelingprep.com. Copy your API key from the dashboard.\nEnter the prompt in a Local session in the Code tab. Put your key in place of YOUR_KEY.\nStart a new session.\n\n\n\nAdd the MCP server at https://financialmodelingprep.com/mcp?apikey=YOUR_KEY for all my projects. Name it fmp.\n\n\nWith “for all my projects”, Claude stores the address and the key in your home folder, not in the project folder."
+  },
+  {
+    "objectID": "slides/2_skills.html#try-it-fmp",
+    "href": "slides/2_skills.html#try-it-fmp",
+    "title": "2. Skills, Connectors, and Plugins",
+    "section": "Try it: FMP",
+    "text": "Try it: FMP\n\nGet the annual income statements of Costco for the last five years from FMP. Plot revenue and net income.\n\n\nGet the daily closing price of SPY from FMP and the 10-year Treasury yield (DGS10) from FRED, for the past two years. Plot the two series."
+  },
+  {
+    "objectID": "slides/1_intro.html#the-desktop-app-window",
+    "href": "slides/1_intro.html#the-desktop-app-window",
+    "title": "1. Introduction",
+    "section": "The desktop app window",
+    "text": "The desktop app window"
+  },
+  {
+    "objectID": "slides/1_intro.html#whats-added-in-the-desktop-app",
+    "href": "slides/1_intro.html#whats-added-in-the-desktop-app",
+    "title": "1. Introduction",
+    "section": "What’s added in the desktop app",
+    "text": "What’s added in the desktop app\n\n\nProject or folder\nThe menu under the prompt box. Choose a project, or add a folder on your computer.\n\n\nLocal files\nClaude reads the files in the folder and writes new files to it. You do not upload or download them.\n\n\nBuilt-in browser\nClaude opens sites, reads pages, clicks and fills in forms.\n\n\nComputer use\nClaude takes screenshots of your screen, and clicks and types in your apps.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
   }
 ]

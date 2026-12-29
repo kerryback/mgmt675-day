@@ -198,7 +198,7 @@ Claude in a browser.
 
 ## Signing in {.title-left}
 
-1. Go to claude.ai in a browser, or download Claude Desktop from claude.com/download.
+1. Go to claude.ai in a browser, or download the desktop app from claude.com/download.
 2. When either first starts, it asks you to sign in. Enter netid@rice.edu.
 3. After you enter your Rice email address, a "Continue with SSO" button will appear. Click it.
 
@@ -240,9 +240,9 @@ If you already have a Claude account under netid@rice.edu, SSO sign-in still wor
 :::
 ::::
 
-# Claude Desktop
+# The desktop app
 
-The desktop app, with access to folders on your computer.
+Claude with access to folders on your computer.
 
 ## Installing and signing in {.title-left}
 
@@ -252,17 +252,17 @@ The desktop app, with access to folders on your computer.
 4. Start Claude. It asks you to sign in. Enter netid@rice.edu.
 5. A "Continue with SSO" button will appear. Click it.
 
-## The Claude Desktop window {.no-title}
+## The desktop app window {.no-title}
 
 ![](images/claude-desktop-home.png){height=565 fig-align="center"}
 
-## What's added in Claude Desktop
+## What's added in the desktop app
 
 ::: {.cards .cards-2}
 ::: {.card}
 [Project or folder]{.card-title}
 
-Click [Project or folder]{.accent} under the prompt box, then [Add folder]{.accent}, and choose a folder on your computer. Claude can use only the folders you add.
+The menu under the prompt box. Choose a project, or add a folder on your computer.
 :::
 
 ::: {.card}
@@ -287,6 +287,13 @@ Claude takes screenshots of your screen, and clicks and types in your apps.
 ::: {.note}
 Chats, projects, artifacts, skills and connectors are synced with claude.ai.
 :::
+
+## Project or folder
+
+- A project is a record in your Claude account. It holds instructions, the files you upload and its own chats.
+- A folder is a folder on your computer. You connect it to a chat with [Add folder]{.accent} in the [Project or folder]{.accent} menu.
+- [Add folder]{.accent} does not create a project.
+- In the desktop app, you can connect a folder to a project. The files stay on the computer.
 
 ## Example: Data merging, filtering, aggregation, ...
 
@@ -314,25 +321,9 @@ Try the following prompts:
 3. Generate an html page describing the calculations step by step in a way that makes it easy for me to verify the calculations.
 :::
 
-## Project or folder?
-
-Adding a folder does not create a project.
-
-| | Project | Folder |
-|---|---|---|
-| Where it is | In your Claude account | On your computer |
-| How you make one | On the [Projects]{.accent} page | [Add folder]{.accent} in the [Project or folder]{.accent} menu |
-| Available in | claude.ai and Claude Desktop | Claude Desktop only |
-| Holds | Instructions, files you upload, and its own chats | Your files on your computer |
-| Files Claude makes | Appear in the chat. You download them. | Are saved in the folder |
-
-::: {.note}
-In Claude Desktop, you can connect a folder to a project.
-:::
-
 ## Limitations of Claude mode
 
-Try the following in Claude mode in Claude Desktop with a folder added (the same folder as before is fine).
+Try the following in Claude mode in the desktop app with a folder added (the same folder as before is fine).
 
 [Prompts]{.label}
 
@@ -358,7 +349,7 @@ The two icons at the top of the sidebar.
 ::::
 
 - Code in claude.ai requires GitHub to be useful.
-- Code tab in Claude Desktop requires either GitHub or local software (Python, etc.).
+- Code tab in the desktop app requires either GitHub or local software (Python, etc.).
 
 ## Claude and Claude Code {.compare}
 
@@ -368,7 +359,7 @@ Claude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are
 ::: {.column width="50%"}
 [The chat app, also called Claude]{.label}
 
-- The Claude tab of claude.ai, Claude Desktop, and the phone app
+- The Claude tab of claude.ai, the desktop app, and the phone app
 - Tools: web search, artifacts, connectors, code in a sandbox
 - Code runs on Anthropic's computers
 :::
@@ -376,7 +367,7 @@ Claude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are
 ::: {.column width="50%"}
 [Claude Code]{.label}
 
-- The Code tab of claude.ai, Claude Desktop, and the phone app, plus the CLI and VS Code
+- The Code tab of claude.ai, the desktop app, and the phone app, plus the CLI and VS Code
 - Tools: read and edit files in a folder, run shell commands and Python scripts
 - Code runs on your computer (local) or on Anthropic's computers (cloud - requires GitHub)
 :::
@@ -384,7 +375,7 @@ Claude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are
 
 ## Smart local search
 
-In Code mode in Claude Desktop, you can ask Claude to search your entire hard drive, or within folders, for a file.
+In Code mode in the desktop app, you can ask Claude to search your entire hard drive, or within folders, for a file.
 
 ::: {.note}
 [Prompt]{.label}
@@ -399,7 +390,7 @@ Find a file that says ... about ...
 
 ## Example of installing software
 
-In Code mode in Claude Desktop, ask Claude to install MDHero (a free open-source markdown file viewer that can be useful).
+In Code mode in the desktop app, ask Claude to install MDHero (a free open-source markdown file viewer that can be useful).
 
 - Claude installs it with its Bash tool. The Bash tool runs commands in a terminal (the command line) on your computer.
 - Many tasks can be done at the command line: install software, run scripts, convert and rename files.
@@ -466,7 +457,7 @@ The programs and the accounts for this course.
 
 ## Use Claude to install software
 
-- Power users use Claude Code: in Claude Desktop, in the CLI, or in VS Code.
+- Power users use Claude Code: in the desktop app, in the CLI, or in VS Code.
 - It lets Claude use the command line on your computer. We use that in this course.
 - To get maximum use of Claude Code, we need to install software.
 
@@ -474,7 +465,7 @@ The programs and the accounts for this course.
 1. Open [mgmt67501.kerryback.com/install.html](../install.html){target="_blank"}
 2. Copy the prompt
 3. Paste it into a [Local]{.accent} session in the Code tab
-4. When Claude finishes, quit Claude Desktop and open it again
+4. When Claude finishes, quit the desktop app and open it again
 :::
 
 ## Some useful services {.shrink}
