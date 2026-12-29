@@ -448,7 +448,7 @@ In Code mode in the desktop app, ask Claude to install MDHero (a free open-sourc
 ::: {.info-box}
 [Another approach]{.box-title}
 
-AI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI's Skydive). This is extremely inefficient.
+AI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI's Skydive).
 :::
 
 # Software and Accounts

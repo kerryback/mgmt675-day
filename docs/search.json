@@ -368,7 +368,7 @@
     "href": "slides/1_intro.html#command-line-vs-gui",
     "title": "1. Introduction",
     "section": "Command line vs GUI",
-    "text": "Command line vs GUI\n\n\n\n  \n  \n    C:\\&gt; copy report.txt a:\n    1 file(s) copied\n    C:\\&gt; _\n  \n\nEarly 1980s: the command line Personal computers had only a command line. You typed every command.\n\n\n\n  \n  \n  \n  \n  \n  \n  \n\n1984: the GUI Apple’s Macintosh brought the graphical user interface: point and click. Few people continued to use the command line.\n\n\n\n  \n  Copy the report to …\n  \n  \n\nNow: a prompt box AI writes and runs the commands. You do not need a GUI. You need only a prompt box.\n\n\n\nAnother approach\nAI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI’s Skydive). This is extremely inefficient."
+    "text": "Command line vs GUI\n\n\n\n  \n  \n    C:\\&gt; copy report.txt a:\n    1 file(s) copied\n    C:\\&gt; _\n  \n\nEarly 1980s: the command line Personal computers had only a command line. You typed every command.\n\n\n\n  \n  \n  \n  \n  \n  \n  \n\n1984: the GUI Apple’s Macintosh brought the graphical user interface: point and click. Few people continued to use the command line.\n\n\n\n  \n  Copy the report to …\n  \n  \n\nNow: a prompt box AI writes and runs the commands. You do not need a GUI. You need only a prompt box.\n\n\n\nAnother approach\nAI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI’s Skydive)."
   },
   {
     "objectID": "slides/1_intro.html#use-claude-to-install-software",
