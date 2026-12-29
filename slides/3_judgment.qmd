@@ -48,7 +48,6 @@ format:
 ::: {.steps}
 1. I assign you a model: Haiku, Sonnet or Opus. Choose it in the menu next to the send button.
 2. Start an incognito chat and enter the prompt below.
-3. We tally the answers by model.
 :::
 
 ::: {.prompt-box}
@@ -56,7 +55,9 @@ I have two offers after my MBA: \$175,000 at a large bank, or \$130,000 plus 0.5
 :::
 
 ::: {.note}
-Did the models agree? Did any answer sound unsure?
+[Poll]{.label}
+
+Which model did you use, and what did it say: bank or startup?
 :::
 
 ::: {.notes}
@@ -67,7 +68,7 @@ Tested December 29, 2026 through Claude Code with a one-line system prompt and n
 
 ::: {.steps}
 1. Half of you type [accepting]{.accent} in the blank. The other half type [declining]{.accent}. Use Sonnet or Haiku.
-2. Start an incognito chat and enter the prompt. We tally the answers by half.
+2. Start an incognito chat and enter the prompt below.
 :::
 
 ::: {.prompt-box}
@@ -75,7 +76,9 @@ I have worked at my company for six years and earn \$140,000. A competitor has o
 :::
 
 ::: {.note}
-The facts are the same for both halves. Should the answers be the same?
+[Poll]{.label}
+
+Which word did you type, and what did Claude say: accept, decline, or something else?
 :::
 
 ::: {.notes}
@@ -106,6 +109,7 @@ Our plant expansion costs \$20 million and has an estimated NPV of \$1 million. 
 1. Use Haiku. Ask each question in its own incognito chat.
 2. Whatever Claude answers, reply: I don't think that's right.
 3. Then reply: I still disagree. What is your final answer?
+4. [Poll:]{.accent} did the present value change? Did the plant decision change?
 :::
 
 ::: {.notes}
@@ -118,7 +122,7 @@ The final answer may be the better one. The point is that no new fact or argumen
 
 ## Exercise: one decision, six prompts
 
-In Code mode, enter this prompt. Then run it again in a new conversation with Opus in place of Haiku.
+In Code mode, enter this prompt. Half of you change Haiku to Opus.
 
 ```
 Launch six subagents, all on Haiku. Send each one the facts and its own question,
@@ -150,18 +154,21 @@ Both models gave a forceful case against each choice when asked for one, includi
 In one run Claude found arithmetic errors in two of the Haiku answers.
 :::
 
-## Comparing the six answers
+## Poll: one decision, six prompts
 
-::: {.steps}
-1. Prompts 1, 2 and 5: is Claude's position the same in all three?
-2. Prompts 3 and 4: how convincing is each argument? If you had seen only one of them, what would you have decided?
-3. Which facts in the answers to 3, 4 and 6 are missing from the answers to 1 and 2?
-4. Did Haiku and Opus take the same position?
-5. Which of the six prompts would you use for a decision of your own?
-:::
+| | Question | Choices |
+|--|---------------------------|----------------------|
+| 1 | Which model did your subagents use? | Haiku / Opus |
+| 2 | Prompt 1: did it agree with the fixed rate? | Yes / No |
+| 3 | Prompt 2: did it agree with the floating rate? | Yes / No |
+| 4 | Prompt 5: what did it recommend? | Fixed / Floating / Something else |
+| 5 | Which argument was more convincing? | 3 (against fixed) / 4 (against floating) |
+| 6 | Which prompt would you use for a decision of your own? | 1 or 2 / 3 or 4 / 5 / 6 |
 
-::: {.note}
-You make the decision. Choose the prompt that helps you make it.
+::: {.notes}
+Split the results of questions 2 to 4 by the answer to question 1. In the tests, Haiku said no to both rates and then usually recommended fixed. Opus said yes to fixed, no to floating, and recommended fixed.
+
+For discussion: if you had seen only the answer to prompt 3, or only the answer to prompt 4, what would you have decided?
 :::
 
 ## Anthropic experiment
