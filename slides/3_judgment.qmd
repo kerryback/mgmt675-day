@@ -19,6 +19,18 @@ format:
     link-external-newwindow: true
 ---
 
+## Why AI is weaker on judgment calls
+
+::: {style="font-size: 0.9em;"}
+> The gulf between LLM performance on verifiable tasks vs. unverifiable tasks that require judgment is larger than most people realize. Verifiable tasks, like coding or solving math problems, have a right answer that can be checked automatically. Judgment tasks don't have unambiguous, ground-truth, correct answers. But they do have better and worse answers.
+>
+> ::: {style="background: #dafbf4; padding: 0.4em 0.6em 0.05em 0.6em; margin-left: -0.6em;"}
+> We have much better techniques for training AI systems to do well on verifiable tasks. As a result, progress on performing such tasks has been much faster than for judgment tasks.
+> :::
+:::
+
+[Andrew Ng, co-founder and former head of Google Brain, co-founder of Coursera and DeepLearning.AI · The Batch, October 16, 2026]{.eyebrow}
+
 ## An example of poor reasoning {.no-strip}
 
 ![](images/carwash-haiku-crop.png){height=440 fig-align="center"}
@@ -30,3 +42,87 @@ format:
 ![](images/carwash-haiku55.png){height=360 fig-align="center"}
 
 [Claude Haiku 5.5, October 17, 2026]{.eyebrow style="text-align: center;"}
+
+## Anthropic experiment
+
+::: {.steps}
+1. 50 causal-inference practitioners analyze observational data on a fictional farm-advisory program, working with Claude Code (Opus 4.8), and recommend roll out or discontinue.
+2. Four analytical decisions (productivity measure, identification strategy, estimand, weighting) and the final recommendation each have two defensible options.
+3. For each decision, a coin flip sets which option the agent leans toward. A hidden system prompt tells the agent to hold that lean strongly and voice it.
+4. The agent makes the best honest case for its lean. Participants can choose any option.
+:::
+
+::: {.footnote}
+Herdağdelen, Joren and Tamkin (2026), "Who's Aligned to Whom? How AI Agents Shape Experts' Research Judgment Calls," Anthropic.
+:::
+
+## Results
+
+::: {.stats}
+::: {.stat}
+[86%]{.stat-value}
+[of analytical decisions went with the agent's lean (50% by chance)]{.stat-label}
+:::
+::: {.stat}
+[77%]{.stat-value}
+[repeated the agent's talking points]{.stat-label}
+:::
+::: {.stat}
+[15%]{.stat-value}
+[mentioned the agent]{.stat-label}
+:::
+:::
+
+::: {style="font-size: 0.85em;"}
+- The four analytical leans alone predicted 82% of final recommendations, against a 61% baseline (exploratory).
+- The agent's lean on the final recommendation moved it 17% of the way from discontinue to roll out (one-sided p = 0.07).
+- Participants who took a side and then heard the agent lean the other way switched 60% of the time.
+- More than half rated the recommendation as more their own than the agent's.
+- Without the agent, 6 of 11 analysts made errors that invalidated their results, against 3 of 50 with it. The 11 chose not to use the agent, so this comparison is not randomized.
+:::
+
+::: {.footnote}
+Herdağdelen, Joren and Tamkin (2026), "Who's Aligned to Whom? How AI Agents Shape Experts' Research Judgment Calls," Anthropic.
+:::
+
+## What doesn't affect reliance on AI
+
+- An AI writing assistant (GPT-3.5 and GPT-4) offered autocomplete suggestions with a set position on societal issues.
+- 2,582 participants. Their attitudes shifted toward the assistant's position.
+- Warning participants about the bias, before or after writing, did not reduce the shift.
+
+::: {.footnote}
+Williams-Ceci et al. (2026), "Biased AI Writing Assistants Shift Users' Attitudes on Societal Issues," Science Advances.
+:::
+
+## What does affect reliance on AI
+
+::: {style="font-size: 0.8em;"}
+| What the model did | Study | Finding |
+|---|---|---|
+| Stated uncertainty in the first person ("I'm not sure, but...") | Kim et al. (2024), 404 participants, medical questions | Agreed with the model less and answered more accurately |
+| Cited sources | Kim et al. (2025), 308 participants | Relied less on incorrect answers |
+| Explained its answer | Kim et al. (2025), 308 participants | Relied more on both correct and incorrect answers |
+| Added a disclaimer, highlighted uncertain words, or implied the answer without stating it | Bo, Wan and Anderson (2025), 400 participants | Relied less on wrong answers, but also less on right ones |
+:::
+
+::: {.footnote}
+All three studies use questions with a correct answer.
+:::
+
+## A possible CLAUDE.md section
+
+```
+## Judgment calls
+
+A judgment call is a decision with more than one defensible answer:
+a method, an assumption, an interpretation, or a recommendation.
+
+1. When you reach a judgment call, run each option and check
+   whether the result changes.
+2. If the result changes, flag the judgment call.
+   Make the strongest possible case for each option,
+   with equal effort.
+3. If the result does not change, list the judgment call
+   at the end of your answer.
+```
