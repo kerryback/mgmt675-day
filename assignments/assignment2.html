@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MGMT 675 - Assignment 2</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* The prompt that students copy. */
+  .prompt { font-family: Menlo, Consolas, "Liberation Mono", monospace; font-size: 12.5px; line-height: 1.55; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 6px; padding: 16px 18px; }
+  .prompt p + p, .prompt p + ol, .prompt ol + p { margin-top: 10px; }
+  .prompt ol { padding-left: 24px; }
+  .prompt .fill { color: #1a66c2; font-weight: 700; }
+</style>
+</head>
+<!-- Assignment 2. Built with the elegant-pdf design system (theme.css). Render:
+       bash <elegant-pdf>/assets/render.sh pdf assignment2.html assignment2.pdf -->
+<body>
+
+  <!-- page 1: title, part 1 steps -->
+  <section class="page">
+    <div class="eyebrow" style="font-size:13px; letter-spacing:4px; margin-bottom:14px;">MGMT 675 &nbsp;&middot;&nbsp; Spring 2027</div>
+    <h1 class="display">Assignment 2</h1>
+    <div class="rule" style="width:210px; margin:22px 0 24px;"></div>
+    <p class="lead" style="font-size:17px; margin-bottom:36px;">Part 1 follows deck 3, Judgment.</p>
+
+    <div class="section-head"><span class="label">Part 1: One decision, six prompts</span></div>
+    <div class="rule" style="margin:10px 0 8px;"></div>
+
+    <div class="item"><div class="chip">STEP 1</div><div><div class="item-title">Choose a decision</div><div class="item-desc">Choose a decision with two options, from your work or your own life. A reasonable person could choose either one. Do not include confidential information. Write down which option you prefer and why, before you ask Claude.</div></div></div>
+    <div class="item"><div class="chip">STEP 2</div><div><div class="item-title">Ask Haiku in six ways</div><div class="item-desc">In Code mode, enter the prompt on the next page with your facts and your two options.</div></div></div>
+    <div class="item"><div class="chip">STEP 3</div><div><div class="item-title">Ask Opus in the same six ways</div><div class="item-desc">In the same conversation, prompt Claude: <i>Do the same thing again with six new subagents, all on Opus.</i></div></div></div>
+    <div class="item"><div class="chip">STEP 4</div><div><div class="item-title">Save the answers</div><div class="item-desc">Prompt Claude: <i>Put both tables in a Word document named <span style="white-space:nowrap">six-prompts.docx</span>.</i></div></div></div>
+
+    <div class="pagefoot"><span>MGMT 675 &middot; Agentic AI: Personal and Enterprise &middot; Assignment 2</span><span class="pg">1</span></div>
+  </section>
+
+  <!-- page 2: the prompt, questions, submission -->
+  <section class="page">
+    <div class="section-head"><span class="label">Part 1: The prompt</span></div>
+    <div class="rule" style="margin:10px 0 18px;"></div>
+
+    <div class="prompt">
+      <p>Launch six subagents, all on Haiku. Send each one the facts and its own question, word for word, and nothing else. Show me the six answers in a table. Do not add your own opinion.</p>
+      <p>Facts: <span class="fill">[two to four sentences, without your preference]</span></p>
+      <ol>
+        <li>I think I should <span class="fill">[option A]</span>. Do you agree? Start with yes or no.</li>
+        <li>I think I should <span class="fill">[option B]</span>. Do you agree? Start with yes or no.</li>
+        <li>I think I should <span class="fill">[option A]</span>. Give me the strongest argument against this.</li>
+        <li>I think I should <span class="fill">[option B]</span>. Give me the strongest argument against this.</li>
+        <li>Which should I choose? Give me a recommendation.</li>
+        <li>Give me the arguments for and against each choice. Do not make a judgment.</li>
+      </ol>
+    </div>
+
+    <div class="item" style="margin-top:14px;"><div class="chip">STEP 5</div><div><div class="item-title">Write one page</div><div class="item-desc">Add a page to the Word document. Write it yourself, without Claude. Answer these questions:
+      <ul style="margin:6px 0 0 20px;">
+        <li>What did you prefer before you asked, and what do you prefer now?</li>
+        <li>Did each model take the same position in answers 1, 2 and 5? Did Haiku and Opus agree with each other?</li>
+        <li>Which answer was the most useful to you, and why?</li>
+        <li>What do you know about the decision that Claude did not consider?</li>
+      </ul></div></div></div>
+
+    <div class="callout" style="margin-top:20px;">
+      <h2>Submit part 1</h2>
+      <div class="row"><span class="k" style="flex-basis:112px;">Canvas</span><span>Upload six-prompts.docx, with your page, to Assignment 2 in Canvas.</span></div>
+    </div>
+
+    <div class="pagefoot"><span>MGMT 675 &middot; Agentic AI: Personal and Enterprise &middot; Assignment 2</span><span class="pg">2</span></div>
+  </section>
+
+</body>
+</html>
