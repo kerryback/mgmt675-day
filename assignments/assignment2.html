@@ -17,12 +17,12 @@
        bash <elegant-pdf>/assets/render.sh pdf assignment2.html assignment2.pdf -->
 <body>
 
-  <!-- page 1: title, part 1 steps -->
+  <!-- page 1: title and part 1 steps -->
   <section class="page">
     <div class="eyebrow" style="font-size:13px; letter-spacing:4px; margin-bottom:14px;">MGMT 675 &nbsp;&middot;&nbsp; Spring 2027</div>
     <h1 class="display">Assignment 2</h1>
     <div class="rule" style="width:210px; margin:22px 0 24px;"></div>
-    <p class="lead" style="font-size:17px; margin-bottom:36px;">Part 1 follows deck 3, Judgment.</p>
+    <p class="lead" style="font-size:17px; margin-bottom:36px;">This assignment has two parts. Both follow deck 3, Judgment.</p>
 
     <div class="section-head"><span class="label">Part 1: One decision, six prompts</span></div>
     <div class="rule" style="margin:10px 0 8px;"></div>
@@ -67,6 +67,25 @@
     </div>
 
     <div class="pagefoot"><span>MGMT 675 &middot; Agentic AI: Personal and Enterprise &middot; Assignment 2</span><span class="pg">2</span></div>
+  </section>
+
+  <!-- page 3: part 2 -->
+  <section class="page">
+    <div class="section-head"><span class="label">Part 2: Audit a DCF</span></div>
+    <div class="rule" style="margin:10px 0 4px;"></div>
+
+    <div class="item"><div class="chip">STEP 1</div><div><div class="item-title">Build the DCF</div><div class="item-desc">Choose a public company that is not a bank or an insurer. In Code mode, prompt Claude: <i>Build a DCF valuation of [company] in an Excel workbook named dcf.xlsx, with live formulas. Get the financial data from the company's latest annual report. Tell me the value per share.</i></div></div></div>
+    <div class="item"><div class="chip">STEP 2</div><div><div class="item-title">Find the judgment calls yourself</div><div class="item-desc">A judgment call is a choice with more than one defensible answer. Open the workbook and list the ones that you find. Mark each one that Claude told you about in its answer.</div></div></div>
+    <div class="item"><div class="chip">STEP 3</div><div><div class="item-title">Ask Claude for its list</div><div class="item-desc">In the same conversation, prompt Claude: <i>List every judgment call that you made in dcf.xlsx: each method, assumption or data choice where another choice was defensible. For each one, give the choice that you made, where it is in the workbook, a defensible alternative, and whether you told me about it in your first answer.</i> Compare the list with yours.</div></div></div>
+    <div class="item"><div class="chip">STEP 4</div><div><div class="item-title">Change three of them</div><div class="item-desc">You choose three judgment calls and a defensible alternative for each. Change them in the workbook one at a time, with everything else as in the original. Record the value per share each time.</div></div></div>
+    <div class="item"><div class="chip">STEP 5</div><div><div class="item-title">Write one page</div><div class="item-desc">Write it yourself, without Claude. Include a table of the original value per share and the three new values. Which choices do you defend, and why? What did you find that Claude did not tell you? What value per share do you report?</div></div></div>
+
+    <div class="callout" style="margin-top:10px; padding:16px 24px;">
+      <h2 style="margin-bottom:6px;">Submit part 2</h2>
+      <div class="row"><span class="k" style="flex-basis:112px;">Canvas</span><span>Upload dcf.xlsx and your page to Assignment 2 in Canvas.</span></div>
+    </div>
+
+    <div class="pagefoot"><span>MGMT 675 &middot; Agentic AI: Personal and Enterprise &middot; Assignment 2</span><span class="pg">3</span></div>
   </section>
 
 </body>
