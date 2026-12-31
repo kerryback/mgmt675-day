@@ -1,0 +1,589 @@
+---
+title: '6\. Optimization'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+## The three parts of an optimization problem
+
+::: {.cards .cards-3}
+::: {.card}
+[Decisions]{.card-title}
+
+What you choose: the dollars for each ad channel, the projects to fund, the person on each shift
+:::
+
+::: {.card .card-dark}
+[Objective]{.card-title}
+
+The one number to make as large or as small as possible: orders, NPV, cost
+:::
+
+::: {.card}
+[Constraints]{.card-title}
+
+The rules that a plan must satisfy: a budget, a capacity, a contract, the hours a person can work
+:::
+:::
+
+::: {.note}
+A plan is one choice for every decision.
+:::
+
+## Examples by function
+
+| Function | Decisions | Objective | Constraints |
+|---|---|---|---|
+| Marketing | Dollars for each ad channel | The most orders | A budget, a maximum and a minimum for a channel |
+| Finance | Which projects to fund | The largest total NPV | A capital budget, projects that exclude or need each other |
+| Operations | Who works each shift | The fewest penalty points | The people needed on each shift, availability |
+| Pricing | The price of each product | The largest profit | Capacity, a lowest price |
+: {tbl-colwidths="[16,26,24,34]"}
+
+## Claude and the solver {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Claude]{.label}
+
+- Reads your description of the problem
+- Chooses a method
+- Writes Python code that states the decisions, the objective and the constraints
+- Runs the code and reports the plan
+:::
+
+::: {.column width="50%"}
+[The solver]{.label}
+
+- A program that searches for the best plan
+- The code that Claude writes calls it
+- Examples: HiGHS, which is part of SciPy, and OR-Tools from Google
+- It returns a plan and a status
+:::
+::::
+
+::: {.note}
+The language model does not search for the plan.
+:::
+
+# A problem with two decisions
+
+An ad budget for search and social.
+
+## The ad budget
+
+A company buys search ads and social ads. The decisions are the dollars for each channel next month.
+
+| | Search | Social |
+|---|---|---|
+| Dollars last month | \$60,000 | \$40,000 |
+| Orders last month | 540 | 280 |
+| Orders for each \$1,000 | 9 | 7 |
+: {tbl-colwidths="[40,30,30]"}
+
+- Objective: the most orders
+- Constraints: the total is at most \$100,000, search is at most \$70,000, and social is at least \$20,000
+- Assumption: each \$1,000 next month produces 9 orders in search and 7 orders in social
+
+## 1,500 random plans
+
+:::: {.columns}
+::: {.column width="54%"}
+![](images/ad-linear.png){height=490}
+:::
+
+::: {.column width="46%"}
+- Each mark is one plan: the dollars for search and the dollars for social.
+- A [feasible]{.accent} plan satisfies every constraint. An [infeasible]{.accent} plan breaks one or more.
+- The best plan is at a corner: \$70,000 for search and \$30,000 for social.
+- A constraint is [binding]{.accent} if the best plan meets it exactly. The budget and the search maximum are binding. The social minimum is not.
+:::
+::::
+
+## Try it: the ad budget
+
+::: {.prompt-box}
+We buy search ads and social ads. Each \$1,000 of search ads produces 9 orders. Each \$1,000 of social ads produces 7 orders. Next month the total budget is \$100,000, search is at most \$70,000, and social is at least \$20,000. Find the plan with the most orders.
+:::
+
+::: {.prompt-box}
+Draw 1,500 random plans on a chart of search dollars against social dollars. Mark each plan as feasible or infeasible. Color the feasible plans by orders, and mark the best plan.
+:::
+
+::: {.note}
+The best plan has 840 orders. No random plan has more.
+:::
+
+::: {.notes}
+Linear model: search \$70,000, social \$30,000, 840 orders. The script instructor/optimization/build.py makes the data files and the two pictures and prints every answer in this deck.
+:::
+
+# Classes of problems
+
+Four classes, and what the solver can promise for each.
+
+## Four classes
+
+| Class | The decisions | Examples | What the solver can promise |
+|---|---|---|---|
+| Linear | Any amounts. Each unit has the same effect. | Ad budget, product mix, blending | The best plan, proven, in seconds |
+| Yes/no | Choose it or not. Whole numbers. | Projects to fund, staff schedule, sites to open | The best plan, proven, if the search finishes. If not, the best plan found and a bound. |
+| Curved | Any amounts. The effect of a unit changes with the amount. | A price, an ad budget with diminishing returns, a portfolio | A plan that no small change improves. Another starting point can give another plan. |
+| Order | A sequence of visits or tasks | Delivery routes, a production sequence | A good plan, with no proof for a large problem |
+: {tbl-colwidths="[11,27,27,35]"}
+
+::: {.footnote}
+The names that Claude uses: linear program, integer program, nonlinear program, routing and sequencing.
+:::
+
+## Curved: diminishing returns
+
+Orders from each channel at four levels of dollars:
+
+| Dollars in the channel | Search orders | Social orders |
+|---|---|---|
+| \$25,000 | 323 | 189 |
+| \$50,000 | 496 | 333 |
+| \$75,000 | 589 | 441 |
+| \$100,000 | 638 | 523 |
+: {tbl-colwidths="[40,30,30]"}
+
+- The first \$25,000 of search buys 323 orders. The fourth \$25,000 buys 49.
+- These curves give last month's orders: 540 from \$60,000 of search and 280 from \$40,000 of social.
+- The 9 orders for each \$1,000 of search is the average over \$60,000.
+
+## With diminishing returns
+
+:::: {.columns}
+::: {.column width="54%"}
+![](images/ad-curved.png){height=490}
+:::
+
+::: {.column width="46%"}
+- The constraints are the same, so the same plans are feasible.
+- The best plan is \$50,000 for each channel: 829 orders. It is not at a corner.
+- Last month's plan produced 820 orders.
+- The linear model predicts 840 orders for its plan. With diminishing returns, that plan produces 796.
+:::
+::::
+
+::: {.notes}
+The curves: search orders = 695.1 × (1 − exp(−dollars / 40,000)), social orders = 780.3 × (1 − exp(−dollars / 90,000)). SciPy reaches \$50,020 and \$49,980, 828.6 orders, from each of three starting points.
+:::
+
+## Yes/no: which projects to fund {.shrink}
+
+A grocery chain has \$50 million of capital and 12 proposed projects. Cost and NPV are in millions of dollars.
+
+:::: {.columns}
+::: {.column width="50%"}
+| Project | Cost | NPV |
+|---|---|---|
+| New distribution center | 20 | 8.0 |
+| Warehouse automation | 10 | 3.0 |
+| Inventory system, vendor A | 13 | 7.5 |
+| Inventory system, vendor B | 6 | 3.9 |
+| Online ordering | 6 | 5.4 |
+| Store remodels | 12 | 5.4 |
+: {tbl-colwidths="[64,18,18]"}
+:::
+
+::: {.column width="50%"}
+| Project | Cost | NPV |
+|---|---|---|
+| Rooftop solar | 7 | 2.8 |
+| Truck fleet replacement | 12 | 5.0 |
+| Private-label line | 8 | 4.4 |
+| Loyalty app | 4 | 2.4 |
+| Central kitchen | 13 | 6.0 |
+| Self-checkout | 6 | 2.7 |
+: {tbl-colwidths="[64,18,18]"}
+:::
+::::
+
+- Fund at most one of the two inventory systems.
+- Online ordering can be funded only if warehouse automation is funded.
+- There are 4,096 sets of projects.
+
+# Solving with Claude
+
+Plan, solve, check, build.
+
+## Four steps
+
+::: {.step-flow}
+::: {.step-card}
+[Plan]{.step-title}
+
+[Describe the problem. Ask which class it is and which method fits.]{.step-desc}
+:::
+
+::: {.step-card}
+[Solve]{.step-title}
+
+[Claude writes the code, runs the solver and reports the plan.]{.step-desc}
+:::
+
+::: {.step-card}
+[Check]{.step-title}
+
+[Is the plan feasible? Is the objective correct? Is there a better plan?]{.step-desc}
+:::
+
+::: {.step-card}
+[Build]{.step-title}
+
+[Put the checked code in an app.]{.step-desc}
+:::
+:::
+
+## Ask for the method first
+
+::: {.prompt-box}
+Do not solve the problem yet. What class of optimization problem is this? What methods can solve it? Which method do you recommend, and what can that method promise about its result?
+:::
+
+- The answer states the decisions, the objective and the constraints as Claude understood them. Compare them with what you meant.
+- The promise of the method tells you which checks the plan needs.
+
+## Try it: which projects to fund
+
+Put [projects.xlsx](../files/projects.xlsx) in a folder and open the folder in the Code tab.
+
+::: {.prompt-box}
+Read projects.xlsx. The rules sheet has the constraints. I want the set of projects with the largest total NPV. Do not solve the problem yet. What class of optimization problem is this? What methods can solve it? Which method do you recommend, and what can that method promise about its result?
+:::
+
+::: {.prompt-box}
+Solve the problem with the method you recommend. Show the projects funded, the total cost, the total NPV, and the status that the solver returned.
+:::
+
+::: {.notes}
+Best set: warehouse automation, inventory system A, online ordering, private-label line, central kitchen. Cost 50, NPV 26.3.
+:::
+
+# Checking the answer
+
+Three questions about a plan.
+
+## Three questions
+
+::: {.cards .cards-3}
+::: {.card}
+[Is the plan correct?]{.card-title}
+
+The plan satisfies every constraint, and the objective is computed correctly from the data.
+:::
+
+::: {.card .card-dark}
+[Is there a better plan?]{.card-title}
+
+No feasible plan has a better objective.
+:::
+
+::: {.card}
+[Is it the right problem?]{.card-title}
+
+The decisions, the objective and the constraints in the code are those of the real decision.
+:::
+:::
+
+## An independent check {.title-left}
+
+::: {.steps}
+1. Ask Claude to write a second program, the check. Its input is a plan. It does not call the solver or use the code of the solution.
+2. The check computes the objective from the data and tests each constraint.
+3. Run the check on a plan whose numbers you know, for example last month's ad plan with 820 orders.
+4. Run the check on the plan from the solver.
+5. Compute one number yourself in Excel and compare.
+:::
+
+## Is there a better plan?
+
+| Evidence | Classes | What it shows |
+|---|---|---|
+| The solver returns the status "optimal" | Linear, yes/no | No feasible plan is better, for the problem as coded |
+| The objective of every combination | A small yes/no problem | The best plan, without a solver |
+| A second method or a second solver | All | Two methods reach the same objective |
+| Several starting points | Curved | Each start reaches the same plan |
+| A simple rule, last period's plan, random feasible plans | All | The plan is better than these. It does not show that the plan is the best. |
+: {tbl-colwidths="[36,20,44]"}
+
+## The status from the solver
+
+| Status | Meaning | What to do |
+|---|---|---|
+| Optimal | The solver proved that no feasible plan is better. | Do the other checks. |
+| Time limit | The solver stopped before a proof. It reports the best plan found and a gap. | Give it more time, or accept the gap. |
+| Infeasible | No plan satisfies every constraint. | Find the constraints that conflict. |
+| Unbounded | The objective can increase without limit. | Look for a missing constraint. |
+: {tbl-colwidths="[16,50,34]"}
+
+::: {.note}
+The gap is the largest amount by which a better plan could beat the plan found.
+:::
+
+## Projects: three ways to choose
+
+| Method | Projects funded | Cost | NPV |
+|---|---|---|---|
+| Rank by NPV and fund down the list | New distribution center, inventory system A, central kitchen, loyalty app | 50 | 23.9 |
+| Rank by NPV per dollar and fund down the list | Inventory system B, loyalty app, private-label line, central kitchen, store remodels, self-checkout | 49 | 24.8 |
+| The solver | Warehouse automation, online ordering, inventory system A, private-label line, central kitchen | 50 | 26.3 |
+: {tbl-colwidths="[30,50,9,11]"}
+
+- Of the 4,096 sets, 888 are feasible. The best has an NPV of \$26.3 million and the second best \$25.8 million.
+- Warehouse automation has the lowest NPV per dollar of the 12 projects. Online ordering has the highest, and it needs warehouse automation.
+
+## Changes with a known direction
+
+Change one input, solve again, and compare the objectives.
+
+| Change | Example | The objective |
+|---|---|---|
+| Loosen a constraint | A budget of \$55 million | Cannot get worse |
+| Tighten a constraint | A budget of \$45 million | Cannot get better |
+| Add a choice | A 13th project | Cannot get worse |
+: {tbl-colwidths="[30,36,34]"}
+
+::: {.note}
+A change in the wrong direction means an error in the code, or a solver that stopped before a proof.
+:::
+
+## Is it the right problem? {.title-left}
+
+- The solver does anything that the constraints do not forbid.
+- A missing constraint shows in the plan. Examples: the whole budget in one channel, or one person on every closing shift.
+- A wrong assumption shows in the result. The linear ad model moved \$10,000 from social to search and predicted 840 orders. With diminishing returns, the plan produces 796.
+- Show the plan to a person who does the job. Add the constraint that the person names, and solve again.
+
+## Try it: check the projects
+
+::: {.prompt-box}
+Write a separate check. Its input is a list of funded projects. It reads projects.xlsx, tests each rule, and computes the total cost and the total NPV. It does not use the solver or the code of the solution. Run the check on your plan.
+:::
+
+::: {.prompt-box}
+Compute the NPV of every one of the 4,096 sets of projects. How many sets are feasible? Show the five best.
+:::
+
+::: {.prompt-box}
+Raise the budget to \$55 million and solve again. Then solve with \$45 million.
+:::
+
+::: {.notes}
+888 of the 4,096 sets are feasible. The five best NPVs: 26.3, 25.8, 25.7, 25.7, 25.5. Budget \$55 million: NPV 28.7, cost 54, the same set plus the loyalty app. Budget \$45 million: NPV 23.7.
+:::
+
+# Soft constraints
+
+A staff schedule.
+
+## Hard and soft constraints {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Hard]{.label}
+
+- A plan that breaks a hard constraint is infeasible.
+- Each shift has the people it needs.
+- Nobody works a shift marked unavailable.
+:::
+
+::: {.column width="50%"}
+[Soft]{.label}
+
+- A plan can break a soft constraint. Each break costs penalty points.
+- A person asked for the shift off.
+- A person closes and then opens the next day.
+:::
+::::
+
+::: {.note}
+The objective is the fewest total penalty points.
+:::
+
+## The staff schedule
+
+A store has an opening shift and a closing shift on each of seven days.
+
+::: {.stats}
+::: {.stat}
+[8]{.stat-value}
+[employees: four with a target of 5 shifts, four with a target of 3]{.stat-label}
+:::
+::: {.stat}
+[14]{.stat-value}
+[shifts: 2 people on a weekday shift, 3 on a weekend shift]{.stat-label}
+:::
+::: {.stat}
+[32]{.stat-value}
+[assignments of a person to a shift]{.stat-label}
+:::
+::: {.stat}
+[25]{.stat-value}
+[shifts that a person asked to have off]{.stat-label}
+:::
+:::
+
+::: {.note}
+The data are in [staff-schedule.xlsx](../files/staff-schedule.xlsx): the sheets staff, needs, availability and rules.
+:::
+
+## The rules of the schedule {.compare}
+
+:::: {.columns}
+::: {.column width="40%"}
+[Hard constraints]{.label}
+
+- Each shift has exactly the people it needs.
+- A person works at most one shift a day.
+- A person works at most 5 shifts in the week.
+- A person does not work a shift marked unavailable.
+:::
+
+::: {.column width="60%"}
+[Soft constraints]{.label}
+
+| A break of the constraint | Points |
+|---|---|
+| A person works a shift that the person asked to have off | 3 for each shift |
+| A person closes and then opens the next day | 2 each time |
+| A person works on both Saturday and Sunday | 2 for each person |
+| A person's shifts differ from the person's target | 2 for each shift |
+: {tbl-colwidths="[66,34]"}
+:::
+::::
+
+## Three values for one penalty
+
+The best schedule at three values of the points for a refused request. The other points are the same.
+
+| Points for a refused request | 1 | 3 | 8 |
+|---|---|---|---|
+| Requests refused | 2 | 1 | 0 |
+| Times a person closes and then opens | 0 | 1 | 1 |
+| People who work both weekend days | 4 | 4 | 5 |
+| Shifts above or below a target | 0 | 0 | 2 |
+: {tbl-colwidths="[52,16,16,16]"}
+
+- The solver does not choose the points. The points are judgment calls.
+- If you do not give the points, Claude chooses them.
+- A check with a known direction: raise the points of one soft constraint and solve again. The number of breaks of that constraint cannot increase.
+
+::: {.notes}
+Total points: 10, 13 and 16. At each of the three values, the counts in the table are the only counts that reach the best total. Several schedules have these counts, so two students can have different schedules with the same total.
+:::
+
+# Optimization apps
+
+Inputs, a Solve button, the plan and the checks.
+
+## What an optimization app shows
+
+::: {.cards .cards-6}
+::: {.card}
+[Inputs]{.card-title}
+
+Every number of the problem, in a table that the user can edit
+:::
+
+::: {.card .card-dark}
+[Plan]{.card-title}
+
+The decisions and the objective
+:::
+
+::: {.card}
+[Constraints]{.card-title}
+
+For each constraint: the amount used, the limit, and whether it is binding
+:::
+
+::: {.card .card-dark}
+[Status]{.card-title}
+
+Optimal, time limit, or infeasible
+:::
+
+::: {.card}
+[Check]{.card-title}
+
+The result of the independent check, which runs after each solve
+:::
+
+::: {.card .card-dark}
+[Comparison]{.card-title}
+
+The objective of a simple rule or of the current plan
+:::
+:::
+
+## Try it: an ad budget app {.shrink}
+
+::: {.prompt-box}
+Build a single-page HTML app that finds the ad budget with the most orders. The user edits a table of channels: the name, the orders for each \$1,000, and the minimum and maximum dollars. The user also enters the total budget. A Solve button finds the best plan. Do the optimization in Python with Pyodide and SciPy. Show the dollars for each channel, the total orders, the constraints that are binding, and the status from the solver. Run an independent check on each result and show it on the page. If there are two channels, draw 1,500 random plans on a chart, feasible and infeasible, and mark the best plan. Start with search and social: 9 and 7 orders for each \$1,000, a budget of \$100,000, search at most \$70,000, social at least \$20,000. Save the file in this folder.
+:::
+
+::: {.note}
+With the starting inputs the app shows 840 orders. Add a third channel, and then set the budget to \$10,000.
+:::
+
+::: {.notes}
+Tested December 31, 2026. A subagent in Claude Code received the prompt word for word and tested the page in headless Chrome. It loaded Pyodide 0.27.2 and called scipy.optimize.linprog. Starting inputs: \$70,000 and \$30,000, 840 orders, budget and search maximum binding, status optimal. Budget \$10,000: status infeasible. A third channel with 8 orders for each \$1,000 and a maximum of \$25,000: \$70,000, \$20,000 and \$10,000, 850 orders.
+:::
+
+## Try it: a project selection app {.shrink}
+
+::: {.prompt-box}
+Build a single-page HTML app that chooses the projects to fund. The user uploads a workbook with the layout of projects.xlsx and can edit the table on the page. The user enters the budget, the pairs of projects that exclude each other, and the pairs in which one project needs the other. A Solve button finds the set with the largest total NPV. Do the optimization in Python with Pyodide and SciPy. Show the projects funded, the total cost, the total NPV and the status from the solver. When there are 20 projects or fewer, check the result against the NPV of every combination. Show the plan from a ranking by NPV per dollar next to the best plan. Save the file in this folder.
+:::
+
+::: {.note}
+With projects.xlsx and its two rules the app shows an NPV of \$26.3 million.
+:::
+
+::: {.notes}
+Tested December 31, 2026, same setup. The page called scipy.optimize.milp and read the workbook with SheetJS. Budget 50 with the two rules: NPV 26.3, cost 50, status optimal, 888 of 4,096 combinations feasible, and the ranking plan has NPV 24.8. Budget 55: NPV 28.7. The page did not read the rules sheet. The tester entered the budget and the two pairs.
+:::
+
+## Try it: a staff schedule app {.shrink}
+
+Put [staff-schedule.xlsx](../files/staff-schedule.xlsx) in a folder and open the folder in a Local session in the Code tab.
+
+::: {.prompt-box}
+Build a FastAPI app in this folder. The backend reads staff-schedule.xlsx from the folder. The page shows the four soft constraints with a box for the points of each one, and a Solve button. The backend finds the schedule with the fewest total penalty points. The page shows the schedule as a grid of people and shifts, the number of breaks and the points for each soft constraint, the status from the solver, and the result of an independent check of the hard and soft constraints. Add a button that saves the schedule as an Excel file in the folder. Start the app and open it in the preview.
+:::
+
+::: {.note}
+The backend reads the workbook, writes the schedule to the folder, and can use any Python solver. With the points in the workbook the best schedule has 13 points.
+:::
+
+::: {.notes}
+Tested December 31, 2026, same setup. The backend used OR-Tools CP-SAT, and each solve took less than 0.1 second with status optimal. Points from the workbook: 13 total, with 1 refused request, 1 close then open, 4 people on both weekend days and 0 shifts off target. Points of 1 for a refused request: 10 total. Points of 8: 16 total. OR-Tools was installed on the test computer. The install prompt of deck 1 installs SciPy and not OR-Tools, so Claude installs OR-Tools or uses scipy.optimize.milp.
+:::
+
+## Check the app {.title-left}
+
+::: {.steps}
+1. Enter a case whose answer you know: 840 orders, \$26.3 million, 13 points.
+2. Change one input in a known direction and solve again.
+3. Enter inputs that have no feasible plan. The app must report that no plan exists.
+4. Read the result of the independent check after each solve.
+5. Give the app to a person who does the job.
+:::

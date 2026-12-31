@@ -1,0 +1,399 @@
+---
+title: '7\. Apps, Part 2'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+## Two roles for Claude {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[In deck 5]{.label}
+
+- Claude builds the app
+- The finished app runs without AI
+- You use the page
+:::
+
+::: {.column width="50%"}
+[In this deck]{.label}
+
+- Claude builds the app
+- Claude uses the app during a session
+- You use the page at the same time
+:::
+::::
+
+# Apps that Claude operates
+
+You use the page. Claude uses the API.
+
+## Two users of one app
+
+```{=html}
+<svg viewBox="0 0 1040 400" role="img" aria-label="You send clicks from the browser to the app and receive the table. Claude sends requests from a session to the app and receives answers in JSON."
+     style="display:block;margin:0 auto;width:900px;max-width:100%"
+     font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="tu-g" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"/>
+    </marker>
+    <marker id="tu-m" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#12a88b"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="200" height="250" fill="#36393B"/>
+  <text x="120" y="138" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="2" fill="#ffffff">You</text>
+  <text x="120" y="170" text-anchor="middle" font-size="18" fill="#ffffff">in the browser</text>
+
+  <rect x="420" y="20" width="200" height="250" fill="#E7E4E6"/>
+  <text x="520" y="138" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="2" fill="#36393B">The app</text>
+  <text x="520" y="170" text-anchor="middle" font-size="18" fill="#36393B">127.0.0.1:8000</text>
+
+  <rect x="820" y="20" width="200" height="250" fill="#12a88b"/>
+  <text x="920" y="138" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="2" fill="#ffffff">Claude</text>
+  <text x="920" y="170" text-anchor="middle" font-size="18" fill="#ffffff">in a Local session</text>
+
+  <path d="M230 100 H410" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#tu-g)"/>
+  <path d="M410 200 H230" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#tu-m)"/>
+  <path d="M810 100 H630" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#tu-g)"/>
+  <path d="M630 200 H810" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#tu-m)"/>
+
+  <g font-size="18" text-anchor="middle" fill="#36393B">
+    <text x="320" y="88" font-weight="700">clicks</text>
+    <text x="320" y="188" fill="#6b6e71">the table</text>
+    <text x="720" y="88" font-weight="700">requests</text>
+    <text x="720" y="188" fill="#6b6e71">answers in JSON</text>
+  </g>
+
+  <g font-size="18" fill="#36393B">
+    <text x="20" y="306" font-weight="700">Reads the notes.</text>
+    <text x="20" y="332" fill="#6b6e71">Approves or rejects.</text>
+    <text x="520" y="306" text-anchor="middle" font-weight="700">Stores the invoices.</text>
+    <text x="520" y="332" text-anchor="middle" fill="#6b6e71">Records each decision.</text>
+    <text x="1020" y="306" text-anchor="end" font-weight="700">Reads the documents.</text>
+    <text x="1020" y="332" text-anchor="end" fill="#6b6e71">Adds the invoices.</text>
+  </g>
+</svg>
+```
+
+::: {.note}
+The session must be Local. In a Cloud session, 127.0.0.1 is a computer at Anthropic, and the app is not there.
+:::
+
+## The API of an app {.title-left}
+
+```
+GET   /api/invoices      list the invoices
+POST  /api/invoices      add an invoice
+POST  /api/invoices/3    change invoice 3
+```
+
+- An endpoint is a method and a path. The API of an app is its list of endpoints.
+- The page calls the endpoints when you click.
+- Claude calls the same endpoints with its Bash tool.
+- FastAPI lists the endpoints of an app on a page. Add `/docs` to the address of the app.
+
+## A request from Claude
+
+```
+curl -X POST 127.0.0.1:8000/api/invoices \
+  -H "Content-Type: application/json" \
+  -d '{"vendor": "Acme Supply", "amount": 1840.50}'
+```
+
+- curl is a program that sends a request from the command line.
+- The data is JSON: text with a name and a value for each item.
+- The app answers in JSON too.
+
+```
+{"id": 7, "vendor": "Acme Supply", "amount": 1840.5, "status": "pending"}
+```
+
+## Try it: a review board {.shrink}
+
+::: {.prompt-box}
+Build a FastAPI app named review board. It stores invoices in a JSON file. An invoice has a vendor, a date, an amount, a note and a status: pending, approved or rejected. The page shows the invoices in a table with an Approve button and a Reject button in each row. The page reloads the table every five seconds. Add API endpoints to list the invoices, add an invoice and change a status. Start the app and open it in the preview.
+:::
+
+::: {.note}
+Enter the prompt in a Local session in the Code tab, in a new folder. The table is empty. To see the endpoints, add `/docs` to the address of the app.
+:::
+
+## Try it: Claude fills the board
+
+::: {.prompt-box}
+Create eight sample invoices as text files in a folder named invoices. In two of them, make the total differ from the sum of the lines. Then read each invoice and add it to the review board through the API. In the note, say what is wrong with the invoice, if anything.
+:::
+
+::: {.note}
+The rows appear in the page while Claude works. Claude sends one request for each invoice.
+:::
+
+## Try it: your decisions
+
+::: {.steps}
+1. Read the note of each invoice in the page.
+2. Click Approve or Reject in each row.
+3. Enter the prompt below.
+:::
+
+::: {.prompt-box}
+Read the status of each invoice from the API. For each rejected invoice, write an email to the vendor that says what is wrong.
+:::
+
+## Who does what
+
+::: {.cards .cards-3}
+::: {.card}
+[Claude]{.card-title}
+
+Reads the documents. Finds the vendor, the date and the amount. Writes the notes and the emails.
+:::
+
+::: {.card .card-dark}
+[The app]{.card-title}
+
+Stores the invoices. Shows them in the same table each time. Records each decision.
+:::
+
+::: {.card}
+[You]{.card-title}
+
+Read the notes. Approve or reject each invoice.
+:::
+:::
+
+## Endpoints for you only {.title-left}
+
+- The Approve button calls an endpoint. Claude can call each endpoint of the app.
+- To keep an action for yourself, tell Claude which endpoints it must not call.
+- Claude follows the instruction, but the app does not enforce it.
+
+## A skill for the app
+
+::: {.prompt-box}
+Create a skill named review-board in this project. Move the app into the skill folder. In the skill file, say how to start the app, list the endpoints, and say that the endpoint that changes a status is for me only.
+:::
+
+- In a later session, type `/review-board` and name a folder of invoices.
+- To share the skill and the app, put the skill in a plugin, as in deck 2.
+
+## Example: the voiceover plugin {.title-left}
+
+- The plugin is in the marketplace `kerryback/kerryback-public`, from deck 2.
+- `/voiceover deck.pdf` starts an app at `127.0.0.1:8010`.
+- Claude reads the text of each slide from the API. It writes the narration for each slide to the API.
+- You edit the narration in the page, pick a voice, and click Generate.
+- The app saves a video and a transcript in your folder.
+
+::: {.note}
+Generate needs an API key from ElevenLabs, a text-to-speech service.
+:::
+
+## Limits of this kind of app
+
+- Claude can call the API only while a session is open. With no session, the page and its buttons still work.
+- The session must be Local.
+- Each request from Claude is a command. In Manual mode, Claude asks for permission before each one.
+
+::: {.note}
+An app that calls Claude with no session open needs an API key from the Claude Console. Anthropic bills the use of the key separately from your plan.
+:::
+
+# Deploying
+
+An address that other people can open.
+
+## On your computer and deployed {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[On your computer]{.label}
+
+- The address is `127.0.0.1:8000`
+- Only your computer can open it
+- It runs while your server runs
+- Claude on your computer can call its API
+:::
+
+::: {.column width="50%"}
+[Deployed]{.label}
+
+- The address is a public URL
+- Any person who has the address can open it
+- It runs on the computers of a host
+- Claude on any computer can call its API, from a Local session
+:::
+::::
+
+## Two hosts
+
+::: {.cards .cards-2}
+::: {.card}
+[GitHub Pages]{.card-title}
+
+Serves the files of a repository as a website: HTML, CSS and JavaScript. It does not run Python. Use it for a single-page HTML app.
+:::
+
+::: {.card .card-dark}
+[Railway]{.card-title}
+
+Runs a program on its computers. Use it for an app with a backend.
+:::
+:::
+
+::: {.note}
+GitHub Pages is free. The Free plan of Railway includes $5 of usage a month.
+:::
+
+## GitHub Pages {.title-left}
+
+- With a free GitHub account, the repository must be public.
+- The site is public. Any person can open the address and view the source of the page.
+- A file named `index.html` is the page at the address of the site.
+- A site can be 1 GB at most.
+
+## Two kinds of site
+
+| | User site | Project site |
+|---|---|---|
+| Repository | Named `username.github.io` | Any name |
+| Address | `username.github.io` | `username.github.io/repository` |
+| How many | One for each account | One for each repository |
+: {tbl-colwidths="[22,36,42]"}
+
+::: {.note}
+Your homepage from Assignment 1 is one of the two. Its address shows which one.
+:::
+
+## Try it: GitHub Pages
+
+Open the folder that holds the single-page mortgage calculator of deck 5.
+
+::: {.prompt-box}
+Publish the mortgage calculator in this folder with GitHub Pages. Create a new public repository named mortgage. Name the page index.html. Give me the address when the site is live.
+:::
+
+::: {.steps}
+1. Claude creates the repository with the GitHub CLI and pushes the file.
+2. Claude turns on GitHub Pages for the repository.
+3. GitHub builds the site. This can take a few minutes.
+4. Open the address on your phone.
+:::
+
+## Railway {.title-left}
+
+- Railway builds an app from the files of a folder and runs the app on its computers.
+- It reads `requirements.txt` and installs the libraries.
+- It gives the app a public address that ends in `railway.app`.
+- On the Free plan, an app has at most 0.5 GB of memory.
+
+## Two changes for Railway
+
+```
+Your computer    python -m uvicorn app:app --port 8000
+Railway          uvicorn app:app --host 0.0.0.0 --port $PORT
+```
+
+- `--host 0.0.0.0`: the server accepts requests from other computers. Without it, the server accepts requests from the same computer only.
+- `--port $PORT`: Railway chooses the port. It puts the number in a variable named `PORT`.
+
+::: {.note}
+Claude makes both changes when you ask it to deploy the app.
+:::
+
+## Try it: Railway
+
+Open the folder that holds the FastAPI mortgage calculator of deck 5.
+
+::: {.prompt-box}
+Deploy the app in this folder to Railway with the Railway CLI. Create a new project named mortgage. Generate a public domain and give me the address.
+:::
+
+::: {.steps}
+1. Claude runs the commands of the Railway CLI.
+2. Railway builds the app and starts it. This takes a few minutes.
+3. Open the address on your phone.
+:::
+
+## The commands that Claude runs
+
+```
+railway init      create a project
+railway up        upload the folder, then build and start the app
+railway domain    make a public address
+railway logs      show the log of the app
+```
+
+::: {.note}
+To publish a change, tell Claude to deploy the app again. Claude runs `railway up`.
+:::
+
+## Variables and files on Railway
+
+::: {.cards .cards-2}
+::: {.card}
+[Variables]{.card-title}
+
+A variable holds a value that must not be in the code, for example a password or an API key. Set it in the Variables tab of the app at railway.com. Do not paste the value into the chat.
+:::
+
+::: {.card .card-dark}
+[Files]{.card-title}
+
+Railway deletes the files that the app writes each time you deploy. To keep data, add a volume or a database to the project.
+:::
+:::
+
+## A public address {.title-left}
+
+- Any person who has the address can use the app.
+- Any person who has the address can call the API, and can add or change data.
+- Each request uses memory and processor time. Railway charges the use against your $5.
+
+::: {.prompt-box}
+Add a password to the app. Read the password from a variable named APP_PASSWORD.
+:::
+
+## GitHub Pages and Railway
+
+| | GitHub Pages | Railway |
+|---|---|---|
+| Hosts | HTML, CSS and JavaScript files | A program, for example a FastAPI app |
+| Python | Only Pyodide, in the browser | Yes |
+| Cost | Free | $5 of usage a month on the Free plan |
+| To publish a change | Push to the repository | `railway up` |
+| Passwords and API keys | Not possible: the source is public | Variables |
+| Data | Each browser keeps its own copy | A volume or a database |
+: {tbl-colwidths="[24,38,38]"}
+
+## Exercise: deploy your app
+
+::: {.steps}
+1. Open the app that you built in the exercise of deck 5.
+2. Choose the host. Use the table.
+3. Ask Claude to deploy the app.
+4. Open the address on your phone.
+5. Send the address to a classmate. Ask the classmate to use the app.
+:::
+
+::: {.note}
+To remove a deployed app, tell Claude to delete the Railway project, or to turn off GitHub Pages for the repository.
+:::

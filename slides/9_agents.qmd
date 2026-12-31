@@ -1,0 +1,665 @@
+---
+title: '9\. Agents'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+# API calls
+
+A program sends a prompt to a model and reads the reply.
+
+## APIs {.title-left}
+
+- An API (application programming interface) is the list of endpoints that a software service gives to other programs.
+- A website that accepts PayPal talks to PayPal's API.
+- A program that sends a prompt to a model talks to the API of the model provider.
+- An API key identifies the account that pays for the calls.
+
+## An API call in Python
+
+```
+import anthropic
+
+client = anthropic.Anthropic()          # reads ANTHROPIC_API_KEY
+
+SYSTEM = "Classify the complaint: damage, delay, billing, or other. One word."
+
+resp = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=500,
+    system=SYSTEM,
+    messages=[{"role": "user", "content": "The unit arrived cracked."}],
+)
+
+print(resp.content[0].text)
+```
+
+## The same call through OpenRouter
+
+```
+from openai import OpenAI
+
+client = OpenAI(                        # reads OPENAI_API_KEY
+    base_url="https://openrouter.ai/api/v1",
+)
+resp = client.chat.completions.create(
+    model="nvidia/nemotron-3.5-lightning:free",
+    messages=[
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": "The unit arrived cracked."},
+    ],
+)
+print(resp.choices[0].message.content)
+```
+
+::: {.note}
+Here the system prompt is a message, not a separate argument. The model is a string that you can change. A free model allows 50 requests a day.
+:::
+
+## What comes back {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Anthropic]{.label}
+
+```
+{
+  "role": "assistant",
+  "content": [
+    {"type": "text", "text": "damage"}
+  ],
+  "stop_reason": "end_turn",
+  "usage": {"input_tokens": 38,
+            "output_tokens": 4}
+}
+```
+:::
+
+::: {.column width="50%"}
+[OpenRouter]{.label}
+
+```
+{
+  "choices": [
+    {"message": {"role": "assistant",
+                 "content": "damage"},
+     "finish_reason": "stop"}
+  ],
+  "usage": {"prompt_tokens": 38,
+            "completion_tokens": 4}
+}
+```
+:::
+::::
+
+::: {.note}
+`stop_reason` and `finish_reason` tell the program whether the model finished or asked to use a tool.
+:::
+
+## Getting a key {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Anthropic]{.label}
+
+- Sign in to the Claude Console at [platform.claude.com](https://platform.claude.com). Open [API keys]{.accent} and click [Create key]{.accent}.
+- API calls are paid per token. They are billed separately from a Claude subscription.
+- Set a spend limit on the [Spend limits]{.accent} page.
+- Store the key as `ANTHROPIC_API_KEY`.
+:::
+
+::: {.column width="50%"}
+[OpenRouter]{.label}
+
+- Sign in at [openrouter.ai](https://openrouter.ai) with the account from deck 1. Open [Keys]{.accent} and click [Create key]{.accent}.
+- One key reaches every provider on OpenRouter. The free models need no card.
+- Store the key as `OPENAI_API_KEY`. The OpenAI library reads that name.
+:::
+::::
+
+::: {.note}
+Each site shows a key one time. Copy it then. The exercises in this deck use the Anthropic key.
+:::
+
+## Storing a key
+
+::: {.prompt-box}
+Create a file named .env in this folder with two lines: ANTHROPIC_API_KEY= and OPENAI_API_KEY=. Add .env to .gitignore. Then open the file in my text editor.
+:::
+
+::: {.steps}
+1. Enter the prompt in a Local session in the Code tab.
+2. Paste each key after its equals sign. Save the file.
+3. Tell Claude that your keys are in `.env`.
+:::
+
+::: {.note}
+Do not paste a key into the chat: the session transcript keeps it. The libraries read a key from the environment, and `python-dotenv` loads `.env` into the environment.
+:::
+
+# A chatbot
+
+An app that calls a model.
+
+## Inside a chatbot
+
+```{=html}
+<svg viewBox="0 0 1040 350" role="img" aria-label="The browser sends your prompt to the backend in a POST request. The backend sends the system prompt and the message list to the model in an API call. The reply returns to the backend and then to the browser."
+     style="display:block;margin:0 auto;width:1040px;max-width:100%"
+     font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="cb-g" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"/>
+    </marker>
+    <marker id="cb-m" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#12a88b"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="180" height="250" fill="#36393B"/>
+  <text x="110" y="138" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#ffffff">Browser</text>
+  <text x="110" y="168" text-anchor="middle" font-size="17" fill="#ffffff">the chat page</text>
+
+  <rect x="400" y="20" width="240" height="250" fill="#f4f3f4"/>
+  <rect x="400" y="20" width="240" height="6" fill="#3AEFCC"/>
+  <text x="520" y="66" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#36393B">Backend</text>
+  <rect x="420" y="90" width="200" height="160" fill="#ffffff"/>
+  <text x="520" y="122" text-anchor="middle" font-size="17" font-weight="700" fill="#36393B">API key</text>
+  <text x="520" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#36393B">Model name</text>
+  <text x="520" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#36393B">System prompt</text>
+  <text x="520" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#36393B">Message list</text>
+
+  <rect x="840" y="20" width="180" height="250" fill="#12a88b"/>
+  <text x="930" y="138" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#ffffff">Model</text>
+  <text x="930" y="168" text-anchor="middle" font-size="17" fill="#ffffff">at the provider</text>
+
+  <path d="M210 100 H390" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#cb-g)"/>
+  <path d="M390 200 H210" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#cb-m)"/>
+  <path d="M650 100 H830" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#cb-g)"/>
+  <path d="M830 200 H650" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#cb-m)"/>
+
+  <g font-size="17" text-anchor="middle" fill="#36393B">
+    <text x="300" y="68" font-weight="700">POST</text>
+    <text x="300" y="88">your prompt</text>
+    <text x="300" y="228" fill="#6b6e71">the reply</text>
+    <text x="740" y="68" font-weight="700">API call</text>
+    <text x="740" y="88">the whole list</text>
+    <text x="740" y="228" fill="#6b6e71">the reply</text>
+  </g>
+
+  <g font-size="18" fill="#36393B">
+    <text x="20" y="312" font-weight="700">Draws the page.</text>
+    <text x="20" y="338" fill="#6b6e71">Sends each prompt.</text>
+    <text x="520" y="312" text-anchor="middle" font-weight="700">Adds each prompt and each reply to the message list.</text>
+    <text x="520" y="338" text-anchor="middle" fill="#6b6e71">Sends the system prompt and the whole list with each call.</text>
+    <text x="1020" y="312" text-anchor="end" font-weight="700">Returns one reply.</text>
+    <text x="1020" y="338" text-anchor="end" fill="#6b6e71">Keeps nothing between calls.</text>
+  </g>
+</svg>
+```
+
+## What a chatbot needs {.title-left}
+
+- An endpoint for the API call: Anthropic, OpenAI or OpenRouter
+- A model name
+- A system prompt
+- A message list that the backend keeps and sends with each call
+- A chat page
+
+::: {.note}
+You tell Claude the provider, the model and the system prompt. Claude writes the rest.
+:::
+
+## Exercise: build a chatbot
+
+::: {.steps}
+1. Ask Claude to build a chatbot as a FastAPI app. Use your Anthropic key.
+2. Put your name on the chat page.
+3. Give the chatbot a system prompt that changes how it answers. For example, it talks like a pirate.
+4. Ask Claude to show the message list after three prompts.
+:::
+
+# From chatbot to agent
+
+The reply of the model can be a request to use a tool.
+
+## Chatbot and agent {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[A chatbot]{.label}
+
+- Text in, text out
+- The app does the same thing with every reply: it shows the reply to the user
+:::
+
+::: {.column width="50%"}
+[An agent]{.label}
+
+- The reply can be a request to use a tool
+- The app runs the tool, sends the result to the model, and calls the model again
+:::
+::::
+
+::: {.note}
+From deck 1: an agent is software that takes actions at the discretion of a model. The harness is the part of the app that runs the tools.
+:::
+
+## The loop
+
+::: {.steps}
+1. You send a request. The harness also sends a list of tools and a description of each tool.
+2. The model replies with text or with a request to use a tool.
+3. The harness runs the tool and adds the result to the message list.
+4. Steps 2 and 3 repeat until the model replies with text and no tool request.
+:::
+
+## The tool definition
+
+```
+{
+  "tools": [
+    {"name": "query_northwind",
+     "description": "Run a read-only SELECT against Northwind. Returns CSV.",
+     "input_schema": {
+       "type": "object",
+       "properties": {"query": {"type": "string"}},
+       "required": ["query"]}}
+  ]
+}
+```
+
+::: {.note}
+The tool list goes in the same request as `messages`. The model reads the description to decide whether to call the tool.
+:::
+
+## The reply asks for the tool
+
+```
+{
+  "role": "assistant",
+  "content": [
+    {"type": "tool_use",
+     "id": "toolu_01A9pK",
+     "name": "query_northwind",
+     "input": {
+       "query": "SELECT Country, COUNT(*) FROM customers GROUP BY Country"
+     }}
+  ],
+  "stop_reason": "tool_use"
+}
+```
+
+::: {.note}
+The harness runs the query. It calls the model again with the whole message list and a `tool_result` block that has the same `id`.
+:::
+
+# Building an agent
+
+A harness, a model and a list of tools.
+
+## Agent SDKs
+
+An agent SDK is pre-built code for the harness, with a set of tools. Examples: the Claude Agent SDK, the OpenAI Agents SDK, LangChain.
+
+::: {.step-flow}
+::: {.step-card}
+[Start with the Claude Code harness and its tools]{.step-title}
+:::
+::: {.step-card}
+[Add tools from MCP servers]{.step-title}
+:::
+::: {.step-card}
+[Remove the tools you do not want]{.step-title}
+:::
+::: {.step-card}
+[Add custom tools: Python functions]{.step-title}
+:::
+:::
+
+::: {.note}
+The Claude Agent SDK runs the Claude Code program. An agent built with it has the same harness as the Code tab.
+:::
+
+## The built-in tools {.title-left}
+
+```
+Read        Write       Edit
+Glob        Grep        Bash
+WebSearch   WebFetch    Agent
+```
+
+- These are the main built-in tools of the Claude Agent SDK.
+- You choose the tools to include.
+- `tools=[]` includes none.
+- `tools=["Read", "Grep"]` includes only those two.
+
+## Three kinds of tools
+
+| | Where the code is | Where it runs | Example |
+|---|---|---|---|
+| Built in | In the harness | In the process of the agent, on the computer that started it. The agent reaches the files, the shell and the network of that computer. Web search runs on the servers of the model provider. | Read a file, run a command, fetch a page |
+| Yours | A function you wrote | Also in the process of the agent. The function runs any library that the agent can import. | `run_python`; look up a customer in your system |
+| Someone else's | An MCP server | On the server of another party. The arguments go out over HTTP, and only the result comes back. | The Northwind database, FRED, EIA |
+: {tbl-colwidths="[14,18,44,24]"}
+
+::: {.note}
+The model gets each tool in the same form: a name, a description and a parameter schema. The model runs at the provider and sends requests. The harness on your computer runs the tools.
+:::
+
+## Tools from MCP servers
+
+Another party wrote the tools and operates the server.
+
+::: {.cards .cards-3}
+::: {.card}
+[What you add]{.card-title}
+
+A URL, in the configuration of the agent
+:::
+
+::: {.card .card-dark}
+[What arrives]{.card-title}
+
+A name, a description and an input schema for each tool that the server publishes
+:::
+
+::: {.card}
+[What stays on the server]{.card-title}
+
+The code, and the credential that the code uses to reach the service
+:::
+:::
+
+::: {.note}
+The addresses from deck 4 work here: `https://fred.kerryback.com/mcp`, and the same form with `northwind` or `eia`.
+:::
+
+## Custom tools
+
+```
+@tool(
+    "add_two_numbers",
+    "Add two numbers and return the sum.",
+    {"a": Annotated[float, "The first number"],
+     "b": Annotated[float, "The second number"]},
+)
+async def add_two_numbers(args):
+    total = args["a"] + args["b"]
+    return {"content": [{"type": "text", "text": str(total)}]}
+```
+
+::: {.note}
+A tool has three parts: a name, a description and typed arguments. Here they are the arguments of `@tool`. The SDK converts them to the JSON that it sends to the model.
+:::
+
+## Try it: an agent with no tools
+
+::: {.prompt-box}
+Using the claude_agent_sdk, create a FastAPI app called chatbot.py that serves a simple chat page. Give the agent no tools at all. The system prompt says it is a helpful assistant. My Anthropic key is in .env.
+:::
+
+Ask it three questions.
+
+::: {.steps}
+1. Explain the crack spread.
+2. What is today's date?
+3. What is the WTI price today?
+:::
+
+::: {.note}
+Which answers come from the training data of the model?
+:::
+
+## Try it: add one tool
+
+::: {.prompt-box}
+Now add the built-in WebSearch tool to the app, and only that tool. Change nothing else.
+:::
+
+::: {.steps}
+1. Ask the same three questions.
+2. Ask Claude to show the tool calls that the agent made for each question.
+:::
+
+::: {.note}
+`WebSearch` is a built-in tool of the SDK. You added it to the tool list of the agent.
+:::
+
+## Exercise: a data agent
+
+::: {.steps}
+1. Build an agent with the Claude Agent SDK and your Anthropic key.
+2. Give it the FRED MCP server, `https://fred.kerryback.com/mcp`, as its only source of data.
+3. Give it one custom tool, `run_python`.
+4. Ask a question that needs data and Python. For example: plot unemployment and inflation for the last ten years on one chart.
+5. Check one number in the answer at [fred.stlouisfed.org](https://fred.stlouisfed.org).
+:::
+
+::: {.note}
+Plan the details with Claude before it writes the code.
+:::
+
+# Multi-agent systems
+
+An agent that calls other agents.
+
+## A three-agent team
+
+::: {.prompt-box}
+How did our Q3 revenue compare with what analysts expected for the industry?
+:::
+
+```{=html}
+<svg viewBox="0 0 1040 340" role="img" aria-label="The user chats with the orchestrator. The orchestrator calls the data agent with the tool call_data_agent and the web agent with the tool call_web_agent. Each agent returns text."
+     style="display:block;margin:0.3em auto 0;width:940px;max-width:100%"
+     font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="ma-g" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"/>
+    </marker>
+    <marker id="ma-gs" viewBox="0 0 10 8" refX="1" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M10 0 L0 4 L10 8 Z" fill="#6b6e71"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="115" width="140" height="110" fill="#36393B"/>
+  <text x="90" y="179" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#ffffff">User</text>
+
+  <rect x="250" y="70" width="300" height="200" fill="#f4f3f4"/>
+  <rect x="250" y="70" width="300" height="6" fill="#3AEFCC"/>
+  <text x="400" y="122" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="1" fill="#36393B">Orchestrator</text>
+  <text x="400" y="162" text-anchor="middle" font-size="19" fill="#36393B">Splits the question.</text>
+  <text x="400" y="190" text-anchor="middle" font-size="19" fill="#36393B">Combines the two answers.</text>
+  <text x="400" y="236" text-anchor="middle" font-size="17" fill="#6b6e71">Has a chat page and 2 tools.</text>
+
+  <rect x="730" y="10" width="290" height="140" fill="#12a88b"/>
+  <text x="875" y="54" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="1" fill="#ffffff">Data agent</text>
+  <text x="875" y="88" text-anchor="middle" font-size="19" fill="#ffffff">Reaches the data warehouse.</text>
+  <text x="875" y="124" text-anchor="middle" font-size="17" fill="#ffffff" font-family="'JetBrains Mono','Fira Code',Consolas,monospace">run_query  run_python</text>
+
+  <rect x="730" y="190" width="290" height="140" fill="#12a88b"/>
+  <text x="875" y="234" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="1" fill="#ffffff">Web agent</text>
+  <text x="875" y="268" text-anchor="middle" font-size="19" fill="#ffffff">Reaches the web.</text>
+  <text x="875" y="304" text-anchor="middle" font-size="17" fill="#ffffff" font-family="'JetBrains Mono','Fira Code',Consolas,monospace">WebSearch  WebFetch</text>
+
+  <g fill="none" stroke="#6b6e71" stroke-width="3">
+    <path d="M170 170 H240" marker-end="url(#ma-g)" marker-start="url(#ma-gs)"/>
+    <path d="M560 135 L720 90" marker-end="url(#ma-g)" marker-start="url(#ma-gs)"/>
+    <path d="M560 205 L720 250" marker-end="url(#ma-g)" marker-start="url(#ma-gs)"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#12a88b" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',Consolas,monospace">
+    <text x="640" y="76">call_data_agent</text>
+    <text x="640" y="278">call_web_agent</text>
+  </g>
+</svg>
+```
+
+::: {.note}
+A call to another agent is a tool call. The model of the orchestrator picks `call_data_agent` in the same way that an agent picks `run_python`.
+:::
+
+## Why more than one agent {.shrink}
+
+::: {.cards .cards-6}
+::: {.card}
+[Separate context windows]{.card-title}
+
+Each agent reads only its own material. The orchestrator gets the answer, not the material.
+:::
+
+::: {.card}
+[A shorter tool list]{.card-title}
+
+A model that chooses among four tools chooses better than the same model with forty tools.
+:::
+
+::: {.card}
+[A smaller model for each job]{.card-title}
+
+Retrieval can run on a cheaper model than the model that writes the answer.
+:::
+
+::: {.card}
+[One definition, many callers]{.card-title}
+
+The prompt and the tools of an agent are written one time. Each orchestrator that needs the job calls the agent.
+:::
+
+::: {.card}
+[Work at the same time]{.card-title}
+
+Two agents that work on different parts of the question do not wait for each other.
+:::
+
+::: {.card}
+[Tested alone]{.card-title}
+
+You can change the prompt of one agent and test that agent without a new test of the orchestrator.
+:::
+:::
+
+::: {.note}
+Security is one more reason: the agent that reads the web holds no data.
+:::
+
+## An agent as a tool
+
+| The definition answers | With | In this team |
+|---|---|---|
+| Which agents can I call? | The names | `call_data_agent` and `call_web_agent`. The model knows of no other agent. |
+| What can I say to them? | The arguments | `call_web_agent` takes the question of the user only. It gets nothing from the conversation and nothing from the data. |
+| What can they give back? | The return | Text, a table or a file. The return goes into the context of the orchestrator. |
+: {tbl-colwidths="[28,18,54]"}
+
+## Giving an agent an API
+
+- An agent that is an app has a backend. Add an endpoint to the backend, for example `/ask`. The endpoint receives a question and returns the answer as text.
+- Any program that can send an HTTP request can then use the agent. Another agent can also use it.
+
+```
+curl -s -X POST http://127.0.0.1:8001/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is the unemployment rate now?"}'
+```
+
+::: {.note}
+Each request is a new conversation. The caller gets the answer and none of the material that the agent read.
+:::
+
+## How agents talk to each other
+
+| Form | What passes between them | Example |
+|---|---|---|
+| Subagent | A prompt in, a written report back | The Agent tool of Claude Code; `agents` in the Claude Agent SDK |
+| Agent as a tool over HTTP | A request to the endpoint of the agent, text back | `call_data_agent` posts to the API of the data agent |
+| Agent behind an MCP server | A tool call and a tool result | Any MCP client can call the agent |
+| A2A protocol | Tasks, messages and artifacts between independent agents | Google, April 2025; now a Linux Foundation project |
+| Shared files | One agent writes a file, and the next agent reads it | A research note, a CSV, a task list |
+: {tbl-colwidths="[24,40,36]"}
+
+::: {.note}
+In each form, the receiving agent sees only the content of the message, the file or the arguments.
+:::
+
+## Exercise: a three-agent team
+
+::: {.steps}
+1. Build a data agent as a FastAPI app. Its tools are the Northwind MCP server, `https://northwind.kerryback.com/mcp`, and `run_python`. It has an `/ask` endpoint.
+2. Build a web agent as a FastAPI app. Its tools are `WebSearch` and `WebFetch`. It has an `/ask` endpoint.
+3. Build an orchestrator as a FastAPI app. Its tools are `call_data_agent` and `call_web_agent`. It has a chat page.
+4. Start the three apps on three ports. Ask the orchestrator a question that needs both agents.
+:::
+
+::: {.prompt-box}
+Which three countries generated the most Northwind revenue? What was the GDP growth of each country last year?
+:::
+
+# An AI business
+
+A custom agent behind a web page.
+
+## The business {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[The product]{.label}
+
+- A custom agent behind a web page, sold to one occupation: leasing agents, estate lawyers, clinic managers
+- Your system prompt, your tools and your documents
+- Customers log in and pay a monthly subscription
+:::
+
+::: {.column width="50%"}
+[The economics]{.label}
+
+- The customer pays you per seat per month. You pay the model provider per token.
+- The margin changes with usage. A heavy user can cost more than the subscription price.
+- Prompt caching, spending caps and cheaper models reduce the cost.
+:::
+::::
+
+::: {.note}
+A product of this kind is called an AI wrapper. The model belongs to another company.
+:::
+
+## OpenRouter {.compare}
+
+[openrouter.ai](https://openrouter.ai) sells access to models from many companies through one account. It lists about 490 models from more than 60 companies, open-weight and closed.
+
+:::: {.columns}
+::: {.column width="50%"}
+[The models page]{.label}
+
+[openrouter.ai/models](https://openrouter.ai/models)
+
+For each model: the price per million tokens, the context length, and the providers that run it. Some models are free.
+:::
+
+::: {.column width="50%"}
+[The chat page]{.label}
+
+[openrouter.ai/chat](https://openrouter.ai/chat)
+
+Chat with one model, or send the same prompt to several models and compare the answers.
+:::
+::::
+
+::: {.note}
+Your prompt goes to OpenRouter and then to the provider that runs the model. Both hold a copy.
+:::

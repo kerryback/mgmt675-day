@@ -374,6 +374,44 @@ run_query        run a read-only SQL query, return CSV</code></pre>
 </div></div>
 </section></section>
 <section>
+<section id="regression" class="title-slide slide level1 center">
+<h1>Regression</h1>
+<p>Changes in fuel prices on changes in the price of crude oil.</p>
+</section>
+<section id="exercise-crude-oil-and-fuel-prices" class="slide level2">
+<h2>Exercise: crude oil and fuel prices</h2>
+<p>When the price of a barrel of crude oil changes by 1 dollar, by how much does the price of a barrel of fuel change?</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Crude oil</td>
+<td>West Texas Intermediate, spot</td>
+</tr>
+<tr class="even">
+<td>Retail gasoline</td>
+<td>US average, regular</td>
+</tr>
+<tr class="odd">
+<td>Wholesale gasoline</td>
+<td>New York Harbor, regular, spot</td>
+</tr>
+<tr class="even">
+<td>Wholesale heating oil</td>
+<td>New York Harbor, No.&nbsp;2, spot</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>Use monthly data from FRED, 1995 to date. Regress the change in each fuel price on the change in the crude price, with every price in dollars per barrel. A barrel is 42 gallons.</p>
+</div>
+</section></section>
+<section>
 <section id="checking-the-numbers" class="title-slide slide level1 center">
 <h1>Checking the numbers</h1>
 <p>Revenue by country, computed a second way.</p>

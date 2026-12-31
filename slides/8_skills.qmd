@@ -1,0 +1,538 @@
+---
+title: '8\. Skills'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+## A skill is a folder {.title-left}
+
+```
+variance-analysis/
+  SKILL.md       the name, the description, the instructions
+  references/    longer material, read when needed
+  scripts/       code that the skill runs
+```
+
+- At the start of a conversation, Claude reads the name and the description of each skill.
+- When a task matches a description, Claude reads that `SKILL.md` file and follows it.
+
+## What reaches the model before your prompt
+
+| Part | Who sets it | When it is sent |
+|---|---|---|
+| System prompt | The provider | Every turn |
+| Tool definitions | The product, and the connectors that you add | Every turn |
+| Standing instructions | You | Every turn |
+| The description of a skill | The author of the skill | Every turn |
+| The body of a skill | The author of the skill | When a task matches the description |
+: {tbl-colwidths="[30,38,32]"}
+
+::: {.note}
+Text that is sent on every turn adds cost and latency.
+:::
+
+## Creating a skill
+
+::: {.steps}
+1. Work with Claude on a task until you get the result that you want.
+2. Tell Claude to save the final method as a skill.
+3. Give the skill a name that says what it does.
+4. Start a new conversation to use the skill.
+5. When you find something to add or change, tell Claude to edit the skill.
+:::
+
+# A skill at work
+
+The tool calls that load a skill, and the code that a skill runs.
+
+## Loading a skill {.compare}
+
+The request: rank the states by residential electricity price and chart the top ten.
+
+:::: {.columns}
+::: {.column width="46%"}
+[Tool calls]{.label}
+
+```
+Skill
+
+{"skill": "dataviz"}
+
+Bash
+
+head -60 dataviz/references/palette.md
+```
+:::
+
+::: {.column width="54%"}
+[Results]{.label}
+
+```
+Launching skill: dataviz
+
+# Reference palette
+
+This is the reference instance of the
+data-viz method: every parameter the
+method needs, ...
+```
+:::
+::::
+
+- `Skill` is a tool of the harness. It returns the text of `SKILL.md`.
+- Claude reads a reference file with a second tool call, when `SKILL.md` says to.
+
+## Instructions or code {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Steps in `SKILL.md`]{.label}
+
+- Claude writes the code each time it runs the skill
+- The code can differ from one run to the next
+- For steps that change with the request
+:::
+
+::: {.column width="50%"}
+[A file in `scripts/`]{.label}
+
+- Claude runs the same code each time
+- You test the code once
+- For arithmetic, file formats and API calls
+:::
+::::
+
+::: {.note}
+From the variance-analysis skill of deck 2: "Run variance.py for the arithmetic, and report numbers from its printout."
+:::
+
+# A skill with connectors
+
+A skill that uses the tools of MCP servers.
+
+## A weekly brief {.title-left}
+
+- Each week, you prepare a brief on energy prices, stock market returns and interest rates.
+- The data are at the EIA and at FRED.
+- The brief is an Excel workbook with a chart of each series.
+- In some weeks, you add other series from the same sources.
+
+## The connectors and the skill {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[The connectors]{.label}
+
+- The `eia` and `fred` servers of deck 4
+- They give Claude the tools that get the data
+:::
+
+::: {.column width="50%"}
+[The skill]{.label}
+
+- Names the series, the calculations and the charts
+- Gives the layout of the brief
+:::
+::::
+
+::: {.note}
+The skill works only in a session that has the two servers. In the Rice account, that is a Local session in the Code tab.
+:::
+
+## Exercise: build the brief
+
+::: {.prompt-box}
+Use the eia and fred servers. Get weekly prices of crude oil, regular gasoline and diesel, the S&P 500 index, and the 2-year and 10-year Treasury yields, for the past year. Make an Excel workbook with a chart of each series and a table of the changes in the most recent week.
+:::
+
+::: {.steps}
+1. Open a Local session in the Code tab.
+2. Ask Claude which MCP servers are connected. If `eia` or `fred` is missing, add it with the prompt of deck 4.
+3. Enter the prompt above.
+4. Open the workbook. Tell Claude what to change. Repeat until the brief is what you want.
+:::
+
+## Exercise: save the brief as a skill
+
+::: {.prompt-box}
+Save this method as a skill named brief.
+:::
+
+::: {.steps}
+1. Start a new conversation. Enter `/brief`.
+2. Enter `/brief Add the weekly price of natural gas.`
+3. Open the `SKILL.md` file. What does the description say?
+4. Which steps name a tool of a server?
+5. Is the code in `SKILL.md`, or in a file in `scripts/`?
+:::
+
+# An app run by a skill
+
+The voiceover skill makes a narrated video from a slide deck.
+
+## Voiceover
+
+::: {.step-flow}
+::: {.step-card}
+[Deck]{.step-title}
+[A PDF of the slides, or a reveal.js deck]{.step-desc}
+:::
+
+::: {.step-card}
+[Narration]{.step-title}
+[Claude writes a script for each slide]{.step-desc}
+:::
+
+::: {.step-card}
+[Voice]{.step-title}
+[A voice engine speaks each script]{.step-desc}
+:::
+
+::: {.step-card}
+[Video]{.step-title}
+[`deck.mp4` and `deck.txt` in your folder]{.step-desc}
+:::
+:::
+
+::: {.note}
+The author runs the app. Viewers receive the two files and run nothing. The plugin is in the marketplace `kerryback/kerryback-public`.
+:::
+
+## The Narration text screen {.no-title}
+
+![](images/voiceover-narration.png){height=560 fig-align="center"}
+
+## Who talks to what
+
+```{=html}
+<svg viewBox="0 0 1040 430" role="img" aria-label="Your browser and Claude both send HTTP requests to the FastAPI app on 127.0.0.1 port 8010. The app runs the voice engine and writes files to the project folder."
+     style="display:block;margin:0.2em auto 0 auto;width:940px;max-width:100%"
+     font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="vo-arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#36393B"/>
+    </marker>
+    <marker id="vo-start" viewBox="0 0 10 8" refX="1" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M10 0 L0 4 L10 8 Z" fill="#36393B"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="30" width="250" height="130" fill="#36393B"/>
+  <text x="145" y="88" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Your browser</text>
+  <text x="145" y="120" text-anchor="middle" font-size="16" fill="#ffffff">you edit, pick a voice, generate</text>
+
+  <rect x="20" y="270" width="250" height="130" fill="#36393B"/>
+  <text x="145" y="328" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Claude</text>
+  <text x="145" y="360" text-anchor="middle" font-size="16" fill="#ffffff">reads SKILL.md, writes narration</text>
+
+  <rect x="400" y="115" width="260" height="200" fill="#f4f3f4"/>
+  <rect x="400" y="115" width="6" height="200" fill="#3AEFCC"/>
+  <text x="530" y="180" text-anchor="middle" font-size="24" font-weight="700" fill="#36393B">FastAPI app</text>
+  <text x="530" y="212" text-anchor="middle" font-size="16" fill="#36393B" font-family="'JetBrains Mono','Fira Code',Consolas,monospace">127.0.0.1:8010</text>
+  <text x="530" y="246" text-anchor="middle" font-size="16" fill="#6b6e71">no calls to an LLM</text>
+  <text x="530" y="270" text-anchor="middle" font-size="16" fill="#6b6e71">no login</text>
+
+  <rect x="790" y="30" width="230" height="130" fill="#3AEFCC"/>
+  <text x="905" y="88" text-anchor="middle" font-size="24" font-weight="700" fill="#36393B">Voice engine</text>
+  <text x="905" y="120" text-anchor="middle" font-size="16" fill="#36393B">script in, audio out</text>
+
+  <rect x="790" y="270" width="230" height="130" fill="#3AEFCC"/>
+  <text x="905" y="328" text-anchor="middle" font-size="24" font-weight="700" fill="#36393B">Project folder</text>
+  <text x="905" y="360" text-anchor="middle" font-size="16" fill="#36393B">deck.mp4 and deck.txt</text>
+
+  <g fill="none" stroke="#36393B" stroke-width="3">
+    <path d="M270 110 L398 175" marker-end="url(#vo-arrow)" marker-start="url(#vo-start)"/>
+    <path d="M270 320 L398 255" marker-end="url(#vo-arrow)" marker-start="url(#vo-start)"/>
+    <path d="M660 175 L788 110" marker-end="url(#vo-arrow)" marker-start="url(#vo-start)"/>
+    <path d="M660 255 L788 320" marker-end="url(#vo-arrow)"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#12a88b" text-anchor="middle">
+    <text x="335" y="120">HTTP</text>
+    <text x="335" y="325">HTTP</text>
+    <text x="724" y="325">writes</text>
+  </g>
+</svg>
+```
+
+## What SKILL.md tells Claude
+
+::: {.steps}
+1. Find the deck file, or wait for an upload if the author named none.
+2. Launch the app in the background from the author's folder.
+3. Read the text of each slide through the API.
+4. Write the narration back in batches of about five slides.
+5. Tell the author that the narration is in the app, and how to change it.
+6. Take revisions in chat: read the slide, rewrite the script, and send it back.
+7. After a new PDF, redraft only the slides that changed.
+:::
+
+## Launching the app
+
+```
+python3 "<skill-dir>/scripts/skill_launch.py" "/path/to/deck.pdf"
+```
+
+::: {.steps}
+1. Creates a Python environment in `~/.voiceover` on the first run.
+2. Starts uvicorn on `127.0.0.1:8010`.
+3. Reads the PDF and opens the browser.
+:::
+
+::: {.note}
+The user needs Python only. The frontend is prebuilt, so Node is not needed. ffmpeg comes from the `imageio-ffmpeg` Python library.
+:::
+
+## Claude uses the app's API
+
+```
+GET http://127.0.0.1:8010/api/projects/<deck>/narration
+
+{ "slides": [ { "index": 0, "title": "…", "slide_text": "…",
+                "narration": "…", "change": … }, … ] }
+```
+
+```
+PUT http://127.0.0.1:8010/api/projects/<deck>/narration
+
+{"slides": [{"index": 0, "narration": "…"},
+            {"index": 1, "narration": "…"}]}
+```
+
+::: {.note}
+Slides left out of a `PUT` are not changed. The browser polls every few seconds, so each batch appears on the screen.
+:::
+
+## Agent and app {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[The agent]{.label}
+
+- Reads the text of each slide, and the image of the page when the text misses a chart
+- Writes each script
+- Revises in chat
+- Works from the rules in `SKILL.md`
+:::
+
+::: {.column width="50%"}
+[The app]{.label}
+
+- For a PDF, renders an image and extracts the text of each page
+- Stores the scripts
+- Runs the voice engine and keeps the audio of each slide
+- Composes the MP4 with ffmpeg
+:::
+::::
+
+## The narration rules
+
+::: {.prompt-box}
+Write what a good speaker would say aloud, not slide captions.
+
+- Spoken prose only: no markdown, bullets, headings, or stage directions. …
+- Roughly 60–130 words per slide; teach the content, don't just describe it.
+- One continuous talk: each slide picks up mid-thought from the previous one. …
+- Never say "this slide" or "welcome"; narrate the content directly.
+- Stay faithful to what each slide actually shows.
+:::
+
+[From `SKILL.md`.]{.eyebrow}
+
+## Two voice engines {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Kokoro]{.label}
+
+- Free and open source
+- Runs on your computer, with no account and no key
+- The narration does not leave your computer
+- The first Generate downloads the model, about 340 MB
+- 28 English voices
+:::
+
+::: {.column width="50%"}
+[ElevenLabs]{.label}
+
+- A cloud service, with an account and an API key
+- The free tier covers a trial, not a full deck
+- Its voices are more natural, and it can clone your voice
+- The narration text is sent to ElevenLabs
+:::
+::::
+
+::: {.note}
+The app stores the key in `~/.voiceover/.env`, outside the skill folder. A plugin update does not delete it.
+:::
+
+## Skill or standalone app {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[The voiceover skill]{.label}
+
+- Claude writes the narration
+- The app makes no calls to an LLM
+- The work uses your Claude account, with no API key for the model
+- Revisions happen in the chat with Claude
+:::
+
+::: {.column width="50%"}
+[A fork: a voiceover app]{.label}
+
+- The backend calls the Anthropic API
+- The app has a Draft narration button
+- The app needs an Anthropic API key
+- Revisions happen in a chat panel in the app
+:::
+::::
+
+## Three ways to combine an app and AI
+
+| | Who calls the model when the app runs | Example |
+|---|---|---|
+| App only | Nobody | The mortgage calculator of deck 5 |
+| App with AI inside | The backend of the app, through the API | The voiceover app |
+| Agent drives an app | Claude, through the API of the app, following a `SKILL.md` | The voiceover skill |
+: {tbl-colwidths="[24,44,32]"}
+
+## Try it: voiceover
+
+::: {.steps}
+1. Add the marketplace `kerryback/kerryback-public`, and install the voiceover plugin.
+2. Export a slide deck to a PDF. Put the PDF in a folder.
+3. Open the folder in a Local session in the Code tab.
+4. Enter `/voiceover deck.pdf`. When Claude asks for a voice engine, choose Kokoro.
+5. Edit a script in the app. Then open Audio settings, pick a voice, and click Generate.
+:::
+
+::: {.note}
+Needs Python. To add a marketplace: Plugins → Add → Add marketplace.
+:::
+
+# Skills for deployment
+
+A procedure with many steps, saved as a skill.
+
+## Two places to deploy an app {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Railway]{.label}
+
+- A platform as a service: you give it your app, and it runs the app at a public URL
+- You do not administer a server
+- For an app with a backend
+- It builds the app from a GitHub repository. A push to `main` deploys again.
+:::
+
+::: {.column width="50%"}
+[GitHub Pages]{.label}
+
+- Serves the files of a GitHub repository as a website
+- For a single-page HTML app
+- It does not run a backend
+:::
+::::
+
+## Before you push
+
+If your repository is public, any person can read it.
+
+::: {.cards .cards-2}
+::: {.card}
+[Keep confidential information out]{.card-title}
+
+API keys, passwords, data under an agreement, and files with names of people. List those files in a `.gitignore` file. Git leaves them out of every commit.
+:::
+
+::: {.card .card-dark}
+[A deleted file stays in the history]{.card-title}
+
+A later commit that deletes a file does not remove the file from the earlier commits.
+:::
+:::
+
+## Exercise: two deployment skills
+
+::: {.steps}
+1. Tell Claude to deploy the FastAPI mortgage calculator of deck 5 at Railway. Work with Claude until the app opens at its public URL.
+2. Tell Claude to save the steps as a skill named deploy-railway.
+3. Tell Claude to deploy a single-page HTML app at GitHub Pages, and to save the steps as a skill named deploy-pages.
+4. Start a new conversation. Use each skill on a second app.
+:::
+
+::: {.note}
+Needs a Local session in the Code tab, and the GitHub and Railway accounts and CLIs of deck 1.
+:::
+
+# Sharing a skill
+
+A skill with a script, published in a marketplace.
+
+## Exercise: a monthly-returns skill
+
+::: {.prompt-box}
+Create a skill named monthly-returns. It computes monthly returns for the tickers and the dates that I give. It uses adjusted closing prices from Yahoo Finance and the yfinance library. Put the code in a script in the skill folder.
+:::
+
+::: {.steps}
+1. Enter the prompt in a Local session in the Code tab.
+2. Start a new conversation. Ask for the monthly returns of Apple since the start of 2020, and a histogram.
+3. Check one month: divide the adjusted close at the end of the month by the adjusted close at the end of the month before, and subtract 1.
+:::
+
+::: {.note}
+In the Rice account, the sandbox of Claude mode does not reach pypi.org or Yahoo Finance.
+:::
+
+## Exercise: publish the skill
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.prompt-box}
+Make a plugin from the monthly-returns skill. Publish it as a plugin marketplace in a public GitHub repository.
+:::
+
+::: {.steps}
+1. Give the name of the repository to a classmate.
+2. The classmate adds the marketplace and installs the plugin.
+3. The classmate starts a Local session in the Code tab and runs the skill.
+:::
+:::
+
+::: {.column width="46%"}
+```
+my-marketplace/
+  .claude-plugin/
+    marketplace.json
+  plugins/
+    monthly-returns/
+      .claude-plugin/
+        plugin.json
+      skills/
+        monthly-returns/
+          SKILL.md
+          scripts/
+```
+:::
+::::
+
+::: {.note}
+To add plugins from other people to your marketplace, add those people as collaborators on the repository, or have them open pull requests.
+:::

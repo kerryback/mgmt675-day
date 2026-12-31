@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <meta name="author" content="Prof Kerry Back">
+  <title>5. Apps</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-ba1a68ee182bad7f7801db67a2f5e512.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">5. Apps</h1>
+  <p class="subtitle">MGMT 675 - Spring 2027</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof Kerry Back 
+</div>
+        <p class="quarto-title-affiliation">
+            Jones Graduate School of Business
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="vibe-coding" class="slide level2 pull">
+<h2>Vibe coding</h2>
+<blockquote>
+<p>There’s a new kind of coding I call “vibe coding”, where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.</p>
+</blockquote>
+<p><span class="eyebrow">Andrej Karpathy, February 2025</span></p>
+</section>
+<section id="building-and-running" class="slide level2 compare">
+<h2>Building and running</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">Building</span></p>
+<ul>
+<li>You say what the app should do</li>
+<li>AI writes the code</li>
+<li>You run the app and say what to change</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="label">Running</span></p>
+<ul>
+<li>AI is used only to build the app</li>
+<li>The finished app runs without AI</li>
+<li>It does the same thing every time</li>
+</ul>
+</div></div>
+</section>
+<section id="an-app-or-a-skill" class="slide level2 compare">
+<h2>An app or a skill</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">A skill</span></p>
+<ul>
+<li>Claude reads the instructions and does the task</li>
+<li>You can ask follow-up questions</li>
+<li>Each run uses Claude</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="label">An app</span></p>
+<ul>
+<li>The code does the task</li>
+<li>The user has only the inputs, buttons and menus of the app</li>
+<li>A person without Claude can use it</li>
+</ul>
+</div></div>
+<div class="note">
+<p>A skill and an app can work together: the skill tells Claude to start the app.</p>
+</div>
+</section>
+<section>
+<section id="single-page-html-apps" class="title-slide slide level1 center">
+<h1>Single-page HTML apps</h1>
+<p>One file that a browser runs.</p>
+</section>
+<section id="html-css-and-javascript" class="slide level2">
+<h2>HTML, CSS, and JavaScript</h2>
+<div class="cards cards-3">
+<div class="card">
+<p><span class="card-title">HTML</span></p>
+<p>Content and structure: headings, paragraphs, tables, buttons and forms</p>
+</div>
+<div class="card card-dark">
+<p><span class="card-title">CSS</span></p>
+<p>Appearance: colors, fonts, spacing and layout</p>
+</div>
+<div class="card">
+<p><span class="card-title">JavaScript</span></p>
+<p>Behavior: responds to clicks, does calculations, draws charts</p>
+</div>
+</div>
+<div class="note">
+<p>Every browser runs these three languages. To see them, right-click a web page and select <span class="accent">View Page Source</span>.</p>
+</div>
+</section>
+<section id="a-single-page-html-app" class="slide level2 title-left">
+<h2>A single-page HTML app</h2>
+<ul>
+<li>One <code>.html</code> file holds the HTML, the CSS and the JavaScript.</li>
+<li>Double-click the file in File Explorer (Finder on a Mac). It opens in your browser.</li>
+<li>The JavaScript does the calculations in the browser. There is no server and nothing to install.</li>
+<li>To share the app, send the file.</li>
+</ul>
+</section>
+<section id="artifacts" class="slide level2 title-left">
+<h2>Artifacts</h2>
+<ul>
+<li>An artifact is a web page that Claude publishes at a private address on claude.ai.</li>
+<li>Ask for an artifact in a chat, in the Claude tab or in the Code tab.</li>
+<li>To see your artifacts, click <span class="accent">Artifacts</span> in the sidebar. The address is claude.ai/artifacts.</li>
+<li>An artifact is private to you until you share it.</li>
+</ul>
+</section>
+<section id="try-it-a-mortgage-calculator" class="slide level2">
+<h2>Try it: a mortgage calculator</h2>
+<div class="prompt-box">
+<p>Create an artifact: a mortgage calculator. Inputs are the loan amount, the annual interest rate, and the term in years. Show the monthly payment, the total interest, and a chart of the amount going to principal and the amount going to interest each month.</p>
+</div>
+<div class="note">
+<p>To check the app, enter a loan of $300,000 at 6% for 30 years. The monthly payment is $1,798.65.</p>
+</div>
+</section>
+<section id="try-it-an-app-that-takes-files" class="slide level2">
+<h2>Try it: an app that takes files</h2>
+<div class="prompt-box">
+<p>Create an artifact that allows the user to upload the five Northwind workbooks and produces a bar chart of the top ten countries by revenue.</p>
+</div>
+<div class="note">
+<p>The workbooks are in <a href="../files/northwind.zip">northwind.zip</a>, from deck 1. Compare the chart with your answer from deck 1.</p>
+</div>
+</section>
+<section id="sharing-an-artifact" class="slide level2 title-left">
+<h2>Sharing an artifact</h2>
+<div class="steps">
+<ol type="1">
+<li>Open the artifact and click <span class="accent">Share</span>.</li>
+<li>Add people from the organization. Choose an access level for each person: Viewer, Commenter or Editor.</li>
+<li>Or open the menu that reads <span class="accent">Only you</span>, and choose everyone in the organization.</li>
+<li>Copy the link and send it.</li>
+</ol>
+</div>
+<div class="note">
+<p>A person in the organization signs in to claude.ai to open the artifact. A link that anyone can open is available only if an owner of the organization turns on external sharing.</p>
+</div>
+</section>
+<section id="an-artifact-or-a-file" class="slide level2 compare">
+<h2>An artifact or a file</h2>
+<p>In the Code tab, Claude can publish the page as an artifact or save it as a file in the folder.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">An artifact</span></p>
+<ul>
+<li>Stored in your Claude account</li>
+<li>Shared by a link</li>
+<li>The page loads JavaScript libraries from six sites only. A request from the page to any other site fails.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="label">An HTML file</span></p>
+<ul>
+<li>Stored in your folder</li>
+<li>Shared as a file, or hosted on GitHub Pages as in Assignment 1</li>
+<li>The page loads libraries from any site</li>
+</ul>
+</div></div>
+<div class="prompt-box">
+<p>Build the mortgage calculator as a single-page HTML app. Save the file in this folder.</p>
+</div>
+</section>
+<section id="pyodide" class="slide level2">
+<h2>Pyodide</h2>
+<ul>
+<li>Pyodide is Python compiled to WebAssembly. It runs in the browser.</li>
+<li>A page loads Pyodide in the same way as a JavaScript library. No Python installation and no server are needed.</li>
+<li>Many Python libraries run in Pyodide, for example numpy, pandas and SciPy. Some do not.</li>
+<li>The first load downloads the Python runtime, so the page takes a few seconds to start.</li>
+</ul>
+<div class="note">
+<p>Example: <a href="https://kerryback.com/refinery.html">kerryback.com/refinery.html</a>. SciPy solves a refinery blending problem, a linear program, in the browser.</p>
+</div>
+</section>
+<section id="what-a-single-page-app-cannot-do" class="slide level2">
+<h2>What a single-page app cannot do</h2>
+<ul>
+<li>Read or write files on your computer, except a file that you upload or download</li>
+<li>Keep a secret: anyone can view the source, so an API key or a password in the page is public</li>
+<li>Connect to a company database</li>
+<li>Run when the page is closed, for example a job scheduled for every Monday</li>
+<li>Share data between users: each browser keeps its own copy</li>
+</ul>
+<div class="note">
+<p>These tasks need a backend.</p>
+</div>
+</section></section>
+<section>
+<section id="apps-with-a-backend" class="title-slide slide level1 center">
+<h1>Apps with a backend</h1>
+<p>A Python program that answers requests from the browser.</p>
+</section>
+<section id="frontend-and-backend" class="slide level2">
+<h2>Frontend and backend</h2>
+<svg viewbox="0 0 1040 400" role="img" aria-label="The browser sends a GET request to the server and receives the HTML, CSS and JavaScript of the page. The browser sends a POST request to the server and receives the result." style="display:block;margin:0 auto;width:900px;max-width:100%" font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="fb-g" viewbox="0 0 10 8" refx="9" refy="4" markerwidth="9" markerheight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"></path>
+    </marker>
+    <marker id="fb-m" viewbox="0 0 10 8" refx="9" refy="4" markerwidth="9" markerheight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#12a88b"></path>
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="230" height="270" fill="#36393B"></rect>
+  <text x="135" y="148" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="2" fill="#ffffff">Browser</text>
+  <text x="135" y="180" text-anchor="middle" font-size="18" fill="#ffffff">the frontend</text>
+
+  <rect x="790" y="20" width="230" height="270" fill="#12a88b"></rect>
+  <text x="905" y="148" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="2" fill="#ffffff">Server</text>
+  <text x="905" y="180" text-anchor="middle" font-size="18" fill="#ffffff">the backend</text>
+
+  <path d="M260 70 H780" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#fb-g)"></path>
+  <path d="M780 120 H260" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#fb-m)"></path>
+  <path d="M260 200 H780" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#fb-g)"></path>
+  <path d="M780 250 H260" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#fb-m)"></path>
+
+  <g font-size="18" text-anchor="middle" fill="#36393B">
+    <text x="520" y="58"><tspan font-weight="700">GET</tspan>: you open the address of the app</text>
+    <text x="520" y="108" fill="#6b6e71">the HTML, CSS and JavaScript of the page</text>
+    <text x="520" y="188"><tspan font-weight="700">POST</tspan>: you click a button or submit a form</text>
+    <text x="520" y="238" fill="#6b6e71">the result</text>
+  </g>
+
+  <g font-size="18" fill="#36393B">
+    <text x="20" y="326" font-weight="700">Draws the page and collects the clicks.</text>
+    <text x="20" y="352" fill="#6b6e71">Runs HTML, CSS and JavaScript.</text>
+    <text x="1020" y="326" text-anchor="end" font-weight="700">Listens for requests and runs Python.</text>
+    <text x="1020" y="352" text-anchor="end" fill="#6b6e71">Holds the files, the API keys and the database connections.</text>
+  </g>
+</svg>
+<div class="note">
+<p>The server is a computer in the cloud, or it is your own computer.</p>
+</div>
+</section>
+<section id="the-files-of-an-app" class="slide level2 title-left">
+<h2>The files of an app</h2>
+<pre><code>app.py              the backend
+static/index.html   the frontend
+requirements.txt    the Python libraries</code></pre>
+<ul>
+<li>FastAPI is a Python library for backends. The code in <code>app.py</code> uses it.</li>
+<li>uvicorn is the program that starts the backend. The backend then listens for requests.</li>
+<li>The install prompt of deck 1 installed FastAPI and uvicorn.</li>
+</ul>
+</section>
+<section id="your-computer-as-the-server" class="slide level2">
+<h2>Your computer as the server</h2>
+<div class="cards cards-2">
+<div class="card">
+<p><span class="card-title">127.0.0.1</span></p>
+<p>The loopback address. A request to this address does not leave your computer. The name localhost means the same address.</p>
+</div>
+<div class="card card-dark">
+<p><span class="card-title">Ports</span></p>
+<p>A number from 0 to 65535. It tells the operating system which program gets the request. uvicorn uses port 8000 unless you give another port.</p>
+</div>
+</div>
+<div class="note">
+<p>The address of an app on your computer has both parts, for example <code>127.0.0.1:8000</code>.</p>
+</div>
+</section>
+<section id="try-it-a-fastapi-app" class="slide level2">
+<h2>Try it: a FastAPI app</h2>
+<div class="prompt-box">
+<p>Build the mortgage calculator as a FastAPI app. Do the calculations in Python in the backend. Send the inputs to the backend in a POST request. Start the app and open it in the preview.</p>
+</div>
+<div class="steps">
+<ol type="1">
+<li>Enter the prompt in a Local session in the Code tab.</li>
+<li>Claude writes the files, starts the server, and opens the app in the Browser pane.</li>
+<li>Change an input in the app.</li>
+<li>Ask Claude to show the log of the server.</li>
+</ol>
+</div>
+<div class="note">
+<p>The log has a line for each request: a GET for the page and a POST for each calculation.</p>
+</div>
+</section>
+<section id="the-browser-pane" class="slide level2 title-left">
+<h2>The Browser pane</h2>
+<ul>
+<li>If the pane does not open, click <span class="accent">Open</span> on the card of the server in the chat.</li>
+<li>Claude uses the app in the pane to check its changes. It clicks, fills in forms and takes screenshots.</li>
+<li>Claude saves the command that starts the server in a file named <code>launch.json</code>, in the <code>.claude</code> folder of the project.</li>
+<li>To stop the server, open the <span class="accent">Dev servers</span> menu in the header of the pane.</li>
+</ul>
+</section>
+<section id="try-it-reading-and-writing-files" class="slide level2">
+<h2>Try it: reading and writing files</h2>
+<p>Open the Northwind folder of deck 1 in a Local session in the Code tab.</p>
+<div class="prompt-box">
+<p>Build a FastAPI app in this folder. It reads the five Northwind workbooks from the folder. The page has a dropdown for the country and a bar chart of revenue by product category for that country. Add a button that saves the table for that country as an Excel file in the folder.</p>
+</div>
+<div class="note">
+<p>There is no upload. The backend reads the workbooks from the folder and writes the new file to the folder.</p>
+</div>
+</section>
+<section id="starting-the-app-yourself" class="slide level2">
+<h2>Starting the app yourself</h2>
+<div class="steps">
+<ol type="1">
+<li>Open a terminal in the folder of the app.</li>
+<li>Enter the command below.</li>
+<li>Open <code>127.0.0.1:8000</code> in a browser.</li>
+<li>To stop the server, press Ctrl+C in the terminal.</li>
+</ol>
+</div>
+<pre><code>python -m uvicorn app:app --port 8000</code></pre>
+<div class="note">
+<p>On a Mac, use <code>python3</code>. The first <code>app</code> is the file <code>app.py</code>. The second <code>app</code> is the FastAPI object in the file. A colleague who has Python can run the app in the same way from a copy of the folder.</p>
+</div>
+</section>
+<section id="two-kinds-of-app" class="slide level2">
+<h2>Two kinds of app</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 36%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Single-page HTML app</th>
+<th>App with a backend</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Files</td>
+<td>One HTML file</td>
+<td>Python files and HTML files</td>
+</tr>
+<tr class="even">
+<td>The code runs</td>
+<td>In the browser</td>
+<td>In the browser and on the server</td>
+</tr>
+<tr class="odd">
+<td>To run it</td>
+<td>Double-click the file</td>
+<td>Start the server, then open the address</td>
+</tr>
+<tr class="even">
+<td>Files on the computer</td>
+<td>Only a file that the user uploads</td>
+<td>The backend reads and writes them</td>
+</tr>
+<tr class="odd">
+<td>API keys and passwords</td>
+<td>Visible in the page source</td>
+<td>Kept on the server</td>
+</tr>
+<tr class="even">
+<td>To share it</td>
+<td>Send the file, or share an artifact</td>
+<td>Send the folder to a person who has Python</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="replit-and-lovable" class="slide level2 compare">
+<h2>Replit and Lovable</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">Replit</span></p>
+<p><a href="https://replit.com">replit.com</a></p>
+<p>A coding environment in the browser. Its agent builds a full app from a prompt and hosts it at a public URL.</p>
+</div><div class="column" style="width:50%;">
+<p><span class="label">Lovable</span></p>
+<p><a href="https://lovable.dev">lovable.dev</a></p>
+<p>An app builder you chat with. It writes the web app, adds a database and logins, and publishes it.</p>
+</div></div>
+<div class="note">
+<p>Both have free tiers, with limited credits.</p>
+</div>
+</section>
+<section id="exercise-an-app-for-your-work" class="slide level2">
+<h2>Exercise: an app for your work</h2>
+<div class="steps">
+<ol type="1">
+<li>Think of a task that you repeat with the same steps each time.</li>
+<li>Ask Claude to create hypothetical data for the task.</li>
+<li>Decide which kind of app the task needs. Use the list of what a single-page app cannot do.</li>
+<li>Describe the app to Claude: the inputs, the buttons and the outputs.</li>
+<li>Use the app, and tell Claude what to change.</li>
+<li>Check three outputs of the app against a calculation in Excel.</li>
+</ol>
+</div>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>MGMT 675</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        maxScale: 5,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

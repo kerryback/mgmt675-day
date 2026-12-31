@@ -262,6 +262,25 @@ Claude can write code that downloads a file or calls an API. The result depends 
 :::
 ::::
 
+# Regression
+
+Changes in fuel prices on changes in the price of crude oil.
+
+## Exercise: crude oil and fuel prices
+
+When the price of a barrel of crude oil changes by 1 dollar, by how much does the price of a barrel of fuel change?
+
+| | Price |
+|---|---|
+| Crude oil | West Texas Intermediate, spot |
+| Retail gasoline | US average, regular |
+| Wholesale gasoline | New York Harbor, regular, spot |
+| Wholesale heating oil | New York Harbor, No. 2, spot |
+
+::: {.note}
+Use monthly data from FRED, 1995 to date. Regress the change in each fuel price on the change in the crude price, with every price in dollars per barrel. A barrel is 42 gallons.
+:::
+
 # Checking the numbers
 
 Revenue by country, computed a second way.

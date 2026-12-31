@@ -4,8 +4,15 @@ project:
   render:
     - syllabus.qmd
     - slides/1_intro.qmd
-    - slides/2_skills.qmd
+    - slides/2_customize.qmd
+    - slides/3_judgment.qmd
     - slides/4_data.qmd
+    - slides/5_apps.qmd
+    - slides/6_optimization.qmd
+    - slides/7_apps2.qmd
+    - slides/8_skills.qmd
+    - slides/9_agents.qmd
+    - slides/11_open-weights.qmd
     - slides/week3.qmd
     - slides/week4.qmd
     - slides/week5.qmd

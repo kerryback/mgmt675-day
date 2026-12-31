@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <meta name="author" content="Prof Kerry Back">
+  <title>6. Optimization</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-ba1a68ee182bad7f7801db67a2f5e512.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">6. Optimization</h1>
+  <p class="subtitle">MGMT 675 - Spring 2027</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof Kerry Back 
+</div>
+        <p class="quarto-title-affiliation">
+            Jones Graduate School of Business
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="the-three-parts-of-an-optimization-problem" class="slide level2">
+<h2>The three parts of an optimization problem</h2>
+<div class="cards cards-3">
+<div class="card">
+<p><span class="card-title">Decisions</span></p>
+<p>What you choose: the dollars for each ad channel, the projects to fund, the person on each shift</p>
+</div>
+<div class="card card-dark">
+<p><span class="card-title">Objective</span></p>
+<p>The one number to make as large or as small as possible: orders, NPV, cost</p>
+</div>
+<div class="card">
+<p><span class="card-title">Constraints</span></p>
+<p>The rules that a plan must satisfy: a budget, a capacity, a contract, the hours a person can work</p>
+</div>
+</div>
+<div class="note">
+<p>A plan is one choice for every decision.</p>
+</div>
+</section>
+<section id="examples-by-function" class="slide level2">
+<h2>Examples by function</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 26%">
+<col style="width: 24%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Decisions</th>
+<th>Objective</th>
+<th>Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Marketing</td>
+<td>Dollars for each ad channel</td>
+<td>The most orders</td>
+<td>A budget, a maximum and a minimum for a channel</td>
+</tr>
+<tr class="even">
+<td>Finance</td>
+<td>Which projects to fund</td>
+<td>The largest total NPV</td>
+<td>A capital budget, projects that exclude or need each other</td>
+</tr>
+<tr class="odd">
+<td>Operations</td>
+<td>Who works each shift</td>
+<td>The fewest penalty points</td>
+<td>The people needed on each shift, availability</td>
+</tr>
+<tr class="even">
+<td>Pricing</td>
+<td>The price of each product</td>
+<td>The largest profit</td>
+<td>Capacity, a lowest price</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="claude-and-the-solver" class="slide level2 compare">
+<h2>Claude and the solver</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">Claude</span></p>
+<ul>
+<li>Reads your description of the problem</li>
+<li>Chooses a method</li>
+<li>Writes Python code that states the decisions, the objective and the constraints</li>
+<li>Runs the code and reports the plan</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="label">The solver</span></p>
+<ul>
+<li>A program that searches for the best plan</li>
+<li>The code that Claude writes calls it</li>
+<li>Examples: HiGHS, which is part of SciPy, and OR-Tools from Google</li>
+<li>It returns a plan and a status</li>
+</ul>
+</div></div>
+<div class="note">
+<p>The language model does not search for the plan.</p>
+</div>
+</section>
+<section>
+<section id="a-problem-with-two-decisions" class="title-slide slide level1 center">
+<h1>A problem with two decisions</h1>
+<p>An ad budget for search and social.</p>
+</section>
+<section id="the-ad-budget" class="slide level2">
+<h2>The ad budget</h2>
+<p>A company buys search ads and social ads. The decisions are the dollars for each channel next month.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Search</th>
+<th>Social</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dollars last month</td>
+<td>$60,000</td>
+<td>$40,000</td>
+</tr>
+<tr class="even">
+<td>Orders last month</td>
+<td>540</td>
+<td>280</td>
+</tr>
+<tr class="odd">
+<td>Orders for each $1,000</td>
+<td>9</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Objective: the most orders</li>
+<li>Constraints: the total is at most $100,000, search is at most $70,000, and social is at least $20,000</li>
+<li>Assumption: each $1,000 next month produces 9 orders in search and 7 orders in social</li>
+</ul>
+</section>
+<section id="random-plans" class="slide level2">
+<h2>1,500 random plans</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p><img data-src="images/ad-linear.png" height="490"></p>
+</div><div class="column" style="width:46%;">
+<ul>
+<li>Each mark is one plan: the dollars for search and the dollars for social.</li>
+<li>A <span class="accent">feasible</span> plan satisfies every constraint. An <span class="accent">infeasible</span> plan breaks one or more.</li>
+<li>The best plan is at a corner: $70,000 for search and $30,000 for social.</li>
+<li>A constraint is <span class="accent">binding</span> if the best plan meets it exactly. The budget and the search maximum are binding. The social minimum is not.</li>
+</ul>
+</div></div>
+</section>
+<section id="try-it-the-ad-budget" class="slide level2">
+<h2>Try it: the ad budget</h2>
+<div class="prompt-box">
+<p>We buy search ads and social ads. Each $1,000 of search ads produces 9 orders. Each $1,000 of social ads produces 7 orders. Next month the total budget is $100,000, search is at most $70,000, and social is at least $20,000. Find the plan with the most orders.</p>
+</div>
+<div class="prompt-box">
+<p>Draw 1,500 random plans on a chart of search dollars against social dollars. Mark each plan as feasible or infeasible. Color the feasible plans by orders, and mark the best plan.</p>
+</div>
+<div class="note">
+<p>The best plan has 840 orders. No random plan has more.</p>
+</div>
+<aside class="notes">
+<p>Linear model: search $70,000, social $30,000, 840 orders. The script instructor/optimization/build.py makes the data files and the two pictures and prints every answer in this deck.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="classes-of-problems" class="title-slide slide level1 center">
+<h1>Classes of problems</h1>
+<p>Four classes, and what the solver can promise for each.</p>
+</section>
+<section id="four-classes" class="slide level2">
+<h2>Four classes</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>The decisions</th>
+<th>Examples</th>
+<th>What the solver can promise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear</td>
+<td>Any amounts. Each unit has the same effect.</td>
+<td>Ad budget, product mix, blending</td>
+<td>The best plan, proven, in seconds</td>
+</tr>
+<tr class="even">
+<td>Yes/no</td>
+<td>Choose it or not. Whole numbers.</td>
+<td>Projects to fund, staff schedule, sites to open</td>
+<td>The best plan, proven, if the search finishes. If not, the best plan found and a bound.</td>
+</tr>
+<tr class="odd">
+<td>Curved</td>
+<td>Any amounts. The effect of a unit changes with the amount.</td>
+<td>A price, an ad budget with diminishing returns, a portfolio</td>
+<td>A plan that no small change improves. Another starting point can give another plan.</td>
+</tr>
+<tr class="even">
+<td>Order</td>
+<td>A sequence of visits or tasks</td>
+<td>Delivery routes, a production sequence</td>
+<td>A good plan, with no proof for a large problem</td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<p>The names that Claude uses: linear program, integer program, nonlinear program, routing and sequencing.</p>
+</div>
+</section>
+<section id="curved-diminishing-returns" class="slide level2">
+<h2>Curved: diminishing returns</h2>
+<p>Orders from each channel at four levels of dollars:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dollars in the channel</th>
+<th>Search orders</th>
+<th>Social orders</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$25,000</td>
+<td>323</td>
+<td>189</td>
+</tr>
+<tr class="even">
+<td>$50,000</td>
+<td>496</td>
+<td>333</td>
+</tr>
+<tr class="odd">
+<td>$75,000</td>
+<td>589</td>
+<td>441</td>
+</tr>
+<tr class="even">
+<td>$100,000</td>
+<td>638</td>
+<td>523</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The first $25,000 of search buys 323 orders. The fourth $25,000 buys 49.</li>
+<li>These curves give last month’s orders: 540 from $60,000 of search and 280 from $40,000 of social.</li>
+<li>The 9 orders for each $1,000 of search is the average over $60,000.</li>
+</ul>
+</section>
+<section id="with-diminishing-returns" class="slide level2">
+<h2>With diminishing returns</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p><img data-src="images/ad-curved.png" height="490"></p>
+</div><div class="column" style="width:46%;">
+<ul>
+<li>The constraints are the same, so the same plans are feasible.</li>
+<li>The best plan is $50,000 for each channel: 829 orders. It is not at a corner.</li>
+<li>Last month’s plan produced 820 orders.</li>
+<li>The linear model predicts 840 orders for its plan. With diminishing returns, that plan produces 796.</li>
+</ul>
+</div></div>
+<aside class="notes">
+<p>The curves: search orders = 695.1 × (1 − exp(−dollars / 40,000)), social orders = 780.3 × (1 − exp(−dollars / 90,000)). SciPy reaches $50,020 and $49,980, 828.6 orders, from each of three starting points.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="yesno-which-projects-to-fund" class="slide level2 shrink">
+<h2>Yes/no: which projects to fund</h2>
+<p>A grocery chain has $50 million of capital and 12 proposed projects. Cost and NPV are in millions of dollars.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 64%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Cost</th>
+<th>NPV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>New distribution center</td>
+<td>20</td>
+<td>8.0</td>
+</tr>
+<tr class="even">
+<td>Warehouse automation</td>
+<td>10</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<td>Inventory system, vendor A</td>
+<td>13</td>
+<td>7.5</td>
+</tr>
+<tr class="even">
+<td>Inventory system, vendor B</td>
+<td>6</td>
+<td>3.9</td>
+</tr>
+<tr class="odd">
+<td>Online ordering</td>
+<td>6</td>
+<td>5.4</td>
+</tr>
+<tr class="even">
+<td>Store remodels</td>
+<td>12</td>
+<td>5.4</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:50%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 64%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Cost</th>
+<th>NPV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rooftop solar</td>
+<td>7</td>
+<td>2.8</td>
+</tr>
+<tr class="even">
+<td>Truck fleet replacement</td>
+<td>12</td>
+<td>5.0</td>
+</tr>
+<tr class="odd">
+<td>Private-label line</td>
+<td>8</td>
+<td>4.4</td>
+</tr>
+<tr class="even">
+<td>Loyalty app</td>
+<td>4</td>
+<td>2.4</td>
+</tr>
+<tr class="odd">
+<td>Central kitchen</td>
+<td>13</td>
+<td>6.0</td>
+</tr>
+<tr class="even">
+<td>Self-checkout</td>
+<td>6</td>
+<td>2.7</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<ul>
+<li>Fund at most one of the two inventory systems.</li>
+<li>Online ordering can be funded only if warehouse automation is funded.</li>
+<li>There are 4,096 sets of projects.</li>
+</ul>
+</section></section>
+<section>
+<section id="solving-with-claude" class="title-slide slide level1 center">
+<h1>Solving with Claude</h1>
+<p>Plan, solve, check, build.</p>
+</section>
+<section id="four-steps" class="slide level2">
+<h2>Four steps</h2>
+<div class="step-flow">
+<div class="step-card">
+<p><span class="step-title">Plan</span></p>
+<p><span class="step-desc">Describe the problem. Ask which class it is and which method fits.</span></p>
+</div>
+<div class="step-card">
+<p><span class="step-title">Solve</span></p>
+<p><span class="step-desc">Claude writes the code, runs the solver and reports the plan.</span></p>
+</div>
+<div class="step-card">
+<p><span class="step-title">Check</span></p>
+<p><span class="step-desc">Is the plan feasible? Is the objective correct? Is there a better plan?</span></p>
+</div>
+<div class="step-card">
+<p><span class="step-title">Build</span></p>
+<p><span class="step-desc">Put the checked code in an app.</span></p>
+</div>
+</div>
+</section>
+<section id="ask-for-the-method-first" class="slide level2">
+<h2>Ask for the method first</h2>
+<div class="prompt-box">
+<p>Do not solve the problem yet. What class of optimization problem is this? What methods can solve it? Which method do you recommend, and what can that method promise about its result?</p>
+</div>
+<ul>
+<li>The answer states the decisions, the objective and the constraints as Claude understood them. Compare them with what you meant.</li>
+<li>The promise of the method tells you which checks the plan needs.</li>
+</ul>
+</section>
+<section id="try-it-which-projects-to-fund" class="slide level2">
+<h2>Try it: which projects to fund</h2>
+<p>Put <a href="../files/projects.xlsx">projects.xlsx</a> in a folder and open the folder in the Code tab.</p>
+<div class="prompt-box">
+<p>Read projects.xlsx. The rules sheet has the constraints. I want the set of projects with the largest total NPV. Do not solve the problem yet. What class of optimization problem is this? What methods can solve it? Which method do you recommend, and what can that method promise about its result?</p>
+</div>
+<div class="prompt-box">
+<p>Solve the problem with the method you recommend. Show the projects funded, the total cost, the total NPV, and the status that the solver returned.</p>
+</div>
+<aside class="notes">
+<p>Best set: warehouse automation, inventory system A, online ordering, private-label line, central kitchen. Cost 50, NPV 26.3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="checking-the-answer" class="title-slide slide level1 center">
+<h1>Checking the answer</h1>
+<p>Three questions about a plan.</p>
+</section>
+<section id="three-questions" class="slide level2">
+<h2>Three questions</h2>
+<div class="cards cards-3">
+<div class="card">
+<p><span class="card-title">Is the plan correct?</span></p>
+<p>The plan satisfies every constraint, and the objective is computed correctly from the data.</p>
+</div>
+<div class="card card-dark">
+<p><span class="card-title">Is there a better plan?</span></p>
+<p>No feasible plan has a better objective.</p>
+</div>
+<div class="card">
+<p><span class="card-title">Is it the right problem?</span></p>
+<p>The decisions, the objective and the constraints in the code are those of the real decision.</p>
+</div>
+</div>
+</section>
+<section id="an-independent-check" class="slide level2 title-left">
+<h2>An independent check</h2>
+<div class="steps">
+<ol type="1">
+<li>Ask Claude to write a second program, the check. Its input is a plan. It does not call the solver or use the code of the solution.</li>
+<li>The check computes the objective from the data and tests each constraint.</li>
+<li>Run the check on a plan whose numbers you know, for example last month’s ad plan with 820 orders.</li>
+<li>Run the check on the plan from the solver.</li>
+<li>Compute one number yourself in Excel and compare.</li>
+</ol>
+</div>
+</section>
+<section id="is-there-a-better-plan" class="slide level2">
+<h2>Is there a better plan?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 20%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidence</th>
+<th>Classes</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The solver returns the status “optimal”</td>
+<td>Linear, yes/no</td>
+<td>No feasible plan is better, for the problem as coded</td>
+</tr>
+<tr class="even">
+<td>The objective of every combination</td>
+<td>A small yes/no problem</td>
+<td>The best plan, without a solver</td>
+</tr>
+<tr class="odd">
+<td>A second method or a second solver</td>
+<td>All</td>
+<td>Two methods reach the same objective</td>
+</tr>
+<tr class="even">
+<td>Several starting points</td>
+<td>Curved</td>
+<td>Each start reaches the same plan</td>
+</tr>
+<tr class="odd">
+<td>A simple rule, last period’s plan, random feasible plans</td>
+<td>All</td>
+<td>The plan is better than these. It does not show that the plan is the best.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-status-from-the-solver" class="slide level2">
+<h2>The status from the solver</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 50%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Status</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Optimal</td>
+<td>The solver proved that no feasible plan is better.</td>
+<td>Do the other checks.</td>
+</tr>
+<tr class="even">
+<td>Time limit</td>
+<td>The solver stopped before a proof. It reports the best plan found and a gap.</td>
+<td>Give it more time, or accept the gap.</td>
+</tr>
+<tr class="odd">
+<td>Infeasible</td>
+<td>No plan satisfies every constraint.</td>
+<td>Find the constraints that conflict.</td>
+</tr>
+<tr class="even">
+<td>Unbounded</td>
+<td>The objective can increase without limit.</td>
+<td>Look for a missing constraint.</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>The gap is the largest amount by which a better plan could beat the plan found.</p>
+</div>
+</section>
+<section id="projects-three-ways-to-choose" class="slide level2">
+<h2>Projects: three ways to choose</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 50%">
+<col style="width: 9%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Projects funded</th>
+<th>Cost</th>
+<th>NPV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rank by NPV and fund down the list</td>
+<td>New distribution center, inventory system A, central kitchen, loyalty app</td>
+<td>50</td>
+<td>23.9</td>
+</tr>
+<tr class="even">
+<td>Rank by NPV per dollar and fund down the list</td>
+<td>Inventory system B, loyalty app, private-label line, central kitchen, store remodels, self-checkout</td>
+<td>49</td>
+<td>24.8</td>
+</tr>
+<tr class="odd">
+<td>The solver</td>
+<td>Warehouse automation, online ordering, inventory system A, private-label line, central kitchen</td>
+<td>50</td>
+<td>26.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Of the 4,096 sets, 888 are feasible. The best has an NPV of $26.3 million and the second best $25.8 million.</li>
+<li>Warehouse automation has the lowest NPV per dollar of the 12 projects. Online ordering has the highest, and it needs warehouse automation.</li>
+</ul>
+</section>
+<section id="changes-with-a-known-direction" class="slide level2">
+<h2>Changes with a known direction</h2>
+<p>Change one input, solve again, and compare the objectives.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 36%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Example</th>
+<th>The objective</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Loosen a constraint</td>
+<td>A budget of $55 million</td>
+<td>Cannot get worse</td>
+</tr>
+<tr class="even">
+<td>Tighten a constraint</td>
+<td>A budget of $45 million</td>
+<td>Cannot get better</td>
+</tr>
+<tr class="odd">
+<td>Add a choice</td>
+<td>A 13th project</td>
+<td>Cannot get worse</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>A change in the wrong direction means an error in the code, or a solver that stopped before a proof.</p>
+</div>
+</section>
+<section id="is-it-the-right-problem" class="slide level2 title-left">
+<h2>Is it the right problem?</h2>
+<ul>
+<li>The solver does anything that the constraints do not forbid.</li>
+<li>A missing constraint shows in the plan. Examples: the whole budget in one channel, or one person on every closing shift.</li>
+<li>A wrong assumption shows in the result. The linear ad model moved $10,000 from social to search and predicted 840 orders. With diminishing returns, the plan produces 796.</li>
+<li>Show the plan to a person who does the job. Add the constraint that the person names, and solve again.</li>
+</ul>
+</section>
+<section id="try-it-check-the-projects" class="slide level2">
+<h2>Try it: check the projects</h2>
+<div class="prompt-box">
+<p>Write a separate check. Its input is a list of funded projects. It reads projects.xlsx, tests each rule, and computes the total cost and the total NPV. It does not use the solver or the code of the solution. Run the check on your plan.</p>
+</div>
+<div class="prompt-box">
+<p>Compute the NPV of every one of the 4,096 sets of projects. How many sets are feasible? Show the five best.</p>
+</div>
+<div class="prompt-box">
+<p>Raise the budget to $55 million and solve again. Then solve with $45 million.</p>
+</div>
+<aside class="notes">
+<p>888 of the 4,096 sets are feasible. The five best NPVs: 26.3, 25.8, 25.7, 25.7, 25.5. Budget $55 million: NPV 28.7, cost 54, the same set plus the loyalty app. Budget $45 million: NPV 23.7.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="soft-constraints" class="title-slide slide level1 center">
+<h1>Soft constraints</h1>
+<p>A staff schedule.</p>
+</section>
+<section id="hard-and-soft-constraints" class="slide level2 compare">
+<h2>Hard and soft constraints</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="label">Hard</span></p>
+<ul>
+<li>A plan that breaks a hard constraint is infeasible.</li>
+<li>Each shift has the people it needs.</li>
+<li>Nobody works a shift marked unavailable.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="label">Soft</span></p>
+<ul>
+<li>A plan can break a soft constraint. Each break costs penalty points.</li>
+<li>A person asked for the shift off.</li>
+<li>A person closes and then opens the next day.</li>
+</ul>
+</div></div>
+<div class="note">
+<p>The objective is the fewest total penalty points.</p>
+</div>
+</section>
+<section id="the-staff-schedule" class="slide level2">
+<h2>The staff schedule</h2>
+<p>A store has an opening shift and a closing shift on each of seven days.</p>
+<div class="stats">
+<div class="stat">
+<p><span class="stat-value">8</span> <span class="stat-label">employees: four with a target of 5 shifts, four with a target of 3</span></p>
+</div>
+<div class="stat">
+<p><span class="stat-value">14</span> <span class="stat-label">shifts: 2 people on a weekday shift, 3 on a weekend shift</span></p>
+</div>
+<div class="stat">
+<p><span class="stat-value">32</span> <span class="stat-label">assignments of a person to a shift</span></p>
+</div>
+<div class="stat">
+<p><span class="stat-value">25</span> <span class="stat-label">shifts that a person asked to have off</span></p>
+</div>
+</div>
+<div class="note">
+<p>The data are in <a href="../files/staff-schedule.xlsx">staff-schedule.xlsx</a>: the sheets staff, needs, availability and rules.</p>
+</div>
+</section>
+<section id="the-rules-of-the-schedule" class="slide level2 compare">
+<h2>The rules of the schedule</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><span class="label">Hard constraints</span></p>
+<ul>
+<li>Each shift has exactly the people it needs.</li>
+<li>A person works at most one shift a day.</li>
+<li>A person works at most 5 shifts in the week.</li>
+<li>A person does not work a shift marked unavailable.</li>
+</ul>
+</div><div class="column" style="width:60%;">
+<p><span class="label">Soft constraints</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 66%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>A break of the constraint</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A person works a shift that the person asked to have off</td>
+<td>3 for each shift</td>
+</tr>
+<tr class="even">
+<td>A person closes and then opens the next day</td>
+<td>2 each time</td>
+</tr>
+<tr class="odd">
+<td>A person works on both Saturday and Sunday</td>
+<td>2 for each person</td>
+</tr>
+<tr class="even">
+<td>A person’s shifts differ from the person’s target</td>
+<td>2 for each shift</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section id="three-values-for-one-penalty" class="slide level2">
+<h2>Three values for one penalty</h2>
+<p>The best schedule at three values of the points for a refused request. The other points are the same.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 52%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Points for a refused request</th>
+<th>1</th>
+<th>3</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Requests refused</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Times a person closes and then opens</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>People who work both weekend days</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Shifts above or below a target</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The solver does not choose the points. The points are judgment calls.</li>
+<li>If you do not give the points, Claude chooses them.</li>
+<li>A check with a known direction: raise the points of one soft constraint and solve again. The number of breaks of that constraint cannot increase.</li>
+</ul>
+<aside class="notes">
+<p>Total points: 10, 13 and 16. At each of the three values, the counts in the table are the only counts that reach the best total. Several schedules have these counts, so two students can have different schedules with the same total.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="optimization-apps" class="title-slide slide level1 center">
+<h1>Optimization apps</h1>
+<p>Inputs, a Solve button, the plan and the checks.</p>
+</section>
+<section id="what-an-optimization-app-shows" class="slide level2">
+<h2>What an optimization app shows</h2>
+<div class="cards cards-6">
+<div class="card">
+<p><span class="card-title">Inputs</span></p>
+<p>Every number of the problem, in a table that the user can edit</p>
+</div>
+<div class="card card-dark">
+<p><span class="card-title">Plan</span></p>
+<p>The decisions and the objective</p>
+</div>
+<div class="card">
+<p><span class="card-title">Constraints</span></p>
+<p>For each constraint: the amount used, the limit, and whether it is binding</p>
+</div>
+<div class="card card-dark">
+<p><span class="card-title">Status</span></p>
+<p>Optimal, time limit, or infeasible</p>
+</div>
+<div class="card">
+<p><span class="card-title">Check</span></p>
+<p>The result of the independent check, which runs after each solve</p>
+</div>
+<div class="card card-dark">
+<p><span class="card-title">Comparison</span></p>
+<p>The objective of a simple rule or of the current plan</p>
+</div>
+</div>
+</section>
+<section id="try-it-an-ad-budget-app" class="slide level2 shrink">
+<h2>Try it: an ad budget app</h2>
+<div class="prompt-box">
+<p>Build a single-page HTML app that finds the ad budget with the most orders. The user edits a table of channels: the name, the orders for each $1,000, and the minimum and maximum dollars. The user also enters the total budget. A Solve button finds the best plan. Do the optimization in Python with Pyodide and SciPy. Show the dollars for each channel, the total orders, the constraints that are binding, and the status from the solver. Run an independent check on each result and show it on the page. If there are two channels, draw 1,500 random plans on a chart, feasible and infeasible, and mark the best plan. Start with search and social: 9 and 7 orders for each $1,000, a budget of $100,000, search at most $70,000, social at least $20,000. Save the file in this folder.</p>
+</div>
+<div class="note">
+<p>With the starting inputs the app shows 840 orders. Add a third channel, and then set the budget to $10,000.</p>
+</div>
+<aside class="notes">
+<p>Tested December 31, 2026. A subagent in Claude Code received the prompt word for word and tested the page in headless Chrome. It loaded Pyodide 0.27.2 and called scipy.optimize.linprog. Starting inputs: $70,000 and $30,000, 840 orders, budget and search maximum binding, status optimal. Budget $10,000: status infeasible. A third channel with 8 orders for each $1,000 and a maximum of $25,000: $70,000, $20,000 and $10,000, 850 orders.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="try-it-a-project-selection-app" class="slide level2 shrink">
+<h2>Try it: a project selection app</h2>
+<div class="prompt-box">
+<p>Build a single-page HTML app that chooses the projects to fund. The user uploads a workbook with the layout of projects.xlsx and can edit the table on the page. The user enters the budget, the pairs of projects that exclude each other, and the pairs in which one project needs the other. A Solve button finds the set with the largest total NPV. Do the optimization in Python with Pyodide and SciPy. Show the projects funded, the total cost, the total NPV and the status from the solver. When there are 20 projects or fewer, check the result against the NPV of every combination. Show the plan from a ranking by NPV per dollar next to the best plan. Save the file in this folder.</p>
+</div>
+<div class="note">
+<p>With projects.xlsx and its two rules the app shows an NPV of $26.3 million.</p>
+</div>
+<aside class="notes">
+<p>Tested December 31, 2026, same setup. The page called scipy.optimize.milp and read the workbook with SheetJS. Budget 50 with the two rules: NPV 26.3, cost 50, status optimal, 888 of 4,096 combinations feasible, and the ranking plan has NPV 24.8. Budget 55: NPV 28.7. The page did not read the rules sheet. The tester entered the budget and the two pairs.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="try-it-a-staff-schedule-app" class="slide level2 shrink">
+<h2>Try it: a staff schedule app</h2>
+<p>Put <a href="../files/staff-schedule.xlsx">staff-schedule.xlsx</a> in a folder and open the folder in a Local session in the Code tab.</p>
+<div class="prompt-box">
+<p>Build a FastAPI app in this folder. The backend reads staff-schedule.xlsx from the folder. The page shows the four soft constraints with a box for the points of each one, and a Solve button. The backend finds the schedule with the fewest total penalty points. The page shows the schedule as a grid of people and shifts, the number of breaks and the points for each soft constraint, the status from the solver, and the result of an independent check of the hard and soft constraints. Add a button that saves the schedule as an Excel file in the folder. Start the app and open it in the preview.</p>
+</div>
+<div class="note">
+<p>The backend reads the workbook, writes the schedule to the folder, and can use any Python solver. With the points in the workbook the best schedule has 13 points.</p>
+</div>
+<aside class="notes">
+<p>Tested December 31, 2026, same setup. The backend used OR-Tools CP-SAT, and each solve took less than 0.1 second with status optimal. Points from the workbook: 13 total, with 1 refused request, 1 close then open, 4 people on both weekend days and 0 shifts off target. Points of 1 for a refused request: 10 total. Points of 8: 16 total. OR-Tools was installed on the test computer. The install prompt of deck 1 installs SciPy and not OR-Tools, so Claude installs OR-Tools or uses scipy.optimize.milp.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="check-the-app" class="slide level2 title-left">
+<h2>Check the app</h2>
+<div class="steps">
+<ol type="1">
+<li>Enter a case whose answer you know: 840 orders, $26.3 million, 13 points.</li>
+<li>Change one input in a known direction and solve again.</li>
+<li>Enter inputs that have no feasible plan. The app must report that no plan exists.</li>
+<li>Read the result of the independent check after each solve.</li>
+<li>Give the app to a person who does the job.</li>
+</ol>
+</div>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>MGMT 675</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        maxScale: 5,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

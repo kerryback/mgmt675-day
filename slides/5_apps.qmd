@@ -1,0 +1,380 @@
+---
+title: '5\. Apps'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+## Vibe coding {.pull}
+
+> There's a new kind of coding I call "vibe coding", where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.
+
+[Andrej Karpathy, February 2025]{.eyebrow}
+
+## Building and running {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Building]{.label}
+
+- You say what the app should do
+- AI writes the code
+- You run the app and say what to change
+:::
+
+::: {.column width="50%"}
+[Running]{.label}
+
+- AI is used only to build the app
+- The finished app runs without AI
+- It does the same thing every time
+:::
+::::
+
+## An app or a skill {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[A skill]{.label}
+
+- Claude reads the instructions and does the task
+- You can ask follow-up questions
+- Each run uses Claude
+:::
+
+::: {.column width="50%"}
+[An app]{.label}
+
+- The code does the task
+- The user has only the inputs, buttons and menus of the app
+- A person without Claude can use it
+:::
+::::
+
+::: {.note}
+A skill and an app can work together: the skill tells Claude to start the app.
+:::
+
+# Single-page HTML apps
+
+One file that a browser runs.
+
+## HTML, CSS, and JavaScript
+
+::: {.cards .cards-3}
+::: {.card}
+[HTML]{.card-title}
+
+Content and structure: headings, paragraphs, tables, buttons and forms
+:::
+
+::: {.card .card-dark}
+[CSS]{.card-title}
+
+Appearance: colors, fonts, spacing and layout
+:::
+
+::: {.card}
+[JavaScript]{.card-title}
+
+Behavior: responds to clicks, does calculations, draws charts
+:::
+:::
+
+::: {.note}
+Every browser runs these three languages. To see them, right-click a web page and select [View Page Source]{.accent}.
+:::
+
+## A single-page HTML app {.title-left}
+
+- One `.html` file holds the HTML, the CSS and the JavaScript.
+- Double-click the file in File Explorer (Finder on a Mac). It opens in your browser.
+- The JavaScript does the calculations in the browser. There is no server and nothing to install.
+- To share the app, send the file.
+
+## Artifacts {.title-left}
+
+- An artifact is a web page that Claude publishes at a private address on claude.ai.
+- Ask for an artifact in a chat, in the Claude tab or in the Code tab.
+- To see your artifacts, click [Artifacts]{.accent} in the sidebar. The address is claude.ai/artifacts.
+- An artifact is private to you until you share it.
+
+## Try it: a mortgage calculator
+
+::: {.prompt-box}
+Create an artifact: a mortgage calculator. Inputs are the loan amount, the annual interest rate, and the term in years. Show the monthly payment, the total interest, and a chart of the amount going to principal and the amount going to interest each month.
+:::
+
+::: {.note}
+To check the app, enter a loan of $300,000 at 6% for 30 years. The monthly payment is $1,798.65.
+:::
+
+## Try it: an app that takes files
+
+::: {.prompt-box}
+Create an artifact that allows the user to upload the five Northwind workbooks and produces a bar chart of the top ten countries by revenue.
+:::
+
+::: {.note}
+The workbooks are in [northwind.zip](../files/northwind.zip), from deck 1. Compare the chart with your answer from deck 1.
+:::
+
+## Sharing an artifact {.title-left}
+
+::: {.steps}
+1. Open the artifact and click [Share]{.accent}.
+2. Add people from the organization. Choose an access level for each person: Viewer, Commenter or Editor.
+3. Or open the menu that reads [Only you]{.accent}, and choose everyone in the organization.
+4. Copy the link and send it.
+:::
+
+::: {.note}
+A person in the organization signs in to claude.ai to open the artifact. A link that anyone can open is available only if an owner of the organization turns on external sharing.
+:::
+
+## An artifact or a file {.compare}
+
+In the Code tab, Claude can publish the page as an artifact or save it as a file in the folder.
+
+:::: {.columns}
+::: {.column width="50%"}
+[An artifact]{.label}
+
+- Stored in your Claude account
+- Shared by a link
+- The page loads JavaScript libraries from six sites only. A request from the page to any other site fails.
+:::
+
+::: {.column width="50%"}
+[An HTML file]{.label}
+
+- Stored in your folder
+- Shared as a file, or hosted on GitHub Pages as in Assignment 1
+- The page loads libraries from any site
+:::
+::::
+
+::: {.prompt-box}
+Build the mortgage calculator as a single-page HTML app. Save the file in this folder.
+:::
+
+## Pyodide
+
+- Pyodide is Python compiled to WebAssembly. It runs in the browser.
+- A page loads Pyodide in the same way as a JavaScript library. No Python installation and no server are needed.
+- Many Python libraries run in Pyodide, for example numpy, pandas and SciPy. Some do not.
+- The first load downloads the Python runtime, so the page takes a few seconds to start.
+
+::: {.note}
+Example: [kerryback.com/refinery.html](https://kerryback.com/refinery.html). SciPy solves a refinery blending problem, a linear program, in the browser.
+:::
+
+## What a single-page app cannot do
+
+- Read or write files on your computer, except a file that you upload or download
+- Keep a secret: anyone can view the source, so an API key or a password in the page is public
+- Connect to a company database
+- Run when the page is closed, for example a job scheduled for every Monday
+- Share data between users: each browser keeps its own copy
+
+::: {.note}
+These tasks need a backend.
+:::
+
+# Apps with a backend
+
+A Python program that answers requests from the browser.
+
+## Frontend and backend
+
+```{=html}
+<svg viewBox="0 0 1040 400" role="img" aria-label="The browser sends a GET request to the server and receives the HTML, CSS and JavaScript of the page. The browser sends a POST request to the server and receives the result."
+     style="display:block;margin:0 auto;width:900px;max-width:100%"
+     font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="fb-g" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"/>
+    </marker>
+    <marker id="fb-m" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#12a88b"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="230" height="270" fill="#36393B"/>
+  <text x="135" y="148" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="2" fill="#ffffff">Browser</text>
+  <text x="135" y="180" text-anchor="middle" font-size="18" fill="#ffffff">the frontend</text>
+
+  <rect x="790" y="20" width="230" height="270" fill="#12a88b"/>
+  <text x="905" y="148" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="2" fill="#ffffff">Server</text>
+  <text x="905" y="180" text-anchor="middle" font-size="18" fill="#ffffff">the backend</text>
+
+  <path d="M260 70 H780" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#fb-g)"/>
+  <path d="M780 120 H260" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#fb-m)"/>
+  <path d="M260 200 H780" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#fb-g)"/>
+  <path d="M780 250 H260" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#fb-m)"/>
+
+  <g font-size="18" text-anchor="middle" fill="#36393B">
+    <text x="520" y="58"><tspan font-weight="700">GET</tspan>: you open the address of the app</text>
+    <text x="520" y="108" fill="#6b6e71">the HTML, CSS and JavaScript of the page</text>
+    <text x="520" y="188"><tspan font-weight="700">POST</tspan>: you click a button or submit a form</text>
+    <text x="520" y="238" fill="#6b6e71">the result</text>
+  </g>
+
+  <g font-size="18" fill="#36393B">
+    <text x="20" y="326" font-weight="700">Draws the page and collects the clicks.</text>
+    <text x="20" y="352" fill="#6b6e71">Runs HTML, CSS and JavaScript.</text>
+    <text x="1020" y="326" text-anchor="end" font-weight="700">Listens for requests and runs Python.</text>
+    <text x="1020" y="352" text-anchor="end" fill="#6b6e71">Holds the files, the API keys and the database connections.</text>
+  </g>
+</svg>
+```
+
+::: {.note}
+The server is a computer in the cloud, or it is your own computer.
+:::
+
+## The files of an app {.title-left}
+
+```
+app.py              the backend
+static/index.html   the frontend
+requirements.txt    the Python libraries
+```
+
+- FastAPI is a Python library for backends. The code in `app.py` uses it.
+- uvicorn is the program that starts the backend. The backend then listens for requests.
+- The install prompt of deck 1 installed FastAPI and uvicorn.
+
+## Your computer as the server
+
+::: {.cards .cards-2}
+::: {.card}
+[127.0.0.1]{.card-title}
+
+The loopback address. A request to this address does not leave your computer. The name localhost means the same address.
+:::
+
+::: {.card .card-dark}
+[Ports]{.card-title}
+
+A number from 0 to 65535. It tells the operating system which program gets the request. uvicorn uses port 8000 unless you give another port.
+:::
+:::
+
+::: {.note}
+The address of an app on your computer has both parts, for example `127.0.0.1:8000`.
+:::
+
+## Try it: a FastAPI app
+
+::: {.prompt-box}
+Build the mortgage calculator as a FastAPI app. Do the calculations in Python in the backend. Send the inputs to the backend in a POST request. Start the app and open it in the preview.
+:::
+
+::: {.steps}
+1. Enter the prompt in a Local session in the Code tab.
+2. Claude writes the files, starts the server, and opens the app in the Browser pane.
+3. Change an input in the app.
+4. Ask Claude to show the log of the server.
+:::
+
+::: {.note}
+The log has a line for each request: a GET for the page and a POST for each calculation.
+:::
+
+## The Browser pane {.title-left}
+
+- If the pane does not open, click [Open]{.accent} on the card of the server in the chat.
+- Claude uses the app in the pane to check its changes. It clicks, fills in forms and takes screenshots.
+- Claude saves the command that starts the server in a file named `launch.json`, in the `.claude` folder of the project.
+- To stop the server, open the [Dev servers]{.accent} menu in the header of the pane.
+
+## Try it: reading and writing files
+
+Open the Northwind folder of deck 1 in a Local session in the Code tab.
+
+::: {.prompt-box}
+Build a FastAPI app in this folder. It reads the five Northwind workbooks from the folder. The page has a dropdown for the country and a bar chart of revenue by product category for that country. Add a button that saves the table for that country as an Excel file in the folder.
+:::
+
+::: {.note}
+There is no upload. The backend reads the workbooks from the folder and writes the new file to the folder.
+:::
+
+## Starting the app yourself
+
+::: {.steps}
+1. Open a terminal in the folder of the app.
+2. Enter the command below.
+3. Open `127.0.0.1:8000` in a browser.
+4. To stop the server, press Ctrl+C in the terminal.
+:::
+
+```
+python -m uvicorn app:app --port 8000
+```
+
+::: {.note}
+On a Mac, use `python3`. The first `app` is the file `app.py`. The second `app` is the FastAPI object in the file. A colleague who has Python can run the app in the same way from a copy of the folder.
+:::
+
+## Two kinds of app
+
+| | Single-page HTML app | App with a backend |
+|---|---|---|
+| Files | One HTML file | Python files and HTML files |
+| The code runs | In the browser | In the browser and on the server |
+| To run it | Double-click the file | Start the server, then open the address |
+| Files on the computer | Only a file that the user uploads | The backend reads and writes them |
+| API keys and passwords | Visible in the page source | Kept on the server |
+| To share it | Send the file, or share an artifact | Send the folder to a person who has Python |
+: {tbl-colwidths="[24,36,40]"}
+
+## Replit and Lovable {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Replit]{.label}
+
+[replit.com](https://replit.com)
+
+A coding environment in the browser. Its agent builds a full app from a prompt and hosts it at a public URL.
+:::
+
+::: {.column width="50%"}
+[Lovable]{.label}
+
+[lovable.dev](https://lovable.dev)
+
+An app builder you chat with. It writes the web app, adds a database and logins, and publishes it.
+:::
+::::
+
+::: {.note}
+Both have free tiers, with limited credits.
+:::
+
+## Exercise: an app for your work
+
+::: {.steps}
+1. Think of a task that you repeat with the same steps each time.
+2. Ask Claude to create hypothetical data for the task.
+3. Decide which kind of app the task needs. Use the list of what a single-page app cannot do.
+4. Describe the app to Claude: the inputs, the buttons and the outputs.
+5. Use the app, and tell Claude what to change.
+6. Check three outputs of the app against a calculation in Excel.
+:::
