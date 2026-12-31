@@ -467,5 +467,131 @@
     "title": "1. Introduction",
     "section": "What’s added in the desktop app",
     "text": "What’s added in the desktop app\n\n\nProject or folder\nThe menu under the prompt box. Choose a project, or add a folder on your computer.\n\n\nLocal files\nClaude reads the files in the folder and writes new files to it. You do not upload or download them.\n\n\nBuilt-in browser\nClaude opens sites, reads pages, clicks and fills in forms.\n\n\nComputer use\nClaude takes screenshots of your screen, and clicks and types in your apps.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
+  },
+  {
+    "objectID": "slides/4_data.html#installing-add-ins",
+    "href": "slides/4_data.html#installing-add-ins",
+    "title": "4. Working with Data",
+    "section": "Installing add-ins",
+    "text": "Installing add-ins\n\n\n\nAn add-in is a program that runs in a pane inside Excel.\nAdd-ins come from a store that Microsoft operates.\nOn the Home tab, click Add-ins."
+  },
+  {
+    "objectID": "slides/4_data.html#installing-claude",
+    "href": "slides/4_data.html#installing-claude",
+    "title": "4. Working with Data",
+    "section": "Installing Claude",
+    "text": "Installing Claude\n\n\n\n\nType Claude in the Search Add-ins box.\nClick Add for Claude for Microsoft 365.\nA Claude button appears on the Home tab. Click it.\nSign in with netid@rice.edu."
+  },
+  {
+    "objectID": "slides/4_data.html#example-a-mortgage-amortization-table",
+    "href": "slides/4_data.html#example-a-mortgage-amortization-table",
+    "title": "4. Working with Data",
+    "section": "Example: a mortgage amortization table",
+    "text": "Example: a mortgage amortization table\nOpen a blank workbook. Click the Claude button on the Home tab, and enter the prompt in the pane.\n\nCreate a mortgage amortization table. Assume a 30-year mortgage. Make the other parameters inputs. Add a chart of the amount going to principal and the amount going to interest each month.\n\n\nClaude asks for permission before it runs a script that changes many cells. Click Allow once."
+  },
+  {
+    "objectID": "slides/4_data.html#the-amortization-table",
+    "href": "slides/4_data.html#the-amortization-table",
+    "title": "4. Working with Data",
+    "section": "The amortization table",
+    "text": "The amortization table"
+  },
+  {
+    "objectID": "slides/4_data.html#principal-and-interest-over-time",
+    "href": "slides/4_data.html#principal-and-interest-over-time",
+    "title": "4. Working with Data",
+    "section": "Principal and interest over time",
+    "text": "Principal and interest over time"
+  },
+  {
+    "objectID": "slides/4_data.html#the-same-workbook-in-the-desktop-app",
+    "href": "slides/4_data.html#the-same-workbook-in-the-desktop-app",
+    "title": "4. Working with Data",
+    "section": "The same workbook in the desktop app",
+    "text": "The same workbook in the desktop app"
+  },
+  {
+    "objectID": "slides/4_data.html#two-ways-to-make-a-workbook",
+    "href": "slides/4_data.html#two-ways-to-make-a-workbook",
+    "title": "4. Working with Data",
+    "section": "Two ways to make a workbook",
+    "text": "Two ways to make a workbook\n\n\nClaude for Excel\n\nWorks in the workbook that is open in Excel\nReads the sheets. You do not upload the file.\nWrites values, formulas and charts into the sheets\n\n\nThe desktop app\n\nWrites Python code that builds the workbook\nRuns the code on Anthropic’s computers\nMakes a new workbook file. You open it in Excel."
+  },
+  {
+    "objectID": "slides/4_data.html#revenue-by-country-in-sql",
+    "href": "slides/4_data.html#revenue-by-country-in-sql",
+    "title": "4. Working with Data",
+    "section": "Revenue by country in SQL",
+    "text": "Revenue by country in SQL\nSELECT   c.\"Country\",\n         SUM(d.\"UnitPrice\" * d.\"Quantity\") AS revenue\nFROM     order_details d\nJOIN     orders o    ON o.\"OrderID\"    = d.\"OrderID\"\nJOIN     customers c ON c.\"CustomerID\" = o.\"CustomerID\"\nGROUP BY c.\"Country\"\nORDER BY revenue DESC;\n\nTo write the query, you need the table names, the column names, the join keys, and SQL. The result is a table. A chart is a separate step."
+  },
+  {
+    "objectID": "slides/4_data.html#business-intelligence-tools",
+    "href": "slides/4_data.html#business-intelligence-tools",
+    "title": "4. Working with Data",
+    "section": "Business intelligence tools",
+    "text": "Business intelligence tools\n\n\nTableau\nConnects to a database or to an extract. You drag fields onto a canvas. You define joins and calculated fields in the workbook.\n\n\nPower BI\nPower Query loads and reshapes the data. Measures are written in DAX. You publish reports to a workspace.\n\n\nExcel: Get Data\nConnects to a SQL database. You merge, filter and group in dialogs. The steps are saved, and the connection refreshes.\n\n\n\nAll three need the schema: which tables, which keys, which columns. You build each view by hand. Beyond the dialogs, you write M, DAX or SQL."
+  },
+  {
+    "objectID": "slides/4_data.html#a-database-server-in-code-mode",
+    "href": "slides/4_data.html#a-database-server-in-code-mode",
+    "title": "4. Working with Data",
+    "section": "A database server in Code mode",
+    "text": "A database server in Code mode\nThe Northwind tables of deck 1 are also in a database. An MCP server gives Claude access to it.\n\nAdd the MCP server at https://northwind.kerryback.com/mcp. Name it northwind.\n\n\n\nEnter the prompt in a Local session in the Code tab.\nClaude asks for permission to run a command. Allow it.\nStart a new session. The tools of the server load at the start of a session.\n\n\n\nThe command is claude mcp add --transport http northwind followed by the address. In the Rice account, you cannot add a custom connector in Claude mode."
+  },
+  {
+    "objectID": "slides/4_data.html#the-tools-of-the-northwind-server",
+    "href": "slides/4_data.html#the-tools-of-the-northwind-server",
+    "title": "4. Working with Data",
+    "section": "The tools of the Northwind server",
+    "text": "The tools of the Northwind server\nlist_tables      list the tables in the database\ndescribe_table   the column names and data types of a table\nrun_query        run a read-only SQL query, return CSV\n\nClaude calls list_tables and describe_table to get the schema.\nClaude writes the SQL and calls run_query.\nThe database account of the server can read. It cannot write."
+  },
+  {
+    "objectID": "slides/4_data.html#try-it-the-northwind-database",
+    "href": "slides/4_data.html#try-it-the-northwind-database",
+    "title": "4. Working with Data",
+    "section": "Try it: the Northwind database",
+    "text": "Try it: the Northwind database\n\nUse the northwind server. Which countries generated the most revenue? Compute revenue as price times quantity.\n\n\nChart quarterly revenue since 2020 for the four countries with the most revenue. Which of the four grew the most?\n\n\nAsk Claude to show the SQL that it ran. Compare the first answer with your answer from the Northwind spreadsheets in deck 1."
+  },
+  {
+    "objectID": "slides/4_data.html#two-more-servers",
+    "href": "slides/4_data.html#two-more-servers",
+    "title": "4. Working with Data",
+    "section": "Two more servers",
+    "text": "Two more servers\n\n\nFRED\nThe economic database of the Federal Reserve Bank of St. Louis.\n\nAdd the MCP server at https://fred.kerryback.com/mcp. Name it fred.\n\n\nEIA\nThe open data of the US Energy Information Administration.\n\nAdd the MCP server at https://eia.kerryback.com/mcp. Name it eia.\n\n\n\nEnter each prompt in a Local session in the Code tab. Then start a new session."
+  },
+  {
+    "objectID": "slides/4_data.html#try-it-fred",
+    "href": "slides/4_data.html#try-it-fred",
+    "title": "4. Working with Data",
+    "section": "Try it: FRED",
+    "text": "Try it: FRED\n\nGet the US consumer price index from FRED. Compute quarterly percent changes and annualize them. Plot the result.\n\n\nGet three series from FRED, 1990 to date: the 30-year mortgage rate (MORTGAGE30US), the median sales price of houses (MSPUS), and median household income (MEHOINUSA646N). Plot the monthly mortgage payment on the median house as a share of median monthly income."
+  },
+  {
+    "objectID": "slides/4_data.html#try-it-eia",
+    "href": "slides/4_data.html#try-it-eia",
+    "title": "4. Working with Data",
+    "section": "Try it: EIA",
+    "text": "Try it: EIA\n\nUsing EIA data, rank the states by average residential price of electricity for the most recent month available. Chart the top ten as a horizontal bar chart, label the values, and tell me which month you used.\n\n\nPlot weekly U.S. retail prices for regular gasoline and diesel from 2015 to the present. Put gasoline prices on the left axis and diesel prices on the right axis. Call out the 2022 peak."
+  },
+  {
+    "objectID": "slides/4_data.html#data-with-no-mcp-server",
+    "href": "slides/4_data.html#data-with-no-mcp-server",
+    "title": "4. Working with Data",
+    "section": "Data with no MCP server",
+    "text": "Data with no MCP server\nClaude can write code that downloads a file or calls an API. The result depends on where the code runs.\n\n\nClaude mode\n\nThe code runs in a sandbox on Anthropic’s computers\nIn the Rice account, the sandbox reaches only the sites that Rice allows\nIt does not reach pypi.org or Yahoo Finance\n\n\nCode mode, Local session\n\nThe code runs on your computer\nIt reaches the sites that your computer reaches\nClaude can install the Python packages that it needs"
+  },
+  {
+    "objectID": "slides/4_data.html#two-unitprice-columns",
+    "href": "slides/4_data.html#two-unitprice-columns",
+    "title": "4. Working with Data",
+    "section": "Two UnitPrice columns",
+    "text": "Two UnitPrice columns\nIn the Northwind spreadsheets of deck 1, the order details file and the products file each have a UnitPrice column.\n\nWhich UnitPrice column did you use for revenue? Do the two columns ever disagree? How much does revenue by country change with the other column?\n\n\nThe two columns disagree on 20 of the 18,976 rows of the order details."
+  },
+  {
+    "objectID": "slides/4_data.html#exercise-a-question-of-your-own",
+    "href": "slides/4_data.html#exercise-a-question-of-your-own",
+    "title": "4. Working with Data",
+    "section": "Exercise: a question of your own",
+    "text": "Exercise: a question of your own\n\n\nChoose one of the three servers: Northwind, FRED or EIA.\nAsk a question that needs two tables or two series.\nTell Claude to save the data and a chart in an Excel workbook.\nAsk Claude to show the code or the SQL that it ran.\nOpen the workbook in Excel. Check three numbers against the source."
   }
 ]

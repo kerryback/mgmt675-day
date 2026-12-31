@@ -1,0 +1,289 @@
+---
+title: '4\. Working with Data'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+# Claude for Excel
+
+A chat pane inside Excel.
+
+## Installing add-ins
+
+:::: {.columns}
+::: {.column width="42%"}
+- An add-in is a program that runs in a pane inside Excel.
+- Add-ins come from a store that Microsoft operates.
+- On the Home tab, click [Add-ins]{.accent}.
+:::
+
+::: {.column width="58%"}
+![](images/excel-addins.png){height=480}
+:::
+::::
+
+## Installing Claude
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.steps}
+1. Type Claude in the [Search Add-ins]{.accent} box.
+2. Click [Add]{.accent} for Claude for Microsoft 365.
+3. A [Claude]{.accent} button appears on the Home tab. Click it.
+4. Sign in with netid@rice.edu.
+:::
+:::
+
+::: {.column width="58%"}
+![](images/excel-claude-store.png){height=480}
+:::
+::::
+
+## Example: a mortgage amortization table
+
+Open a blank workbook. Click the [Claude]{.accent} button on the Home tab, and enter the prompt in the pane.
+
+::: {.prompt-box}
+Create a mortgage amortization table. Assume a 30-year mortgage. Make the other parameters inputs. Add a chart of the amount going to principal and the amount going to interest each month.
+:::
+
+::: {.note}
+Claude asks for permission before it runs a script that changes many cells. Click [Allow once]{.accent}.
+:::
+
+## The amortization table {.no-title}
+
+![](images/excel-mortgage-table.png){height=570 fig-align="center"}
+
+## Principal and interest over time {.no-title}
+
+![](images/excel-mortgage-chart.png){height=560 fig-align="center"}
+
+## The same workbook in the desktop app {.no-title}
+
+![](images/desktop-mortgage-prompt.png){height=600 fig-align="center"}
+
+## Two ways to make a workbook {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Claude for Excel]{.label}
+
+- Works in the workbook that is open in Excel
+- Reads the sheets. You do not upload the file.
+- Writes values, formulas and charts into the sheets
+:::
+
+::: {.column width="50%"}
+[The desktop app]{.label}
+
+- Writes Python code that builds the workbook
+- Runs the code on Anthropic's computers
+- Makes a new workbook file. You open it in Excel.
+:::
+::::
+
+# Data in a database
+
+Tables on a server, queried with SQL.
+
+## Revenue by country in SQL
+
+```
+SELECT   c."Country",
+         SUM(d."UnitPrice" * d."Quantity") AS revenue
+FROM     order_details d
+JOIN     orders o    ON o."OrderID"    = d."OrderID"
+JOIN     customers c ON c."CustomerID" = o."CustomerID"
+GROUP BY c."Country"
+ORDER BY revenue DESC;
+```
+
+::: {.note}
+To write the query, you need the table names, the column names, the join keys, and SQL. The result is a table. A chart is a separate step.
+:::
+
+## Business intelligence tools
+
+::: {.cards .cards-3}
+::: {.card}
+[Tableau]{.card-title}
+
+Connects to a database or to an extract. You drag fields onto a canvas. You define joins and calculated fields in the workbook.
+:::
+
+::: {.card .card-dark}
+[Power BI]{.card-title}
+
+Power Query loads and reshapes the data. Measures are written in DAX. You publish reports to a workspace.
+:::
+
+::: {.card}
+[Excel: Get Data]{.card-title}
+
+Connects to a SQL database. You merge, filter and group in dialogs. The steps are saved, and the connection refreshes.
+:::
+:::
+
+::: {.note}
+All three need the schema: which tables, which keys, which columns. You build each view by hand. Beyond the dialogs, you write M, DAX or SQL.
+:::
+
+## A database server in Code mode
+
+The Northwind tables of deck 1 are also in a database. An MCP server gives Claude access to it.
+
+::: {.prompt-box}
+Add the MCP server at https://northwind.kerryback.com/mcp. Name it northwind.
+:::
+
+::: {.steps}
+1. Enter the prompt in a Local session in the Code tab.
+2. Claude asks for permission to run a command. Allow it.
+3. Start a new session. The tools of the server load at the start of a session.
+:::
+
+::: {.note}
+The command is `claude mcp add --transport http northwind` followed by the address. In the Rice account, you cannot add a custom connector in Claude mode.
+:::
+
+## The tools of the Northwind server {.title-left}
+
+```
+list_tables      list the tables in the database
+describe_table   the column names and data types of a table
+run_query        run a read-only SQL query, return CSV
+```
+
+- Claude calls `list_tables` and `describe_table` to get the schema.
+- Claude writes the SQL and calls `run_query`.
+- The database account of the server can read. It cannot write.
+
+## Try it: the Northwind database
+
+::: {.prompt-box}
+Use the northwind server. Which countries generated the most revenue? Compute revenue as price times quantity.
+:::
+
+::: {.prompt-box}
+Chart quarterly revenue since 2020 for the four countries with the most revenue. Which of the four grew the most?
+:::
+
+::: {.note}
+Ask Claude to show the SQL that it ran. Compare the first answer with your answer from the Northwind spreadsheets in deck 1.
+:::
+
+# Public data
+
+MCP servers for economic and energy data.
+
+## Two more servers {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[FRED]{.label}
+
+The economic database of the Federal Reserve Bank of St. Louis.
+
+::: {.prompt-box}
+Add the MCP server at https://fred.kerryback.com/mcp. Name it fred.
+:::
+:::
+
+::: {.column width="50%"}
+[EIA]{.label}
+
+The open data of the US Energy Information Administration.
+
+::: {.prompt-box}
+Add the MCP server at https://eia.kerryback.com/mcp. Name it eia.
+:::
+:::
+::::
+
+::: {.note}
+Enter each prompt in a Local session in the Code tab. Then start a new session.
+:::
+
+## Try it: FRED
+
+::: {.prompt-box}
+Get the US consumer price index from FRED. Compute quarterly percent changes and annualize them. Plot the result.
+:::
+
+::: {.prompt-box}
+Get three series from FRED, 1990 to date: the 30-year mortgage rate (MORTGAGE30US), the median sales price of houses (MSPUS), and median household income (MEHOINUSA646N). Plot the monthly mortgage payment on the median house as a share of median monthly income.
+:::
+
+## Try it: EIA
+
+::: {.prompt-box}
+Using EIA data, rank the states by average residential price of electricity for the most recent month available. Chart the top ten as a horizontal bar chart, label the values, and tell me which month you used.
+:::
+
+::: {.prompt-box}
+Plot weekly U.S. retail prices for regular gasoline and diesel from 2015 to the present. Put gasoline prices on the left axis and diesel prices on the right axis. Call out the 2022 peak.
+:::
+
+## Data with no MCP server {.compare}
+
+Claude can write code that downloads a file or calls an API. The result depends on where the code runs.
+
+:::: {.columns}
+::: {.column width="50%"}
+[Claude mode]{.label}
+
+- The code runs in a sandbox on Anthropic's computers
+- In the Rice account, the sandbox reaches only the sites that Rice allows
+- It does not reach pypi.org or Yahoo Finance
+:::
+
+::: {.column width="50%"}
+[Code mode, Local session]{.label}
+
+- The code runs on your computer
+- It reaches the sites that your computer reaches
+- Claude can install the Python packages that it needs
+:::
+::::
+
+# Checking the numbers
+
+Revenue by country, computed a second way.
+
+## Two UnitPrice columns
+
+In the Northwind spreadsheets of deck 1, the order details file and the products file each have a `UnitPrice` column.
+
+::: {.prompt-box}
+Which UnitPrice column did you use for revenue? Do the two columns ever disagree? How much does revenue by country change with the other column?
+:::
+
+::: {.note}
+The two columns disagree on 20 of the 18,976 rows of the order details.
+:::
+
+## Exercise: a question of your own
+
+::: {.steps}
+1. Choose one of the three servers: Northwind, FRED or EIA.
+2. Ask a question that needs two tables or two series.
+3. Tell Claude to save the data and a chart in an Excel workbook.
+4. Ask Claude to show the code or the SQL that it ran.
+5. Open the workbook in Excel. Check three numbers against the source.
+:::
