@@ -1,0 +1,495 @@
+---
+title: '12\. Retrieval-Augmented Generation'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+## Structured and unstructured data {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Structured data]{.label}
+
+- Rows, columns, and keys that join tables
+- Stored in databases and spreadsheets
+- Claude writes SQL or Python to answer a question
+:::
+
+::: {.column width="50%"}
+[Unstructured data]{.label}
+
+- Contracts, emails, board papers, policies, reports, slide decks, notes
+- Stored as files in many places
+- There is no column to query. Something must find the right passage.
+:::
+::::
+
+::: {.note}
+In a survey of 325 business leaders, 65% said that their structured data was somewhat or fully prepared for AI. 39% said the same about their unstructured data.
+:::
+
+::: {.footnote}
+Harvard Business Review Analytic Services, commissioned by Hyland, December 2025. Reported in [IDM](https://idm.net.au/node/15560).
+:::
+
+## The problem that RAG solves
+
+RAG is retrieval-augmented generation: find the relevant passages, and put them in the prompt with the question.
+
+::: {.cards .cards-3}
+::: {.card}
+[The model does not know your documents]{.card-title}
+
+They were not in its training data. Without the facts, it can make up an answer.
+:::
+
+::: {.card}
+[The context window is finite]{.card-title}
+
+A million tokens is large. The documents of a company are larger.
+:::
+
+::: {.card}
+[You pay for input tokens]{.card-title}
+
+If you paste all of the documents into every question, you pay for all of them with every question.
+:::
+:::
+
+::: {.note}
+With RAG, the model answers from your documents, and it can cite the passage that it used. You can open the passage and check the answer.
+:::
+
+## Three ways to change what a model does
+
+| | What changes | Use when |
+|-----|----------|----------------|
+| Prompting | The text sent with the request | The model can do the job and needs to be told how |
+| Retrieval | Documents put into the context | The model needs facts that it was not trained on |
+| Fine-tuning | The weights of the model | The behavior has to change: a format, a style, a judgment call |
+
+::: {.note}
+Fine-tuning does not add knowledge reliably. To give a model new facts, use retrieval.
+:::
+
+# How it works
+
+Chunk, embed, retrieve, and answer.
+
+## Four steps
+
+::: {.steps}
+1. [Chunk.]{.accent} Split the documents into passages of a few hundred words.
+2. [Embed.]{.accent} Turn each passage into a vector (a list of numbers). Store the vectors in a database.
+3. [Retrieve.]{.accent} Turn the question into a vector. Find the passages with the closest vectors.
+4. [Answer.]{.accent} Put those passages in the prompt, with the question. The LLM writes the answer.
+:::
+
+::: {.note}
+The LLM does not read all of your documents. It reads the few passages that the search chose. If the search misses the right passage, the LLM never sees it.
+:::
+
+## The flow {.no-strip}
+
+```{=html}
+<svg viewBox="0 0 1140 470" role="img" aria-label="Set-up: documents are split into chunks, an embedding model turns each chunk into a vector, and the vectors go into a vector database. Each question: the question goes to the same embedding model, the database returns the closest chunks, the chunks and the question go to the LLM, and the LLM writes an answer with citations."
+     style="display:block;margin:0 auto;width:1140px;max-width:100%"
+     font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="rag-g" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"/>
+    </marker>
+    <marker id="rag-a" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"/>
+    </marker>
+    <marker id="rag-m" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#12a88b"/>
+    </marker>
+  </defs>
+
+  <text x="0" y="24" font-size="20" font-weight="700" fill="#12a88b">Once, and again when a document changes</text>
+  <g font-size="21" font-weight="700" fill="#36393B" text-anchor="middle">
+    <rect x="0" y="44" width="200" height="90" fill="#f4f3f4"/><rect x="0" y="44" width="200" height="5" fill="#3AEFCC"/>
+    <text x="100" y="97">Documents</text>
+    <rect x="290" y="44" width="200" height="90" fill="#f4f3f4"/><rect x="290" y="44" width="200" height="5" fill="#3AEFCC"/>
+    <text x="390" y="97">Chunks</text>
+    <rect x="580" y="44" width="220" height="90" fill="#f4f3f4"/><rect x="580" y="44" width="220" height="5" fill="#3AEFCC"/>
+    <text x="690" y="97">Embedding model</text>
+    <rect x="890" y="44" width="250" height="90" fill="#12a88b"/>
+    <text x="1015" y="97" fill="#ffffff">Vector database</text>
+  </g>
+  <g stroke="#6b6e71" stroke-width="3">
+    <line x1="204" y1="89" x2="284" y2="89" marker-end="url(#rag-a)"/>
+    <line x1="494" y1="89" x2="574" y2="89" marker-end="url(#rag-a)"/>
+    <line x1="804" y1="89" x2="884" y2="89" marker-end="url(#rag-a)"/>
+  </g>
+
+  <text x="0" y="214" font-size="20" font-weight="700" fill="#12a88b">For each question</text>
+  <g font-size="21" font-weight="700" fill="#36393B" text-anchor="middle">
+    <rect x="0" y="234" width="200" height="90" fill="#36393B"/>
+    <text x="100" y="287" fill="#ffffff">Question</text>
+    <rect x="290" y="234" width="220" height="90" fill="#f4f3f4"/><rect x="290" y="234" width="220" height="5" fill="#3AEFCC"/>
+    <text x="400" y="287">Embedding model</text>
+    <rect x="890" y="234" width="250" height="90" fill="#f4f3f4"/><rect x="890" y="234" width="250" height="5" fill="#3AEFCC"/>
+    <text x="1015" y="287">The closest chunks</text>
+    <rect x="580" y="370" width="220" height="90" fill="#36393B"/>
+    <text x="690" y="423" fill="#ffffff">LLM</text>
+    <rect x="0" y="370" width="380" height="90" fill="#dafbf4"/>
+    <text x="190" y="423">Answer, with citations</text>
+  </g>
+  <g stroke="#6b6e71" stroke-width="3" fill="none">
+    <line x1="204" y1="279" x2="284" y2="279" marker-end="url(#rag-a)"/>
+    <path d="M514 279 H845 V160 H960 V140" stroke="#12a88b" marker-end="url(#rag-m)"/>
+    <line x1="1060" y1="138" x2="1060" y2="228" stroke="#12a88b" marker-end="url(#rag-m)"/>
+    <path d="M1015 328 V415 H806" marker-end="url(#rag-a)"/>
+    <path d="M100 328 V347 H690 V364" marker-end="url(#rag-a)"/>
+    <line x1="576" y1="415" x2="386" y2="415" marker-end="url(#rag-a)"/>
+  </g>
+</svg>
+```
+
+## A passage becomes 384 numbers
+
+::: {.cards .cards-3}
+::: {.card .card-dark}
+[The question]{.card-title}
+
+"How much are companies spending on AI?"
+
+```
+ 0.0291  -0.0891
+ 0.0065   0.0193
+```
+:::
+
+::: {.card}
+[Passage 1]{.card-title}
+
+"Global corporate AI investment more than doubled in 2025."
+
+```
+-0.0010  -0.1026
+ 0.0767  -0.0044
+```
+
+[cosine 0.61]{.accent}
+:::
+
+::: {.card}
+[Passage 2]{.card-title}
+
+"Service robots are increasingly deployed in logistics and hospitality."
+
+```
+-0.0132  -0.0910
+ 0.0365  -0.0178
+```
+
+[cosine 0.25]{.accent}
+:::
+:::
+
+These are the first 4 of the 384 numbers. The cosine measures how close two vectors are.
+
+::: {.footnote}
+Embedding model: all-MiniLM-L6-v2, which is open source and runs on a laptop. Passages from the Economy chapter of Stanford's 2026 AI Index.
+:::
+
+## Cosine, in two dimensions
+
+```{=html}
+<iframe src="cosine.html" style="width:100%; height:430px; border:0; background:transparent;" loading="eager" title="Cosine between two vectors"></iframe>
+```
+
+## Close in meaning, not in words {.smaller}
+
+The question is "What happened to revenue in the third quarter?"
+
+| Passage | Cosine | Does it answer the question? |
+|------------------------------|-------|----------|
+| Revenue fell in the third quarter. | 0.86 | Yes |
+| The third-quarter revenue recognition policy did not change. | 0.59 | No |
+| Q3 sales were down. | 0.51 | Yes |
+| The office picnic is in the third quarter. | 0.42 | No |
+
+- "Q3 sales were down" shares no words with the question. A keyword search for "revenue" misses it.
+- But the policy sentence scores higher. A similar topic is not the same as an answer.
+- So the search returns several passages. The LLM reads them and decides which ones answer the question.
+
+::: {.notes}
+Computed December 31, 2026 with all-MiniLM-L6-v2. Another embedding model gives other numbers and may give another order.
+:::
+
+# Using RAG
+
+Products that already do it.
+
+## Two products that retrieve {.compare}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Claude projects]{.label}
+
+- Upload documents to a project in Claude mode
+- When the files approach the limit of the context window, Claude turns on RAG by itself
+- Claude then searches the project files with a tool and reads only the relevant parts
+- On paid plans, including Enterprise
+:::
+
+::: {.column width="50%"}
+[Gemini Notebook]{.label}
+
+- NotebookLM until July 2026. The address is [notebook.google.com](https://notebook.google.com).
+- It answers from the sources that you give it
+- It puts a numbered citation after each claim
+- Free with a Google account
+:::
+::::
+
+::: {.footnote}
+[Anthropic: RAG for projects](https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects)
+:::
+
+## What goes in Gemini Notebook
+
+::: {.cards .cards-2}
+::: {.card}
+[Sources]{.card-title}
+
+PDF, Word, PowerPoint and text files, Google Docs, Slides and Sheets, web pages, YouTube videos, audio, images, pasted text
+:::
+
+::: {.card .card-dark}
+[Limits for one source]{.card-title}
+
+500,000 words, or 200 MB for an uploaded file
+:::
+:::
+
+| | Free | Plus | Pro |
+|---|---|---|---|
+| Notebooks | 100 | 200 | 500 |
+| Sources in a notebook | 50 | 100 | 300 |
+
+It also makes slide decks, video overviews, audio overviews (podcast style), flash cards, and more.
+
+::: {.footnote}
+Limits from Google's help pages, December 2026: [plans](https://support.google.com/gemininotebook/answer/16213268), [sources](https://support.google.com/gemininotebook/answer/16215270).
+:::
+
+## Exercise: course notebook
+
+::: {.steps}
+1. Create a notebook from the slide decks for this course. Download the PDFs first.
+2. Ask a question that the decks answer. Click a citation. The source opens at the passage.
+3. Read the passage. Does it support the claim?
+4. Ask a question that the decks do not answer. What does the notebook say?
+:::
+
+::: {.prompt-box}
+Where is a skill stored in Claude mode, and where is it stored in Code mode?
+:::
+
+::: {.prompt-box}
+How is my grade in this course computed?
+:::
+
+::: {.notes}
+The first question is answered in deck 2. The second is answered in the syllabus, not in the decks.
+:::
+
+# Building a RAG agent
+
+Your documents, your search tool, your choice of model.
+
+## Why build one
+
+::: {.cards .cards-3}
+::: {.card}
+[Other people use it]{.card-title}
+
+A chatbot for employees or customers. They do not need a Claude account.
+:::
+
+::: {.card}
+[You choose the parts]{.card-title}
+
+The chunks, the embedding model, the LLM, and where each one runs.
+:::
+
+::: {.card}
+[It joins other tools]{.card-title}
+
+Search is one tool of an agent. The same agent can also query a database.
+:::
+:::
+
+[The two parts]{.label}
+
+- A database: chunk, embed and store the documents. Update it when a document is added or changed.
+- An agent with a `search_database` tool. You can also add the tool to an agent that you already have.
+
+## The search tool
+
+The LLM sees a name, a description and the arguments. It decides when to call the tool and what to search for.
+
+```
+search_database
+
+  description   Search the course slide decks. Returns the passages
+                closest in meaning to the query, with deck and page.
+
+  query         the text to search for
+  n_results     how many passages to return (default 5)
+```
+
+- The harness runs the tool. The tool embeds the query and finds the closest chunks. No LLM is used in this step.
+- The result goes into the context as text, with the deck and the page number. The LLM needs them to write a citation.
+- If the first search fails, the LLM can search again with other words.
+
+## Example: a RAG agent for the course slides
+
+Put the PDFs of the slide decks in a new folder. Enter the prompt in a Local session in the Code tab.
+
+::: {.prompt-box}
+Write a script that reads the slide decks in this folder, splits them into chunks, embeds each chunk, and stores the embeddings in a local ChromaDB database in this folder. Use an open-source embedder. Store the deck name and the page number with each chunk.
+
+Then build a FastAPI agent with a search_database tool. The tool embeds my question, finds the most relevant chunks in ChromaDB, and returns them so that the model can answer with citations to the decks. My OpenRouter API key is in .env. Create a well-styled UI.
+:::
+
+::: {.note}
+The API key pays for the LLM that writes the answers. The embedding model is free and runs on your computer.
+:::
+
+::: {.notes}
+The titles in our PDFs have wide letter spacing, so text extraction splits them: "H OW D O E S A I W O R K ?". The body text is fine. This is a good example of why to look at the chunks before trusting the search.
+:::
+
+## Decisions to make with Claude {.smaller}
+
+Ask Claude to lay out the options. Then you decide.
+
+| Decision | Options | What to consider |
+|-------|-------------|----------------|
+| Chunks | One slide, one section, or a fixed number of words | A small chunk loses its context. A large chunk mixes topics. |
+| Embedding model | Open source on your computer, or an API | An API gets a copy of every document. |
+| Passages returned | 3, 5, 10, ... | More passages cost more tokens and add irrelevant text. |
+| LLM | A large model or a small, cheap one | The LLM must read the passages carefully and say when the answer is not there. |
+
+::: {.note}
+Embedding models have a length limit. ChromaDB's default model reads only the first 256 tokens of a chunk, about 200 words. It ignores the rest.
+:::
+
+## Look at the search results
+
+The search is separate from the LLM, so you can test it by itself. These are results from decks 1 and 2, with one chunk for each slide.
+
+::: {style="font-size: 0.9em;"}
+| Question | Closest slides | Cosine |
+|---|---|---|
+| What is a token? | [How does AI work?]{.accent} | 0.39 |
+| | Project or folder | 0.21 |
+| | Where the MCP server sits | 0.20 |
+| How is my grade computed? | A skill file | 0.33 |
+| | Software and accounts | 0.27 |
+| | How to check it? | 0.24 |
+:::
+
+- The first search found the right slide. The decks do not answer the second question.
+- The search always returns the closest passages, even when none of them is relevant.
+
+::: {.notes}
+Run December 31, 2026 on pdfs/1_intro.pdf and pdfs/2_skills.pdf, 60 chunks, ChromaDB with its default embedder (all-MiniLM-L6-v2), cosine similarity. A cutoff on the score does not solve the problem: the irrelevant slide for the second question scored 0.33, and the right slide for the first scored only 0.39.
+:::
+
+## What goes wrong
+
+| What you see | Cause | What to do |
+|----------------|----------------|-----------------|
+| "The documents do not say," but they do | The search missed the passage | Search again with other words. Change the chunks. |
+| A confident answer that is not in the documents | The passages were irrelevant, and the LLM answered anyway | Tell the LLM to answer only from the passages, and to say when they do not cover the question |
+| An old answer | The database has an old version of the document | Update the database when documents change |
+| "How many contracts expire in June?" gets a wrong count | The search returns a few passages, not all of them | Extract the data into a table first. Then query the table. |
+
+::: {.note}
+A citation shows where to look. It does not prove that the claim is right. Open the passage.
+:::
+
+## Do you need a database? {.compare}
+
+In deck 1, Claude searched your computer with keywords and then read the files.
+
+:::: {.columns}
+::: {.column width="50%"}
+[Keyword search in Code mode]{.label}
+
+- Nothing to set up, and always up to date
+- Finds exact terms: a name, an account number, a clause
+- Claude tries several keywords, so it often finds synonyms too
+- Good for your own folder of files
+:::
+
+::: {.column width="50%"}
+[RAG]{.label}
+
+- You build a database and keep it up to date
+- Finds passages with the same meaning in other words
+- One fast search over many documents
+- Good for a chatbot that many people use
+:::
+::::
+
+::: {.note}
+Some systems do both searches and combine the results. This is called hybrid search.
+:::
+
+## Security of a RAG agent
+
+::: {.cards .cards-3}
+::: {.card}
+[Who can see what]{.card-title}
+
+The agent can show any passage in the database to any user. Leave out what some users must not see, or filter the search by user.
+:::
+
+::: {.card}
+[Text written by outsiders]{.card-title}
+
+A retrieved passage enters the context as text. An email or an uploaded file can contain instructions aimed at the model (prompt injection).
+:::
+
+::: {.card}
+[A way out for the data]{.card-title}
+
+An agent that can fetch web pages or send mail can leak what it reads. Give a RAG agent the search tool and no web tools.
+:::
+:::
+
+::: {.note}
+Private data, untrusted content, and an outbound channel: an agent with all three can leak data. Remove one of them. Simon Willison calls this the "lethal trifecta."
+:::
+
+## Exercise: build a RAG agent
+
+::: {.steps}
+1. Choose a set of documents: the slide decks for this course, or 10-Ks of a company you follow. Do not use confidential documents.
+2. Ask Claude to lay out the options for the chunks, the embedding model, and the LLM. Decide each one.
+3. Have Claude build the agent as a FastAPI app. Tell it to show the retrieved passages next to the answer.
+4. Write five questions that the documents answer and two that they do not. Write the correct answers first.
+5. Ask all seven. When an answer is wrong, look at the passages. Did the search fail, or did the LLM?
+:::
